@@ -1,0 +1,27 @@
+<h2>会社登録</h2>
+<div>
+  <%= link_to "ダッシュボード", admins_dashboards_path %>
+</div>
+<%= form_with(model: @company, url: admins_companies_path, local: true) do |f| %>
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+  <div>
+    <%= f.label :level %>
+    <%= f.select :level, Company.levels.keys.to_a %>
+  </div>
+  <div>
+    <%= f.label :function %>
+    <%= f.select :function, Company.functions.keys.to_a %>
+  </div>
+  <div>
+    <%= f.label :company_code %>
+    <%= f.text_field :company_code %>
+  </div>
+  <div>
+    <%= f.label :demo_flag %>
+    <%= f.select :demo_flag, ApplicationRecord::DEMO_FLAGS, { selected: 0 } %>
+  </div>
+  <%= f.submit %>
+<% end %>

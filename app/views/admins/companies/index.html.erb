@@ -1,0 +1,10 @@
+<div>
+  <%= link_to "ダッシュボード", admins_dashboards_path %>
+</div>
+<div>
+  <p>会社一覧</p>
+  <% @companies.each do |company| %>
+    <%= company.name %>
+    <%= link_to "会社詳細", admins_company_path(company.id) %>
+  <% end %>
+</div>

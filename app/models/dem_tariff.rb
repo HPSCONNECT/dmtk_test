@@ -1,0 +1,2 @@
+class DemTariff < ApplicationRecord
+end

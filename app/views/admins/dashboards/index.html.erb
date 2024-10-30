@@ -1,0 +1,21 @@
+This is index of dashboards
+
+<%= link_to "ログアウト", destroy_admin_session_path, data: { turbo_method: :delete } %>
+
+<div>
+  <%= link_to "管理者登録", new_admin_registration_path %>
+</div>
+<div>
+  <%= link_to "会社登録", new_admins_company_path %>
+</div>
+<div>
+  <%= link_to "会社一覧", admins_companies_path %>
+</div>
+
+
+<div>
+<% @admins.each do |admin| %>
+  <%= admin.admin_name %>
+  <%= admin.email %>
+<% end %>
+</div>
