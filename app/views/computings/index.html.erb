@@ -1,0 +1,110 @@
+<div class="computingWrapper" data-controller="home">
+  <%= render partial: "modal"%>
+  <div class="adArea">
+  </div>
+  <div class="calendarArea">
+    <div class="errorMsg" style="display:none;" id="errorMsg"></div>
+    <div id="calendar"></div>
+  </div>
+  <div class="calculatorArea">
+    <div class="amountSection">
+      <div class="amountTotalField">
+        <p class="amountTotalName">
+          デマレージ合計
+        </p>
+        <p class="amountTotal">
+          <span id="amountTotalNum" class="amountTotalNum">0</span>円
+        </p>
+      </div>
+      <% 1.upto(4) do |num| %>
+        <div class="amountItemField" id="amountItemField_<%= num %>" style="visibility:hidden;">
+          <i class="fa-solid fa-circle <%= ['', 'first', 'second', 'third', 'fourth'][num]%>Dot"></i>
+          <p class="amountItemBreakDown">
+            <span class="amountRangeName" >
+                超過期間&#x246<%= num - 1%>;
+            </span>
+            <span class="amountDateCount" >
+              <span id="amountDateCount_<%= num %>">0</span>
+              日間x
+              <span id="amountVolumeNum">0</span>
+              本x
+              <span id="amountTariff_<%= num %>">0</span>
+              円
+            </span>
+          </p>
+          <p class="amountSmallTotal">
+            <span id="amountSmallTotalNum_<%= num %>">0</span>円
+          </p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="outputSection">
+      <div class="outputItemField">
+        <p class="outputItemName">
+          船社名
+        </p>
+        <p class="outputItemResult" id="carrierOutput"></p>
+      </div>
+
+      <div class="outputItemField" style="display:none;" id="outputItemFieldPort">
+        <p class="outputItemName">
+          PORT
+        </p>
+        <p class="outputItemResult" id="portOutput"></p>
+      </div>
+
+      <div class="outputItemField" style="display:none;" id="outputItemFieldService">
+        <p class="outputItemName">
+          航路
+        </p>
+        <p class="outputItemResult" id="serviceOutput"></p>
+      </div>
+
+      <div class="outputItemField">
+        <p class="outputItemName">
+          コンテナ種類
+        </p>
+        <p class="outputItemResult" id="typeOutput"></p>
+      </div>
+
+      <div class="outputItemField">
+        <p class="outputItemName">
+          コンテナ本数
+        </p>
+        <p class="outputItemResult" id="numOutput"></p>
+      </div>
+
+      <div class="outputItemField_half">
+        <div class="outputItemName_Firsthalf">
+          <p class="name">
+            起算日
+          </p>
+          <p class="result" id="startOutput"></p>
+        </div>
+        <div class="middleRightArrow">&gt;</div>
+        <div class="outputItemName_Lasthalf">
+          <p class="name">
+            PICK日
+          </p>
+          <p class="result" id="finishOutput"></p>
+        </div>
+      </div>
+
+      <div class="outputItemFieldLast">
+        <p class="outputItemNameLast">
+          起算方法
+        </p>
+        <p class="outputItemResultLast" id="startCountOutput"></p>
+      </div>
+
+      <div class="outputItemField">
+          <%= submit_tag "入力画面表示", id: "open_modal", class: "startBtn", data: {action: "click->home#openModal"} %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ul class="js-messages">
+  <li class="message"></li>
+</ul>

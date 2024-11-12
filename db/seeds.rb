@@ -1,9 +1,25 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# ====[usage]====
+# 起動することで、seedsフォルダ配下のrbファイル全てが読み込まれる
+# 1. 船社を追加した時
+#  CARRIERSの配列に、表示させたい船社名を追加
+#  seedsフォルダ内に、小文字でrbファイルを作成
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# 2. 起動コマンド
+#  rails db:seed
+# 3. 例外
+#  Hascoは、多くのCarrierを含むため、混乱するので除外
+# ====[usage]====
+CARRIERS = ["Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing"]
+MAX = 999999
+items = ['carrier','free_calc']
+
+CARRIERS.each do |c|
+  items.push(c.downcase)
+end
+
+items.each do |i|
+  path = Rails.root.join("db/seeds", i + ".rb")
+  if File.exist?(path)
+    require path
+  end
+end
