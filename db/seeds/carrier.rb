@@ -2,5 +2,5 @@
   break if CARRIERS[c].blank?
   name = CARRIERS[c]
   next if Carrier.where(name: name).present?
-  Carrier.create!(name: name, active_flg: 1)
+  Carrier.create!(name: name, active_flag: 1)
 }

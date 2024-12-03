@@ -13,14 +13,10 @@ $purple: #A72FF2; // 超過期間３
 $purpleOpacity: rgba(167, 47, 242, 0.1);
 $green: #54A972; // 超過期間４
 $greenOpacity: rgba(84, 169, 114, 0.1);
-
-
-
-
-
 $boxShadow: 4px 4px 30px rgba(0, 0, 0, 0.15);
 $amountFont: 'DIN Condensed';
 $base-top: 20px;
+
 @mixin SelectInputSize($padding: 15px 0) {
   margin-left: 10px;
   height: 100%;
@@ -49,17 +45,46 @@ $base-top: 20px;
   width: 12.66%;
   margin-top: $base-top;
 }
+.addFlatPickerTag {
+  position: absolute;
+  bottom: 5px;
+  left: 35px;
+  background: $blue;
+  color: $white;
+  padding: 2px;
+}
+
+.addFlatPickerStyle {
+  position: relative;
+}
 
 .calendarArea {
   max-width: 798px;
   width: 62.34%;
   margin-top: $base-top;
+  position: relative;
   .calendarTitle{
     display: flex;
     align-items: center;
     justify-content: center;
     padding-bottom: 10px;
     font-size: x-large;
+    position: relative;
+    margin-bottom: 10px;
+    .startBtn{
+      position: absolute;
+      right: 0px;
+      bottom: -5px;
+      border: solid 3px $blue;
+      background: $blue;
+      font-size: medium;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+      color: $white;
+    }
     .leftArrow{
       color: grey;
       margin-right: 30px;
@@ -69,6 +94,22 @@ $base-top: 20px;
       margin-left: 30px;
     }
   }
+}
+
+.errorMessageField{
+  background: $white;
+  width: 100%;
+  border-bottom: solid 0.5px $grey;
+  min-height: 65px;
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: bold;
+  color: $red;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 100px;
+  z-index: 1;
 }
 
 .calculatorArea {
@@ -82,36 +123,36 @@ $base-top: 20px;
     .amountTotalField {
       width: 100%;
       border-bottom: solid 0.5px $grey;
-      height: 65px;
-      padding: 10px 0 10px 10px;
+      min-height: 65px;
+      padding: 0 10px;
       display: flex;
       flex-wrap: wrap;
-      position: relative;
       .amountTotalName {
-        width: 40%;
-        display: flex;
-        align-items: center;
+        flex: 1;
+        text-align: left;
+        padding: 10px;
       }
       .amountTotal{
-        position: absolute;
-        right: 0;
-        display: inline-block;
-        text-align: end;
+        flex: 1;
         color: $blue;
+        display: flex;
+        align-items: flex-end;
+        justify-content: end;
+        position: relative;
       }
       .amountTotalNum{
         font-family: $amountFont;
         font-style: normal;
         font-weight: 700;
-        font-size: 48px;
-        margin-right: 5px;
+        font-size: 35px;
+        position: absolute;
+        bottom: -9px;
+        right: 20px;
       }
 
     }
     .amountItemField{
-      display: flex;
       padding: 10px 0 10px 10px;
-      align-items: center;
       svg{
         margin-right: 15px;
       }
@@ -127,21 +168,36 @@ $base-top: 20px;
       .fourthDot{
         color: $green;
       }
+
       .amountItemBreakDown {
         display: flex;
-        flex-direction: column;
         flex-wrap: wrap;
-      }
-      .amountSmallTotal{
-        display: flex;
-        justify-content: end;
-        align-items: baseline;
         width: 100%;
-        span{
-          font-weight: 700;
-          font-size: 28px;
-          font-family: $amountFont;
-          margin-right: 5px;
+        .amountItemRangeName {
+          flex: 1;
+          text-align: left;
+          padding: 10px;
+        }
+        .amountSmallTotal{
+          flex: 1;
+          text-align: right;
+          padding: 10px;
+          span{
+            font-weight: 700;
+            font-size: 28px;
+            font-family: $amountFont;
+            margin-right: 5px;
+          }
+        }
+      }
+      .breakdownTable{
+        width: 100%;
+        tbody {
+          width: 100%;
+          tr {
+            width: 100%;
+            text-align: center;
+          }
         }
       }
     }
@@ -168,17 +224,6 @@ $base-top: 20px;
         top: 16px;
         right: 10px;
       }
-      .startBtn{
-        border: solid 3px $blue;
-        background: $blue;
-        width: 100%;
-        padding: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 5px;
-        color: $white;
-      }
     }
     .outputItemFieldLast{
       display: flex;
@@ -194,16 +239,16 @@ $base-top: 20px;
     }
     .outputItemField_half{
       padding-top: 10px;
-      height: 63px;
+      min-height: 63px;
       display: flex;
       position:relative;
       border-bottom: solid 0.5px $grey;
       .outputItemName_Firsthalf {
-        width: 50%;
+        width: 60%;
         padding-left:10px;
       }
       .outputItemName_Lasthalf {
-        width: 50%;
+        width: 40%;
         padding-left:10px;
       }
       .middleRightArrow {
@@ -327,112 +372,112 @@ h1 {
   font-size: 18px;
 }
 
-table {
+table.calendar {
   border-spacing: 0;
   border-collapse: collapse;
   width: 100%;
-}
-
-tr:not(:first-child) {
-	height: 100px;
-}
-
-td {
-  border: 1px solid $darkgrey;
-  vertical-align: top;
-  position: relative;
-  width: 14%;
-  p {
-    display: flex;
-    max-width: 100%;
-    height: 45px;
-    content: "";
+  tr:not(:first-child) {
+    height: 100px;
   }
-  .dayNum{
-    height: 50px;
-    margin: 5px;
+  
+  td {
+    border: 1px solid $darkgrey;
+    vertical-align: top;
+    position: relative;
+    width: 14%;
+    .color {
+      display: flex;
+      max-width: 100%;
+      height: 45px;
+      content: "";
+      cursor: pointer;
+    }
+    .dayNum{
+      height: 50px;
+      margin: 5px;
+    }
+  }
+  
+  td:first-child {
+    color: $red;
+  }
+  
+  td:last-child {
+    color: $blue;
+  }
+  
+  td.is-disabled {
+    color: $white;
   }
 }
 
-td:first-child {
-  color: $red;
-}
-
-td:last-child {
-  color: $blue;
-}
-
-td.is-disabled {
-  color: $white;
-}
-
-p.freeStart{
+.freeStart{
   color: $blue;
   border-left: solid 3px $blue;
   background: $blueOpacity;
 }
 
-p.freeFinish{
+.freeFinish{
   background: $blueOpacity;
 }
 
-p.freeBetween {
+.freeBetween {
   background: $blueOpacity;
 }
 
-p.firstStart{
+.firstStart{
   border-left: solid 3px $orange;
   background: $orangeOpacity;
   color: $orange;
 }
 
-p.firstFinish{
+.firstFinish{
   background: $orangeOpacity;
 }
 
-p.firstBetween {
+.firstBetween {
   background: $orangeOpacity;
 }
 
-p.secondStart{
+.secondStart{
   color: $red;
   border-left: solid 3px $red;
   background: $redOpacity;
 }
 
-p.secondFinish{
+.secondFinish{
   background: $redOpacity;
 }
 
-p.secondBetween {
+.secondBetween {
   background: $redOpacity;
 }
 
-p.thirdStart{
+.thirdStart{
   color: $purple;
   border-left: solid 3px $purple;
   background: $purpleOpacity;
 }
 
-p.thirdFinish{
+.thirdFinish{
   background: $purpleOpacity;
 }
 
-p.thirdBetween {
+.thirdBetween {
   background: $purpleOpacity;
 }
 
-p.fourthStart{
+.fourthStart{
   color: $green;
   border-left: solid 3px $green;
   background: $greenOpacity;
 }
 
-p.fourthFinish{
+.fourthFinish{
   background: $greenOpacity;
 }
 
-p.fourthBetween {
+.fourthBetween {
   background: $greenOpacity;
 }
 
@@ -477,6 +522,23 @@ section{
   cursor: pointer;
 }
 
-.typeSelectOption {
+.tooltip{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: darkgrey;
+  flex-flow: column;
+  display: none;
+  font-size: xx-small;
+  color: $white;
+  z-index: 1;
+  span {
+    width: 100%;
+  }
+}
+
+.option-hide {
   display: none;
 }
+

@@ -50,6 +50,9 @@ export default class extends Controller {
     const openTopValueArr = [6,7]
     const flatRackValueArr = [8,9]
 
+    const weeks = ['日', '月', '火', '水', '木', '金', '土']
+    this.weeks = weeks
+
     const valueMapping = {
       0: dryValueArr,
       1: reeferValueArr,
@@ -71,10 +74,43 @@ export default class extends Controller {
       { value: "9", text: "40FT FlatRack", class: "typeSelectOption", visible: false }
     ];
     this.containerOptions = containerOptions
+
+    const calendarLabels = {
+      freeStart: "フリータイム",
+      firstStart: "超過期間&#x2460;",
+      secondStart: "超過期間&#x2461;",
+      thirdStart: "超過期間&#x2462;",
+      fourthStart: "超過期間&#x2463;"
+    };
+    this.calendarLabels = calendarLabels
+
+    const defaultPortOption = `<option id="default_port_option">ALL</option>`;
+    const optionWanhai = `
+      <option id="port_optional" value="Tokyo&Osaka">東京港か大阪港</option>
+      <option id="port_optional" value="Except Tokyo&Osaka">東京港と大阪港以外</option>
+    `;
+    const optionJinJiang = `
+      <option id="port_optional" value="Naha">那覇</option>
+      <option id="port_optional" value="Except Naha">那覇以外</option>
+    `;
+    const optionCosco = `
+      <option id="service_optional" value="Japan China Service">日中航路</option>
+      <option id="service_optional" value="Except Japan China Service">日中航路以外</option>
+    `;
+    const defaultServiceOption = `<option id="default_service_option">ALL</option>`;
+    this.defaultPortOption = defaultPortOption
+    this.optionWanhai = optionWanhai
+    this.optionJinJiang = optionJinJiang
+    this.optionCosco = optionCosco
+    this.defaultServiceOption = defaultServiceOption
   }
 
   connect(){
     var holidays = this.holidays
+
+    $(".typeSelectOption").each(function(index) {
+      $(this).wrap('<span class="option-hide" id="option-hide-' + (index+1) + '"></span>');
+    });
 
     flatpickr(this.startTarget,{
       locale: Japanese,
@@ -83,6 +119,14 @@ export default class extends Controller {
       },
       onDayCreate: function(dObj, dStr, fp, dayElem){
         addColor(dayElem)
+      },
+      onReady: function (selectedDates, dateStr, instance) {
+        addHtml(instance, "起算日")
+        $(".flatpickr-month").addClass("addStyleFlatPicker")
+      },
+      onMonthChange: function (selectedDates, dateStr, instance) {
+        addHtml(instance, "起算日")
+        $(".flatpickr-month").addClass("addStyleFlatPicker")
       }
     });
 
@@ -90,8 +134,24 @@ export default class extends Controller {
       locale: Japanese,
       onDayCreate: function(dObj, dStr, fp, dayElem){
         addColor(dayElem)
+      },
+      onReady: function (selectedDates, dateStr, instance) {
+        addHtml(instance, "Pick日")
+        $(".flatpickr-month").addClass("addStyleFlatPicker")
+      },
+      onMonthChange: function (selectedDates, dateStr, instance) {
+        addHtml(instance, "Pick日")
+        $(".flatpickr-month").addClass("addStyleFlatPicker")
       }
     });
+
+    function addHtml(instance, string){
+      const $monthElement = $(instance.calendarContainer).find(".flatpickr-month");
+      if ($monthElement) {
+        const htmlElement = `<div class="addFlatPickerTag">${string}</div>`
+        $monthElement.append(htmlElement)
+      }
+    }
 
     function addColor(dayElem){
       var dayOfWeek = dayElem.dateObj.getDay();
@@ -154,211 +214,203 @@ export default class extends Controller {
   }
 
   setExceptionByCarrier(event) {
-    var default_port_option =  `<option id="default_port_option">ALL</option>`
-    var option_wanhai = `<option id="port_optional" value="Tokyo&Osaka">東京港か大阪港</option><option id="port_optional" value="Except Tokyo&Osaka">東京港と大阪港以外</option>`
-    var option_jin_jiang = `<option id="port_optional" value="Naha">那覇</option><option id="port_optional" value="Except Naha">那覇以外</option>`
-
-    var default_service_option =  `<option id="default_service_option">ALL</option>`
-    var option_cosco = `<option id="service_optional" value="Japan China Service">日中航路</option><option id="service_optional" value="Except Japan China Service">日中航路以外</option>`
-    var carrier = event == "default" ? event : event.target.selectedOptions[0].textContent;
-
-    $('p #port_optional').remove()
-    $('p #service_optional').remove()
+    const carrier = event === "default" ? event : event.target.selectedOptions[0].textContent;
+  
+    // Clear previous options
+    $('p #port_optional').remove();
+    $('p #service_optional').remove();
+  
+    // Append new options based on carrier
     switch (carrier) {
       case "WanHai":
-        $('p #default_port_option').remove()
-        $('p .port').append(option_wanhai)
-        if($("#default_service_option").length < 1){
-          $('p .service').append(default_service_option)
-        }
-        $("#portSelect").css('visibility', 'visible')
-        $("#serviceSelect").css('visibility', 'hidden')
-        $('#outputItemFieldPort').css("display", 'flex')
-        $('#outputItemFieldService').css("display", 'none')
+        this.appendPortOptions(this.optionWanhai);
         break;
       case "JinJiang":
-        $('p #default_port_option').remove()
-        $('p .port').append(option_jin_jiang)
-        if($("#default_service_option").length < 1){
-          $('p .service').append(default_service_option)
-        }
-        $("#portSelect").css('visibility', 'visible')
-        $("#serviceSelect").css('visibility', 'hidden')
-        $('#outputItemFieldPort').css("display", 'flex')
-        $('#outputItemFieldService').css("display", 'none')
+        this.appendPortOptions(this.optionJinJiang);
         break;
       case "Cosco":
-        $('p #default_service_option').remove()
-        $('p .service').append(option_cosco)
-        if($("#default_port_option").length < 1){
-          $('p .port').append(default_port_option)
-        }
-        $("#serviceSelect").css('visibility', 'visible')
-        $("#portSelect").css('visibility', 'hidden')
-        $('#outputItemFieldPort').css("display", 'none')
-        $('#outputItemFieldService').css("display", 'flex')
-        break
+        this.appendServiceOptions(this.optionCosco);
+        break;
       default:
-        if($("#default_port_option").length < 1){
-          $('p .port').append(default_port_option)
-        }
-        if($("#default_service_option").length < 1){
-          $('p .service').append(default_service_option)
-        }
-        $("#portSelect").css('visibility', 'hidden')
-        $("#serviceSelect").css('visibility', 'hidden')
-        $('#outputItemFieldPort').css("display", 'none')
-        $('#outputItemFieldService').css("display", 'none')
-        break
+        this.appendDefaultOptions();
+        break;
     }
-
-
-    if (carrier == "YangMing") {
-      $('p .cntr_size option[value=6]').text("20FT OpenTop（Ingage）")
-      $('p .cntr_size option[value=7]').text("40FT OpenTop（Ingage）")
-      $('p .cntr_size option[value=8]').text("20FT FlatRack（Ingage）")
-      $('p .cntr_size option[value=9]').text("40FT FlatRack（Ingage）")
-    } else {
-      $('p .cntr_size option[value=6]').text("20FT OpenTop")
-      $('p .cntr_size option[value=7]').text("40FT OpenTop")
-      $('p .cntr_size option[value=8]').text("20FT FlatRack")
-      $('p .cntr_size option[value=9]').text("40FT FlatRack")
-    }
+  
+    // Handle visibility and display of port and service fields
+    this.toggleVisibility(carrier);
+  
+    // Adjust container size options for YangMing
+    // Temporary ignore
+    // this.adjustContainerSize(carrier);
   }
 
-  async computeDem(){
-    let cntr_volume_set = {}
+  handleStartCount(event){
+    $('[class="start_countModal"]').css('display', 'none')
+    const carrier_id = event.target.selectedOptions[0].value;
+    $(`#start_countModal_${carrier_id}`).css("display","block")
+  }
+  
+  appendPortOptions(options) {
+    $('p #default_port_option').remove();
+    $('p .port').append(options);
+    if ($("#default_service_option").length < 1) {
+      $('p .service').append(this.defaultServiceOption);
+    }
+  }
+  
+  appendServiceOptions(options) {
+    $('p #default_service_option').remove();
+    $('p .service').append(options);
+    if ($("#default_port_option").length < 1) {
+      $('p .port').append(this.defaultPortOption);
+    }
+  }
+  
+  appendDefaultOptions() {
+    if ($("#default_port_option").length < 1) {
+      $('p .port').append(this.defaultPortOption);
+    }
+    if ($("#default_service_option").length < 1) {
+      $('p .service').append(this.defaultServiceOption);
+    }
+  }
+  
+  toggleVisibility(carrier) {
+    const isPortVisible = carrier === "WanHai" || carrier === "JinJiang";
+    const isServiceVisible = carrier === "Cosco";
+  
+    $("#portSelect").css('visibility', isPortVisible ? 'visible' : 'hidden');
+    $("#serviceSelect").css('visibility', isServiceVisible ? 'visible' : 'hidden');
+    $('#outputItemFieldPort').css("display", isPortVisible ? 'flex' : 'none');
+    $('#outputItemFieldService').css("display", isServiceVisible ? 'flex' : 'none');
+  }
+  
+  
+  // adjustContainerSize(carrier) {
+  //   if (carrier === "YangMing") {
+  //     $('p .cntr_size option[value=6]').text("20FT OpenTop（Ingage）");
+  //     $('p .cntr_size option[value=7]').text("40FT OpenTop（Ingage）");
+  //     $('p .cntr_size option[value=8]').text("20FT FlatRack（Ingage）");
+  //     $('p .cntr_size option[value=9]').text("40FT FlatRack（Ingage）");
+  //   } else {
+  //     $('p .cntr_size option[value=6]').text("20FT OpenTop");
+  //     $('p .cntr_size option[value=7]').text("40FT OpenTop");
+  //     $('p .cntr_size option[value=8]').text("20FT FlatRack");
+  //     $('p .cntr_size option[value=9]').text("40FT FlatRack");
+  //   }
+  // }
+  
+
+  async computeDem() {
+    let cntr_volume_set = {};
     cntr_volume_set[$('.cntr_size').val()] = [$('.container_volume').val()];
+  
+    // 'searchAppendItem' クラスの要素をループして追加
     $(`[class*="searchAppendItem"]:not(.gridBtn):not(.cntr_size)`).each(function() {
-      // container_volumeだけをループ
       let id = $(this).attr('id');
       let num = id.split('_')[1];
       let type = $(`#cntrSize_${num}`).val();
-      let volume = $(`#containerVolume_${num}`).val()
-
+      let volume = $(`#containerVolume_${num}`).val();
+  
       // 同じキーの場合は配列に追加
       if (!cntr_volume_set[type]) {
         cntr_volume_set[type] = [];
       }
-
       cntr_volume_set[type].push(volume);
     });
-
-    var Service = $('.service')
-    var Start = $('.start');
-    var Finish = $('.finish');
-    var Calc = $('.calc')
-    var Free = $('.free_time')
-    var Carrier = $('.carrier_name')
-    var Port = $('.port')
-
-    var data = await $.ajax({
-      type: 'GET',
-      url: '/computings/search',
-      data: {
-        service: Service.val(),
-        start: Start.val(),
-        finish: Finish.val(),
-        calc: Calc.val(),
-        free: Free.val(),
-        carrier: Carrier.val(),
-        port: Port.val(),
-        cntr_volume_set: cntr_volume_set
-      },
-      dataType: 'json'
-    });
-
-    const date = new Date(Start.val())
-    let year = date.getFullYear();
-    let month = date.getMonth() + 1;
-
-    if (!data.job){
-      $('#calendar').empty();
-      this.update(year, month, {show: 1, build: "new"}, this.holidays)
-      $("#errorMsg").css('display','block')
-      $("#errorMsg").text(data.message)
-      $('#modal-container').removeClass('active');
-      this.clearInput()
-      return
-    } else {
-      $('#calendar').empty();
-      this.updateBreakDown()
-      $("#errorMsg").text("")
-      $("#errorMsg").css('display','none')
+    try {
+      var data = await $.ajax({
+        type: 'GET',
+        url: '/computings/search',
+        data: {
+          service: $('.service').val(),
+          start: $('.start').val(),
+          finish: $('.finish').val(),
+          calc: $('.calc').val(),
+          free: $('.free_time').val(),
+          carrier: $('.carrier_name').val(),
+          port: $('.port').val(),
+          cntr_volume_set: cntr_volume_set
+        },
+        dataType: 'json'
+      });
+  
+      const date = new Date($('.start').val());
+      let year = date.getFullYear();
+      let month = date.getMonth() + 1;
+  
+      if (data.status !== "ok") {
+        // エラーが発生した場合の処理
+        $('#calendar').empty();
+        this.update(year, month, { show: 1, build: "new" }, this.holidays);
+        $("#errorMsg").show().text(data.message);
+        $('#modal-container').removeClass('active');
+        this.clearInput();
+        return;
+      } else {
+        // 正常時の処理
+        $('#calendar').empty();
+        this.updateBreakDown();
+        $("#errorMsg").hide().text("");
+      }
+  
+      const months = [
+        getYearMonth(date),
+        getYearMonth(new Date($(".finish").val()))
+      ];
+  
+      const config = {
+        show: getMonthsDifference(months[0], months[1]),
+        build: "update",
+        start: data.start,
+        finish: data.finish,
+        carrier: data.carrier,
+        service: data.service,
+        port: data.port,
+        startCount: data.start_count,
+        totalAmount: data.total_amount,
+        events: data.calendar_events,
+        summary: data.amount_summary
+      };
+  
+      this.update(year, month, config, this.holidays);
+    } catch (error) {
+      // エラー処理
+      console.log()
+      console.error('Error in computeDem:', error);
+      $("#errorMsg").show().text("通信エラーが発生しました。もう一度試してください。");
     }
-
-    const months = [getYearMonth(date), getYearMonth(new Date(Finish.val()))];
-    const config = {
-      // 起算日の月とpick日の月までの間の月の数
-      show: getMonthsDifference(months[0], months[1]),
-      build: "update",
-      start: data.start,
-      finish: data.finish,
-      carrier: data.carrier,
-      service: data.service,
-      type: data.type,
-      port: data.port,
-      volume: data.volume,
-      startCount: data.start_count,
-      freeStart: data.free_period[0],
-      freeFinish: data.free_period[1],
-      firstRangeStart: data.first_each_day[0][0],
-      firstRangeFinish: data.first_each_day[0].slice(-1)[0],
-      secondRangeStart: data.second_each_day[0][0],
-      secondRangeFinish: data.second_each_day[0].slice(-1)[0],
-      thirdRangeStart: data.third_each_day[0][0],
-      thirdRangeFinish: data.third_each_day[0].slice(-1)[0],
-      fourthRangeStart: data.fourth_each_day[0][0],
-      fourthRangeFinish: data.fourth_each_day[0].slice(-1)[0],
-      firstDateCount: data.first_each_day[1], 
-      secondDateCount: data.second_each_day[1], 
-      thirdDateCount: data.third_each_day[1],
-      fourthDateCount: data.fourth_each_day[1], 
-      firstAmount: data.first_amount,
-      secondAmount:data.second_amount,
-      thirdAmount: data.third_amount,
-      fourthAmount: data.fourth_amount,
-      firstTariff: data.first_tariff,
-      secondTariff: data.second_tariff,
-      thirdTariff: data.third_tariff,
-      fourthTariff: data.fourth_tariff,
-      firstDisplay: data.first_display,
-      secondDisplay: data.second_display,
-      thirdDisplay: data.third_display,
-      fourthDisplay: data.fourth_display,
-      totalAmount: data.total_amount
-    };
-
+  
+    // 年月を取得する関数
     function getYearMonth(date) {
       const year = date.getFullYear();
-      const month = (date.getMonth() + 1).toString().padStart(2, '0'); // 月は0から始まるので +1
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
       return `${year}-${month}`;
     }
-
+  
+    // 月の差を計算する関数
     function getMonthsDifference(start, end) {
-      const [startYear, startMonth] = start.split('-').map(Number); // 'YYYY-MM'を分割して数値に変換
+      const [startYear, startMonth] = start.split('-').map(Number);
       const [endYear, endMonth] = end.split('-').map(Number);
-    
-      // 年と月を使って総月数を計算
-      const startTotalMonths = startYear * 12 + startMonth; // 開始年月の総月数
-      const endTotalMonths = endYear * 12 + endMonth; // 終了年月の総月数
-    
-      // 開始月と終了月が同じなら差は 0 にする
+  
+      const startTotalMonths = startYear * 12 + startMonth;
+      const endTotalMonths = endYear * 12 + endMonth;
+  
       if (startTotalMonths === endTotalMonths) {
         return 1;
       }
-    
-      // 月数の差を求め、終了月も含めるために +1
+  
       return endTotalMonths - startTotalMonths + 1;
     }
-    this.update(year, month, config, this.holidays);
   }
+  
 
   update(year, month, config, holidays){
-    const weeks = ['日', '月', '火', '水', '木', '金', '土'];
+    const weeks = this.weeks;
+    const calendarLabels = this.calendarLabels
     function showCalendar(year, month) {
       for (let i = 0; i < config.show; i++) {
-        const calendarHtml = generateCalendar(year, month, holidays);
+        const calendarHtml = generateCalendar(year, month, holidays, calendarLabels);
         const $sec = $(`<section class="slide ${i == 0 ? "current" : ""}" id="month_${i}"></section>`);
         $sec.html(calendarHtml);
         $('#calendar').append($sec);
@@ -371,7 +423,7 @@ export default class extends Controller {
       }
     }
 
-    function generateCalendar(year, month, holidays) {
+    function generateCalendar(year, month, holidays, calendarLabels) {
       const startDate = new Date(year, month - 1, 1); // 月の最初の日を取得
       const endDate = new Date(year, month, 0); // 月の最後の日を取得
       const endDayCount = endDate.getDate(); // 月の末日
@@ -386,8 +438,9 @@ export default class extends Controller {
       calendarHtml += `<button id="prev" style="display:${showArrow};" class="leftArrow" type="button" data-action="click->home#caledarBehind">&lt;</button>`
       calendarHtml += `<h1 class="calndarMonth">${year}年${month}月</h1>`;
       calendarHtml += `<button id="next" style="display:${showArrow};" class="rightArrow" type="button" data-action="click->home#caledarAhead">&gt;</button>`
+      calendarHtml += `<input type="submit" name="commit" value="入力画面表示" id="open_modal" class="startBtn" data-action="click->home#openModal" data-disable-with="入力画面表示">`
       calendarHtml += `</div>`
-      calendarHtml += '<table>';
+      calendarHtml += '<table class="calendar">';
 
       // 曜日の行を作成
       for (let i = 0; i < weeks.length; i++) {
@@ -409,7 +462,7 @@ export default class extends Controller {
             calendarHtml += `<td class="is-disabled">${num}</td>`;
             dayCount++;
           } else {
-            calendarHtml += setCalendarStyle(config, year, month, dayCount, holidays)
+            calendarHtml += setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels)
             dayCount++;
           }
         }
@@ -426,58 +479,23 @@ export default class extends Controller {
       return holidays.includes(theDate) ? true : false
     }
 
-    function setCalendarStyle(config, year, month, dayCount, holidays){
+    function setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels){
       let defaultStyle = isHoliday(year, month, dayCount, holidays) ? "calendar_td holiday" : "calendar_td"
-      let theDataDate = `${year}-${month}-${dayCount}`
+      let theDataDate = `${year}-${('0' + month).slice(-2)}-${('0' + dayCount).slice(-2)}`;
       let defaultHTML = `<td class="${defaultStyle}" data-date="${theDataDate}"><div class="dayNum">${dayCount}</div>`
-      if (config.build == "new"){
+      if (config.build === "new" || config.events[theDataDate] == undefined) {
         return defaultHTML + "<p></p></td>";
       }
+      let eventData = config.events[theDataDate].compute_elements.details
+      let group = eventData[0].group
+      let label = calendarLabels[group] || "";
 
-      var theDate = Number(`${year}${String(month).padStart(2, '0')}${String(dayCount).padStart(2, '0')}`)
-      var freeStart = Number(config.freeStart.replace(/-/g, ''))
-      var freeFinish = Number(config.freeFinish.replace(/-/g, ''))
-      var firstStart = Number((config.firstRangeStart || '0').replace(/-/g, ''))
-      var firstFinish = Number((config.firstRangeFinish || '0').replace(/-/g, ''))
-      var secondStart = Number((config.secondRangeStart || '0').replace(/-/g, ''))
-      var secondFinish = Number((config.secondRangeFinish || '0').replace(/-/g, ''))
-      var thirdStart = Number((config.thirdRangeStart || '0').replace(/-/g, ''))
-      var thirdFinish = Number((config.thirdRangeFinish || '0').replace(/-/g, ''))
-      var fourthStart = Number((config.fourthRangeStart || '0').replace(/-/g, ''))
-      var fourthFinish = Number((config.fourthRangeFinish || '0').replace(/-/g, ''))
-
-      if (theDate == freeStart){
-        return defaultHTML + `<p class="freeStart">フリータイム</p></td>` + "</td>";
-      } else if(theDate == freeFinish) {
-        return defaultHTML + `<p class="freeFinish"></p></td>` + "</td>";
-      } else if (theDate > freeStart && theDate < freeFinish)  {
-        return defaultHTML + `<p class="freeBetween"></p></td>` + "</td>";
-      } else if (theDate == firstStart) {
-        return defaultHTML + `<p class="firstStart">超過期間&#x2460;</p></td>` + "</td>";
-      } else if (theDate == firstFinish) {
-        return defaultHTML + `<p class="firstFinish"></p></td>` + "</td>";
-      } else if (theDate > firstStart && theDate < firstFinish) {
-        return defaultHTML + `<p class="firstBetween"></p></td>` + "</td>";
-      } else if (theDate == secondStart) {
-        return defaultHTML + `<p class="secondStart">超過期間&#x2461;</p></td>` + "</td>";
-      } else if (theDate == secondFinish) {
-        return defaultHTML + `<p class="secondFinish"></p></td>` + "</td>";
-      } else if (theDate > secondStart && theDate < secondFinish) {
-        return defaultHTML + `<p class="secondBetween"></p></td>` + "</td>";
-      } else if (theDate == thirdStart) {
-        return defaultHTML + `<p class="thirdStart">超過期間&#x2462;</p></td>` + "</td>";
-      } else if (theDate == thirdFinish) {
-        return defaultHTML + `<p class="thirdFinish"></p></td>` + "</td>";
-      } else if (theDate > thirdStart && theDate < thirdFinish) {
-        return defaultHTML + `<p class="thirdBetween"></p></td>` + "</td>";
-      } else if (theDate == fourthStart) {
-        return defaultHTML + `<p class="fourthStart">超過期間&#x2463;</p></td>` + "</td>";
-      } else if (theDate == fourthFinish) {
-        return defaultHTML + `<p class="fourthFinish"></p></td>` + "</td>";
-      } else if (theDate > fourthStart && theDate < fourthFinish) {
-        return defaultHTML + `<p class="fourthBetween"></p></td>` + "</td>";
+      if (["freeStart", "freeBetween", "freeFinish"].includes(group)) {
+        return `${defaultHTML}<div class="color ${group}">${label}</div></td>`;
       } else {
-        return defaultHTML + "<p></p></td>";
+        let total_by_the_day = config.events[theDataDate].compute_total_by_the_day
+
+        return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}"><span class="tooltip">${total_by_the_day}円</span>${label}</div></td>`
       }
     }
 
@@ -495,67 +513,115 @@ export default class extends Controller {
       $("#amountItemField_2").css("visibility", "hidden") 
       $("#amountItemField_3").css("visibility", "hidden") 
       $("#amountItemField_4").css("visibility", "hidden")
-      $("#amountTotalNum").text('0')
-      $("#amountVolumeNum").text('0')
+      $("[class*='amountItemBreakDownDetail_']").css("display", "none");
+    } else {
+      let index = 0;
+      let smallTotals = [[], [], [], []]; // 各種小計をまとめる配列
+      
+      $.each(config.summary, function (key, val) {
+        // 小計を計算して各配列に追加
+        smallTotals[0].push(val.first_days * val.volume * val.first_tariff);
+        smallTotals[1].push(val.second_days * val.volume * val.second_tariff);
+        smallTotals[2].push(val.third_days * val.volume * val.third_tariff);
+        smallTotals[3].push(val.fourth_days * val.volume * val.fourth_tariff);
+      
+        // 各種データをループで設定
+        for (let i = 1; i <= 4; i++) {
+          let dateCount = val[`${ordinalToKey(i)}_days`]
+
+          if (dateCount > 0) {
+            $(`#amountDateCount_${i}_${index}`).text(dateCount);
+            $(`#amountVolumeNum_${i}_${index}`).text(val.volume);
+            $(`#amountTariff_${i}_${index}`).text(val[`${ordinalToKey(i)}_tariff`]);
+            let smallTotalAmount = dateCount * val[`${ordinalToKey(i)}_tariff`] * val.volume
+            $(`#amountSmallTotal_${i}_${index}`).text(smallTotalAmount)
+
+            $(`#amountDateCount_${i}_${index}, 
+            #amountVolumeNum_${i}_${index}, 
+            #amountTariff_${i}_${index}, 
+            #amountSmallTotal_${i}_${index}`).css('display', 'block');
+         
+
+            $(`.amountItemBreakDownDetail_${i}`).css("display", "flex")
+            $(`#amountItemField_${i}`).css("visibility", "visible");
+          } else {
+            $(`.amountItemBreakDownDetail_${i}`).css("display", "none")
+            $(`#amountDateCount_${i}_${index}, 
+            #amountVolumeNum_${i}_${index}, 
+            #amountTariff_${i}_${index}, 
+            #amountSmallTotal_${i}_${index}`).css('display', 'none');         
+            $(`#amountItemField_${i}`).css("visibility", "hidden");
+          }
+        }
+
+        if (index === 2) {
+          return false; // ループを終了 (ビューが3つだけしか入らないため)
+        }
+        index++;
+      });
+
+      // 合計を計算して表示
+      smallTotals.forEach((totals, i) => {
+        let totalSum = totals.reduce((sum, current) => sum + current, 0);
+        $(`#amountSmallTotalNum_${i + 1}`).text(totalSum);
+      });
+
+      /**
+       * 順序 (1, 2, 3, 4) を対応するキー名 (first, second, third, fourth) に変換する関数
+       */
+      function ordinalToKey(ordinal) {
+        return ["first", "second", "third", "fourth"][ordinal - 1];
+      }      
     }
 
-    if (config.firstDisplay){
-      $("#amountItemField_1").css("visibility", "visible") 
-      $("#amountDateCount_1").text(config.firstDateCount)
-      $("#amountSmallTotalNum_1").text(config.firstAmount)
-      $("#amountTariff_1").text(config.firstTariff)
-    }
-
-    if (config.secondDisplay){
-      $("#amountItemField_2").css("visibility", "visible") 
-      $("#amountDateCount_2").text(config.secondDateCount)
-      $("#amountSmallTotalNum_2").text(config.secondAmount)
-      $("#amountTariff_2").text(config.secondTariff)
-    }
-    if (config.thirdDisplay){
-      $("#amountItemField_3").css("visibility", "visible")
-      $("#amountDateCount_3").text(config.thirdDateCount)
-      $("#amountSmallTotalNum_3").text(config.thirdAmount)
-      $("#amountTariff_3").text(config.thirdTariff)
-    }
-    if (config.fourthDisplay){
-      $("#amountItemField_4").css("visibility", "visible")
-      $("#amountDateCount_4").text(config.fourthDateCount)      
-      $("#amountSmallTotalNum_4").text(config.fourthAmount)
-      $("#amountTariff_4").text(config.fourthTariff)
-    }
     $("#amountTotalNum").text(config.totalAmount)
     $("[id='amountVolumeNum']").text(config.volume)
   }
 
   updateOutput(config='clear'){
+    $("#type_volumeOutput").remove()
     if(config == 'clear'){
-      $('#carrierOutput').text("")
-      $('#portOutput').text("")
-      $('#serviceOutput').text("")
-      $('#typeOutput').text("")
-      $('#startOutput').text("")
-      $('#finishOutput').text("")
-      $('#numOutput').text("")
-      $('#startCountOutput').text("")
+      $('#typeOutput, #volumeOutput, #carrierOutput, #portOutput, #serviceOutput, #typeOutput, #startOutput, #finishOutput, #startCountOutput').text('');
+      $("#type_volumeOutput").remove();
     } else {
+      let type_volume = ""
+      $.each(config.summary, function (key, val) {
+        type_volume += `<div class="outputItemResult" id="type_volumeOutput">${key}: ${val.volume}</p>`
+      })
       $('#carrierOutput').text(config.carrier)
       $('#portOutput').text(config.port)
       $('#serviceOutput').text(config.service)
-      $('#typeOutput').text(config.type)
       $('#startOutput').text(config.start)
       $('#finishOutput').text(config.finish)
-      $('#numOutput').text(`${config.volume}本`)
       $('#startCountOutput').text(config.startCount)
+      // 1つ目のオブジェクトを取得
+const firstSummary = Object.values(config.summary)[0];
+const secondSummary = Object.values(config.summary)[1];
+const thirdSummary = Object.values(config.summary)[2];
+
+if(firstSummary != undefined){
+  const key = Object.keys(config.summary)[0];
+  $('#typeOutput_1').text(key)
+  $('#volumeOutput_1').text(firstSummary.volume)
+}
+if(secondSummary != undefined){
+  const key = Object.keys(config.summary)[1];
+  $('#typeOutput_2').text(key)
+  $('#volumeOutput_2').text(secondSummary.volume)
+}
+if(thirdSummary != undefined){
+  const key = Object.keys(config.summary)[2];
+  $('#typeOutput_3').text(key)
+  $('#volumeOutput_3').text(thirdSummary.volume)
+}
+
+      // $('#typeOutput').text(config.)
+      // $('#volumeOutput').text(config.startCount)
     }
   }
 
   clearInput(){
-    $("#startDate").val("")
-    $("#finishDate").val("")
-    $("#carrierName").val("")
-    $("#cntrSize").val("")
-    $("#containerVolume").val("")
+    $("#startDate, #finishDate, #carrierName, #cntrSize, #cntrType, #containerVolume").val('');
     $(`[class*="searchAppendItem"]`).remove();
     $("#start_cal").prop("disabled", true)
     $("#start_cal").css("cursor", "default")
@@ -625,6 +691,7 @@ export default class extends Controller {
 
   handleTypeSelect(event){
     const selected = event.currentTarget.value
+    
     if(selected.length < 1){
       this.updateOptionDisplay([])
     } else {
@@ -637,9 +704,13 @@ export default class extends Controller {
     $(`[class*="typeSelectOption"]`).each(function() {
       $(this).prop("selected", false);
       let value = $(this).val();
-      // valueArray が空の場合すべて "none"、それ以外は条件に応じて切り替え
-      let changeTo = valueArray.length === 0 || !valueArray.includes(Number(value)) ? "none" : "block";
-      $(this).css("display", changeTo);
+      let changeTo = valueArray.length === 0 || !valueArray.includes(Number(value)) ? "close" : "open";
+
+      if (changeTo == "open"){
+        $(`#option-hide-${value}`).contents().unwrap()
+      } else if ($(`#option-hide-${value}`).length === 0 && changeTo == "close"){
+        $(this).wrap(`<span class="option-hide" id="option-hide-${value}"></span>`);
+      }
     });
   }
 
@@ -669,5 +740,10 @@ export default class extends Controller {
       $("#start_cal").prop("disabled", true)
       $("#start_cal").css("cursor", "default")
     }
+  }
+
+  handleTooltip(event){
+    $(`[class="tooltip"]`).css("display", "none")
+    $(event.currentTarget).find(".tooltip").css("display", "flex");
   }
 }

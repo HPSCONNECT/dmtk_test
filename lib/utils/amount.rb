@@ -1,18 +1,29 @@
 class Utils::Amount
-  def initialize(tariff, each_day, volume)
-    @volume = volume
-    @total_price = [tariff[0], tariff[1], tariff[2], tariff[3]]
+  def initialize(incurred_days, ranges, tariff, type_volume_hash)
+    @incurred_days = incurred_days
+    @ranges = ranges
     @tariff = tariff
-    @detail_dates = [each_day[4]&.size, each_day[5]&.size, each_day[6]&.size, each_day[7]&.size]
+    @type_volume_hash = type_volume_hash
   end
 
-  def calc
-    #tariffは４番目から開始で７まで ["SITC", "dem", 1, ALL, 3000, 6000, 9000, 12000]
-    @detail_dates.each.with_index(4) do |num, i|
-      next if num.nil?
-      price = num*@tariff[i].to_i*@volume
-      @total_price << price
+  def generate
+    incurred_summary = {}
+    @ranges.each do |cntr_type, range|
+      tariff = @tariff[cntr_type]
+      cntr_type_name = FreeCalc::TYPE.key(cntr_type.to_i).to_s
+      incurred_summary[cntr_type_name] = { 
+        first_days: 0, second_days: 0, third_days: 0, fourth_days: 0,
+        first_tariff: tariff[0], second_tariff: tariff[1], third_tariff: tariff[2], fourth_tariff: tariff[3],
+        volume: @type_volume_hash[cntr_type.to_s]
+      }
+    
+      @incurred_days.each.with_index(1) do |_, index|
+        whichone = range.find_index { |start_val, end_val| (start_val..end_val).cover?(index) }
+        key = %i[first_days second_days third_days fourth_days][whichone]
+ 
+        incurred_summary[cntr_type_name][key] += 1
+      end
     end
-    @total_price
+    incurred_summary
   end
 end

@@ -13,7 +13,7 @@
 ActiveRecord::Schema[7.2].define(version: 2022_05_25_104929) do
   create_table "carriers", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
-    t.boolean "active_flg", default: true
+    t.boolean "active_flag", default: true
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
   end

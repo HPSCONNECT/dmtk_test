@@ -3,6 +3,7 @@
 ````
 $ ./bin/importmap pin flatpickr
 $ ./bin/importmap pin flatpickr/dist/l10n/ja
+open coverage/index.html
 ````
 
 1. URL取得

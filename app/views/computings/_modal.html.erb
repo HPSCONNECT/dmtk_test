@@ -1,4 +1,31 @@
 <div class="searchSection" id="modal-container">
+  <div class="searchItemField">
+    <p class="searchItemName">
+      <%= image_tag 'vessel.png', alt: 'Vessel Image', class: 'icon' %>
+      船社名
+    </p>
+    <p class="searchItemSelect">
+      <%= select_tag "", 
+        options_for_select([["選択してください", ""]] + @carriers.map { |c| [c.name, c.carrier_id] }, ""), 
+        data: { action: "change->home#setExceptionByCarrier change->home#handleStartCount change->home#onChange" }, 
+        class: "carrier_name", 
+        id: "carrierName" %>
+    </p>
+  </div>
+
+  <div class="searchItemField">
+    <p class="searchItemName">
+      起算方法
+      <button class="hint--right hint--info" data-hint="ここに色々説明を入れます">
+      <i class="fa fa-question-circle" style="margin-left:10px;"></i></button>
+    </p>
+    <% @start_counts.each do |start_count| %>
+      <div class="start_countModal" style="display:none" id="start_countModal_<%= start_count[1]%>">
+        <%= start_count[0] %>
+      </div>
+    <% end %>
+  </div>
+
   <div class="searchItemField modal-wrapper">
     <a href="#" class="modal-close" data-action="click->home#closeModal">&times;</a>
     <p class="searchItemName">
@@ -31,28 +58,15 @@
         } %>
     </p>
   </div>
-  <div class="searchItemField">
-    <p class="searchItemName">
-      <%= image_tag 'vessel.png', alt: 'Vessel Image', class: 'icon' %>
-      船社名
-    </p>
-    <p class="searchItemSelect">
-      <%= select_tag "", 
-        options_for_select([["選択してください", ""]] + @carriers.map { |c| [c.name, c.id] }, ""), 
-        data: { action: "change->home#setExceptionByCarrier change->home#onChange" }, 
-        class: "carrier_name", 
-        id: "carrierName" %>
-    </p>
-  </div>
 
   <div class="searchItemField">
     <p class="searchItemName">
       <%= image_tag 'container.png', alt: 'Container Image', class: 'icon' %>
-      コンテナ種類
+      タイプ
     </p>
     <p class="searchItemSelect">
       <%= select_tag "",
-        options_for_select([["選択してください", nil]] + FreeCalc::BIG_TYPE.map{ |k, v| [k, v] }),
+        options_for_select([["選択してください", ""]] + FreeCalc::BIG_TYPE.map { |k, v| [k, v] }, ""),
         data: { action: "change->home#onChange change->home#handleTypeSelect" },
         class: "cntr_type",
         id: "cntrType"
@@ -99,7 +113,7 @@
   <div class="searchItemField" id="portSelect" style="visibility:hidden;">
     <p class="searchItemName">
     <i class="fa-solid fa-anchor"></i>
-      PORT
+      揚げ港
     </p>
     <p class="searchItemSelect">
       <%= select_tag "", raw("<option id='default_port_option'>ALL</option>"), class: "port" %>
@@ -117,7 +131,7 @@
   </div>
 
   <div class="searchBtnSection">
-    <%= submit_tag "計算する", disabled: true, id: "start_cal", class: "startBtn", data: {action: "click->home#computeDem"} %>
     <%= submit_tag "クリア", class: "cancelBtn", data: {action: "click->home#clearInput"} %>
+    <%= submit_tag "計算する", disabled: true, id: "start_cal", class: "startBtn", data: {action: "click->home#computeDem"} %>
   </div>
 </div>

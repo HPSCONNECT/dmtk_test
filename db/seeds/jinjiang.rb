@@ -93,7 +93,7 @@ def set_attr_computing
 end
 
 free_calcs.each do |free_calc|
-  next if free_calc.port == "Not Naha"
+  next if free_calc.port == "Except Naha"
   build_other_port(free_calc) 
 end
 
