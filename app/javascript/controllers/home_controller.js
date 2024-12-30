@@ -7,6 +7,35 @@ export default class extends Controller {
   static targets = ["finish", "start"]
 
   initialize() {
+    const currentURL = window.location.href;
+    const lastTwoChars = currentURL.slice(-2);
+    let labels = {}
+    if(lastTwoChars == 'ja'){
+      labels = localeDataJA.js
+    } else {
+      labels = localeDataEN.js
+    }
+
+    this.weeks = labels.weeks
+    this.pls_select = labels.pls_select
+    this.month_array = labels.month_array
+    this.free_time = labels.free_time
+    this.start_date = labels.start_date
+    this.finish_date = labels.finish_date
+    this.language = labels.language
+    this.delete_btn = labels.delete_btn
+    let wanhai_service_1 = labels.wanhai_service_1
+    let wanhai_service_2 = labels.wanhai_service_2
+    let jj_port_1 = labels.jj_port_1
+    let jj_port_2 = labels.jj_port_2
+    let cosco_service_1 = labels.cosco_service_1
+    let cosco_service_2 = labels.cosco_service_2
+    this.date_error = labels.errors.date
+    this.cntr_type_error = labels.errors.cntr_type
+    this.label_sets = labels
+
+
+
     const today= new Date();
     const holidays = holiday_jp.between(new Date(today.getFullYear() -3, today.getMonth(), 1), new Date(today.getFullYear() +3, today.getMonth() + 1, 0));
     holidays.push(
@@ -50,9 +79,6 @@ export default class extends Controller {
     const openTopValueArr = [6,7]
     const flatRackValueArr = [8,9]
 
-    const weeks = ['日', '月', '火', '水', '木', '金', '土']
-    this.weeks = weeks
-
     const valueMapping = {
       0: dryValueArr,
       1: reeferValueArr,
@@ -62,40 +88,40 @@ export default class extends Controller {
     this.valueMapping = valueMapping
 
     const containerOptions = [
-      { value: "", text: "選択してください", class: "typeSelectOption", visible: false },
-      { value: "1", text: "20FT DRY",class: "typeSelectOption", visible: false },
-      { value: "2", text: "40FT DRY", class: "typeSelectOption", visible: false },
-      { value: "3", text: "40FT HighCube DRY", class: "typeSelectOption", visible: false },
-      { value: "4", text: "20FT Reefer", class: "typeSelectOption", visible: false },
-      { value: "5", text: "40FT HighCube Reefer", class: "typeSelectOption", visible: false },
-      { value: "6", text: "20FT OpenTop", class: "typeSelectOption", visible: false },
-      { value: "7", text: "40FT OpenTop", class: "typeSelectOption", visible: false },
-      { value: "8", text: "20FT FlatRack", class: "typeSelectOption", visible: false },
-      { value: "9", text: "40FT FlatRack", class: "typeSelectOption", visible: false }
+      { value: "", text: `${labels.pls_select}`, class: "typeSelectOption", group: "emptyGroup"} ,
+      { value: "1", text: "20FT DRY",class: "typeSelectOption", group: "dryGroup" },
+      { value: "2", text: "40FT DRY", class: "typeSelectOption", group: "dryGroup" },
+      { value: "3", text: "40FT HighCube DRY", class: "typeSelectOption", group: "dryGroup" },
+      { value: "4", text: "20FT Reefer", class: "typeSelectOption", group: "rfGroup" },
+      { value: "5", text: "40FT HighCube Reefer", class: "typeSelectOption", group: "rfGroup" },
+      { value: "6", text: "20FT OpenTop", class: "typeSelectOption", group: "spGroup" },
+      { value: "7", text: "40FT OpenTop", class: "typeSelectOption", group: "spGroup" },
+      { value: "8", text: "20FT FlatRack", class: "typeSelectOption", group: "spGroup" },
+      { value: "9", text: "40FT FlatRack", class: "typeSelectOption", group: "spGroup" }
     ];
     this.containerOptions = containerOptions
 
     const calendarLabels = {
-      freeStart: "フリータイム",
-      firstStart: "超過期間&#x2460;",
-      secondStart: "超過期間&#x2461;",
-      thirdStart: "超過期間&#x2462;",
-      fourthStart: "超過期間&#x2463;"
+      freeStart: labels.free_time,
+      firstStart: labels.excess_days + "&#x2460;",
+      secondStart: labels.excess_days + "&#x2461;",
+      thirdStart: labels.excess_days + "&#x2462;",
+      fourthStart: labels.excess_days + "&#x2463;"
     };
     this.calendarLabels = calendarLabels
 
     const defaultPortOption = `<option id="default_port_option">ALL</option>`;
     const optionWanhai = `
-      <option id="port_optional" value="Tokyo&Osaka">東京港か大阪港</option>
-      <option id="port_optional" value="Except Tokyo&Osaka">東京港と大阪港以外</option>
+      <option id="port_optional" value="Tokyo&Osaka">${wanhai_service_1}</option>
+      <option id="port_optional" value="Except Tokyo&Osaka">${wanhai_service_2}</option>
     `;
     const optionJinJiang = `
-      <option id="port_optional" value="Naha">那覇</option>
-      <option id="port_optional" value="Except Naha">那覇以外</option>
+      <option id="port_optional" value="Naha">${jj_port_1}</option>
+      <option id="port_optional" value="Except Naha">${jj_port_2}</option>
     `;
     const optionCosco = `
-      <option id="service_optional" value="Japan China Service">日中航路</option>
-      <option id="service_optional" value="Except Japan China Service">日中航路以外</option>
+      <option id="service_optional" value="Japan China Service">${cosco_service_1}</option>
+      <option id="service_optional" value="Except Japan China Service">${cosco_service_2}</option>
     `;
     const defaultServiceOption = `<option id="default_service_option">ALL</option>`;
     this.defaultPortOption = defaultPortOption
@@ -106,14 +132,13 @@ export default class extends Controller {
   }
 
   connect(){
-    var holidays = this.holidays
-
-    $(".typeSelectOption").each(function(index) {
-      $(this).wrap('<span class="option-hide" id="option-hide-' + (index+1) + '"></span>');
-    });
+    let holidays = this.holidays
+    let start_date = this.start_date
+    let finish_date = this.finish_date
+    let language = this.language
 
     flatpickr(this.startTarget,{
-      locale: Japanese,
+      locale: language === "Japanese" ? Japanese : null,
       onChange: (selectedDates, dateStr, instance)=>{
         triggerFinishDatepicker(this.finishTarget, selectedDates)
       },
@@ -121,26 +146,26 @@ export default class extends Controller {
         addColor(dayElem)
       },
       onReady: function (selectedDates, dateStr, instance) {
-        addHtml(instance, "起算日")
+        addHtml(instance, start_date)
         $(".flatpickr-month").addClass("addStyleFlatPicker")
       },
       onMonthChange: function (selectedDates, dateStr, instance) {
-        addHtml(instance, "起算日")
+        addHtml(instance, start_date)
         $(".flatpickr-month").addClass("addStyleFlatPicker")
       }
     });
 
     flatpickr(this.finishTarget,{
-      locale: Japanese,
+      locale: language === "Japanese" ? Japanese : null,
       onDayCreate: function(dObj, dStr, fp, dayElem){
         addColor(dayElem)
       },
       onReady: function (selectedDates, dateStr, instance) {
-        addHtml(instance, "Pick日")
+        addHtml(instance, finish_date)
         $(".flatpickr-month").addClass("addStyleFlatPicker")
       },
       onMonthChange: function (selectedDates, dateStr, instance) {
-        addHtml(instance, "Pick日")
+        addHtml(instance, finish_date)
         $(".flatpickr-month").addClass("addStyleFlatPicker")
       }
     });
@@ -247,7 +272,12 @@ export default class extends Controller {
   handleStartCount(event){
     $('[class="start_countModal"]').css('display', 'none')
     const carrier_id = event.target.selectedOptions[0].value;
-    $(`#start_countModal_${carrier_id}`).css("display","block")
+    if (carrier_id.length > 0){
+      $('#startCountField').css('display', 'block')
+      $(`#start_countModal_${carrier_id}`).css("display","block")
+    } else {
+      $('#startCountField').css('display', 'none')
+    }
   }
   
   appendPortOptions(options) {
@@ -279,8 +309,8 @@ export default class extends Controller {
     const isPortVisible = carrier === "WanHai" || carrier === "JinJiang";
     const isServiceVisible = carrier === "Cosco";
   
-    $("#portSelect").css('visibility', isPortVisible ? 'visible' : 'hidden');
-    $("#serviceSelect").css('visibility', isServiceVisible ? 'visible' : 'hidden');
+    $("#portSelect").css('display', isPortVisible ? 'flex' : 'none');
+    $("#serviceSelect").css('display', isServiceVisible ? 'flex' : 'none');
     $('#outputItemFieldPort').css("display", isPortVisible ? 'flex' : 'none');
     $('#outputItemFieldService').css("display", isServiceVisible ? 'flex' : 'none');
   }
@@ -330,6 +360,7 @@ export default class extends Controller {
           free: $('.free_time').val(),
           carrier: $('.carrier_name').val(),
           port: $('.port').val(),
+          language: this.language,
           cntr_volume_set: cntr_volume_set
         },
         dataType: 'json'
@@ -367,8 +398,10 @@ export default class extends Controller {
         carrier: data.carrier,
         service: data.service,
         port: data.port,
+        freeDay: data.free_day,
         startCount: data.start_count,
-        totalAmount: data.total_amount,
+        calcMethod: data.calc_method,
+        totalAmount: data.total_amount.toLocaleString(),
         events: data.calendar_events,
         summary: data.amount_summary
       };
@@ -376,7 +409,6 @@ export default class extends Controller {
       this.update(year, month, config, this.holidays);
     } catch (error) {
       // エラー処理
-      console.log()
       console.error('Error in computeDem:', error);
       $("#errorMsg").show().text("通信エラーが発生しました。もう一度試してください。");
     }
@@ -408,9 +440,11 @@ export default class extends Controller {
   update(year, month, config, holidays){
     const weeks = this.weeks;
     const calendarLabels = this.calendarLabels
+    const label_sets = this.label_sets
+
     function showCalendar(year, month) {
       for (let i = 0; i < config.show; i++) {
-        const calendarHtml = generateCalendar(year, month, holidays, calendarLabels);
+        const calendarHtml = generateCalendar(year, month, holidays, calendarLabels, label_sets);
         const $sec = $(`<section class="slide ${i == 0 ? "current" : ""}" id="month_${i}"></section>`);
         $sec.html(calendarHtml);
         $('#calendar').append($sec);
@@ -423,11 +457,12 @@ export default class extends Controller {
       }
     }
 
-    function generateCalendar(year, month, holidays, calendarLabels) {
+    function generateCalendar(year, month, holidays, calendarLabels, label_sets) {
       const startDate = new Date(year, month - 1, 1); // 月の最初の日を取得
       const endDate = new Date(year, month, 0); // 月の最後の日を取得
       const endDayCount = endDate.getDate(); // 月の末日
       const lastMonthEndDate = new Date(year, month - 1, 0); // 前月の最後の日の情報
+      const month_array = label_sets.month_array
       let lastMonthendDayCount = lastMonthEndDate.getDate(); // 前月の末日
       const startDay = startDate.getDay(); // 月の最初の日の曜日を取得
       let dayCount = 1; // 日にちのカウント
@@ -436,9 +471,8 @@ export default class extends Controller {
 
       calendarHtml += `<div class="calendarTitle">`
       calendarHtml += `<button id="prev" style="display:${showArrow};" class="leftArrow" type="button" data-action="click->home#caledarBehind">&lt;</button>`
-      calendarHtml += `<h1 class="calndarMonth">${year}年${month}月</h1>`;
+      calendarHtml += `<h1 class="calndarMonth">${year}${month_array[month - 1]}</h1>`;
       calendarHtml += `<button id="next" style="display:${showArrow};" class="rightArrow" type="button" data-action="click->home#caledarAhead">&gt;</button>`
-      calendarHtml += `<input type="submit" name="commit" value="入力画面表示" id="open_modal" class="startBtn" data-action="click->home#openModal" data-disable-with="入力画面表示">`
       calendarHtml += `</div>`
       calendarHtml += '<table class="calendar">';
 
@@ -462,7 +496,7 @@ export default class extends Controller {
             calendarHtml += `<td class="is-disabled">${num}</td>`;
             dayCount++;
           } else {
-            calendarHtml += setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels)
+            calendarHtml += setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels, label_sets)
             dayCount++;
           }
         }
@@ -479,7 +513,7 @@ export default class extends Controller {
       return holidays.includes(theDate) ? true : false
     }
 
-    function setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels){
+    function setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels, label_sets){
       let defaultStyle = isHoliday(year, month, dayCount, holidays) ? "calendar_td holiday" : "calendar_td"
       let theDataDate = `${year}-${('0' + month).slice(-2)}-${('0' + dayCount).slice(-2)}`;
       let defaultHTML = `<td class="${defaultStyle}" data-date="${theDataDate}"><div class="dayNum">${dayCount}</div>`
@@ -489,13 +523,28 @@ export default class extends Controller {
       let eventData = config.events[theDataDate].compute_elements.details
       let group = eventData[0].group
       let label = calendarLabels[group] || "";
+      let explain_calc_method = ""
+
+      if (label_sets.language == "English"){
+        explain_calc_method = `${config.freeDay} days after ${config.startCount.toLowerCase()}`
+      } else {
+        explain_calc_method = `${config.startCount.toLowerCase()} から ${config.freeDay} 日`
+      }
 
       if (["freeStart", "freeBetween", "freeFinish"].includes(group)) {
-        return `${defaultHTML}<div class="color ${group}">${label}</div></td>`;
+        if (group == "freeStart"){
+          return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" class="color ${group}">
+          <span class="tooltip">
+          ${label_sets.calc_method}: <p style="padding-bottom:5px;">${explain_calc_method}</p>
+          ${label_sets.free_time}: <p>${config.calcMethod}</p>
+          </span>${label}</div></td>`;
+        } else {
+          return `${defaultHTML}<div class="color ${group}"><span class="tooltip">${config.startCount}</span>${label}</div></td>`;
+        }
       } else {
         let total_by_the_day = config.events[theDataDate].compute_total_by_the_day
 
-        return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}"><span class="tooltip">${total_by_the_day}円</span>${label}</div></td>`
+        return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}"><span class="tooltip">${total_by_the_day.toLocaleString()}円</span>${label}</div></td>`
       }
     }
 
@@ -532,9 +581,9 @@ export default class extends Controller {
           if (dateCount > 0) {
             $(`#amountDateCount_${i}_${index}`).text(dateCount);
             $(`#amountVolumeNum_${i}_${index}`).text(val.volume);
-            $(`#amountTariff_${i}_${index}`).text(val[`${ordinalToKey(i)}_tariff`]);
+            $(`#amountTariff_${i}_${index}`).text(val[`${ordinalToKey(i)}_tariff`].toLocaleString());
             let smallTotalAmount = dateCount * val[`${ordinalToKey(i)}_tariff`] * val.volume
-            $(`#amountSmallTotal_${i}_${index}`).text(smallTotalAmount)
+            $(`#amountSmallTotal_${i}_${index}`).text(smallTotalAmount.toLocaleString())
 
             $(`#amountDateCount_${i}_${index}, 
             #amountVolumeNum_${i}_${index}, 
@@ -563,7 +612,7 @@ export default class extends Controller {
       // 合計を計算して表示
       smallTotals.forEach((totals, i) => {
         let totalSum = totals.reduce((sum, current) => sum + current, 0);
-        $(`#amountSmallTotalNum_${i + 1}`).text(totalSum);
+        $(`#amountSmallTotalNum_${i + 1}`).text(totalSum.toLocaleString());
       });
 
       /**
@@ -595,28 +644,25 @@ export default class extends Controller {
       $('#finishOutput').text(config.finish)
       $('#startCountOutput').text(config.startCount)
       // 1つ目のオブジェクトを取得
-const firstSummary = Object.values(config.summary)[0];
-const secondSummary = Object.values(config.summary)[1];
-const thirdSummary = Object.values(config.summary)[2];
+      const firstSummary = Object.values(config.summary)[0];
+      const secondSummary = Object.values(config.summary)[1];
+      const thirdSummary = Object.values(config.summary)[2];
 
-if(firstSummary != undefined){
-  const key = Object.keys(config.summary)[0];
-  $('#typeOutput_1').text(key)
-  $('#volumeOutput_1').text(firstSummary.volume)
-}
-if(secondSummary != undefined){
-  const key = Object.keys(config.summary)[1];
-  $('#typeOutput_2').text(key)
-  $('#volumeOutput_2').text(secondSummary.volume)
-}
-if(thirdSummary != undefined){
-  const key = Object.keys(config.summary)[2];
-  $('#typeOutput_3').text(key)
-  $('#volumeOutput_3').text(thirdSummary.volume)
-}
-
-      // $('#typeOutput').text(config.)
-      // $('#volumeOutput').text(config.startCount)
+      if(firstSummary != undefined){
+        const key = Object.keys(config.summary)[0];
+        $('#typeOutput_1').text(key)
+        $('#volumeOutput_1').text(firstSummary.volume)
+      }
+      if(secondSummary != undefined){
+        const key = Object.keys(config.summary)[1];
+        $('#typeOutput_2').text(key)
+        $('#volumeOutput_2').text(secondSummary.volume)
+      }
+      if(thirdSummary != undefined){
+        const key = Object.keys(config.summary)[2];
+        $('#typeOutput_3').text(key)
+        $('#volumeOutput_3').text(thirdSummary.volume)
+      }
     }
   }
 
@@ -625,6 +671,7 @@ if(thirdSummary != undefined){
     $(`[class*="searchAppendItem"]`).remove();
     $("#start_cal").prop("disabled", true)
     $("#start_cal").css("cursor", "default")
+    $("#errorMsgField").text("")
     this.updateOutput()
     this.updateBreakDown()
     this.setExceptionByCarrier("default")
@@ -646,40 +693,29 @@ if(thirdSummary != undefined){
     event.currentTarget.setAttribute('data-num', newNum);
     const numOptions = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
     const selectedCntrType = $("#cntrType").val()
-    let visibility = false
-    if(selectedCntrType.length > 0){
-      visibility = this.valueMapping[selectedCntrType]
-    }
 
-    if (visibility) {
-      visibility.forEach(val => {
-        const option = this.containerOptions.find(opt => opt.value === String(val));
-        if (option) option.visible = true;
-      });
-    }
-    
-    const cntrOptions = this.containerOptions.map(option => `<option value="${option.value}" class="${option.class}" style="display:${option.visible ? "block" : "none"};">${option.text}</option>`).join("");
+    const cntrOptions = this.containerOptions.map(option => `<option value="${option.value}" class="${option.class}" data-group="${option.group}">${option.text}</option>`).join("");
     const volume = `
-      <select id="containerVolume_${newNum}" data-action="change->home#onChange" class="searchAppendItem container_volume grid-item searchAppend_${newNum}"">
-        <option selected="selected" value="">選択してください</option>
+      <select id="containerVolume_${newNum}" data-action="change->home#onChange" class="searchAppendItem container_volume grid-item searchAppend_${newNum}">
+        <option selected="selected" value="">${this.pls_select}</option>
         ${numOptions}
       </select>
     `
 
     const cntrSize = `
-      <select id="cntrSize_${newNum}" data-action="change->home#onChange" class="searchAppendItem cntr_size grid-item searchAppend_${newNum}"">
+      <select id="cntrSize_${newNum}" data-action="change->home#onChange" class="searchAppendItem cntr_size grid-item searchAppend_${newNum}">
         ${cntrOptions}
       </select>
     `;
     const minusBtn = `
       <button class="searchAppendItem grid-item gridBtn" style="padding:10px;" data-action="click->home#removeSearchItem" data-num="${newNum}">
         <i class="fa fa-minus-circle"></i>
-        削除
+        ${this.delete_btn}
       </button>
     `
 
-    $('#appendSearchField').append(volume);
     $('#appendSearchField').append(cntrSize);
+    $('#appendSearchField').append(volume);
     $('#appendSearchField').append(minusBtn);
   }
 
@@ -687,31 +723,7 @@ if(thirdSummary != undefined){
     let num = event.currentTarget.dataset.num;
     $(`[class*="searchAppend_${num}"]`).remove();
     $(event.currentTarget).remove();
-  }
-
-  handleTypeSelect(event){
-    const selected = event.currentTarget.value
-    
-    if(selected.length < 1){
-      this.updateOptionDisplay([])
-    } else {
-      const valueArray = this.valueMapping[selected] || [];
-      this.updateOptionDisplay(valueArray)
-    }
-  }
-
-  updateOptionDisplay(valueArray) {
-    $(`[class*="typeSelectOption"]`).each(function() {
-      $(this).prop("selected", false);
-      let value = $(this).val();
-      let changeTo = valueArray.length === 0 || !valueArray.includes(Number(value)) ? "close" : "open";
-
-      if (changeTo == "open"){
-        $(`#option-hide-${value}`).contents().unwrap()
-      } else if ($(`#option-hide-${value}`).length === 0 && changeTo == "close"){
-        $(this).wrap(`<span class="option-hide" id="option-hide-${value}"></span>`);
-      }
-    });
+    this.onChange()
   }
 
   onChange(){
@@ -722,6 +734,15 @@ if(thirdSummary != undefined){
     let containerVolume = $("#containerVolume").val().length > 0
     let checkAppendItem = $(`[class*="searchAppendItem"]`).length > 0 ? false : true
 
+    // コンテナタイプの選択が、dry,rf,spごちゃ混ぜになっていないか確認
+    let cntr_set = []
+    let checkCntrType = false
+    $(`[id*="cntrSize"] option:selected`).each(function() {
+      cntr_set.push($(this).data("group")); 
+    });
+    cntr_set = [...new Set(cntr_set)];
+    checkCntrType = cntr_set.length == 1 ? true : false
+
     $(`[class*="searchAppendItem"]`).each(function() {
       if($(this).hasClass('gridBtn')){return true;}
       let id = $(this).attr('id')
@@ -729,16 +750,27 @@ if(thirdSummary != undefined){
       checkAppendItem = $(`#cntrSize_${num}`).val().length > 0 && $(`#containerVolume_${num}`).val().length > 0 ? true : false
     });
 
-    if (checkAppendItem && containerVolume && startDateSelected && finishDateSelected && CarrierSelected && CntrSelected){
-      let numericStartDate = parseInt($("#startDate").val().replace(/-/g, ''), 10);
-      let numericFinishDate = parseInt($("#finishDate").val().replace(/-/g, ''), 10);
-      if (numericStartDate < numericFinishDate) {
-        $("#start_cal").prop("disabled", false)
-        $("#start_cal").css("cursor", "pointer")
-      }
+    let checkDate = false
+    let numericStartDate = parseInt($("#startDate").val().replace(/-/g, ''), 10);
+    let numericFinishDate = parseInt($("#finishDate").val().replace(/-/g, ''), 10);
+    checkDate = numericStartDate < numericFinishDate ? true : false
+
+    if (checkDate && checkCntrType && checkAppendItem && containerVolume && startDateSelected && finishDateSelected && CarrierSelected && CntrSelected){
+      $("#start_cal").prop("disabled", false)
+      $("#start_cal").css("cursor", "pointer")
+      $("#errorMsgField").text("")
     } else {
       $("#start_cal").prop("disabled", true)
       $("#start_cal").css("cursor", "default")
+      let msg = ""
+      if(!checkDate && !checkCntrType && startDateSelected && finishDateSelected){
+        msg = this.date_error + this.cntr_type_error
+      } else if (!checkCntrType) {
+        msg = this.cntr_type_error
+      } else if (!checkDate && startDateSelected && finishDateSelected) {
+        msg = this.date_error
+      }
+      $("#errorMsgField").text(msg)
     }
   }
 

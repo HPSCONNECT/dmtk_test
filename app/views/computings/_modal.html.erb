@@ -2,26 +2,27 @@
   <div class="searchItemField">
     <p class="searchItemName">
       <%= image_tag 'vessel.png', alt: 'Vessel Image', class: 'icon' %>
-      船社名
+      <%= t('common.carrier') %>
     </p>
     <p class="searchItemSelect">
       <%= select_tag "", 
-        options_for_select([["選択してください", ""]] + @carriers.map { |c| [c.name, c.carrier_id] }, ""), 
+        options_for_select([[t('common.choose'), ""]] + @carriers.map { |c| [c.name, c.carrier_id] }, ""), 
         data: { action: "change->home#setExceptionByCarrier change->home#handleStartCount change->home#onChange" }, 
         class: "carrier_name", 
         id: "carrierName" %>
     </p>
   </div>
 
-  <div class="searchItemField">
+  <div class="searchItemField" id="startCountField" style="display:none;">
     <p class="searchItemName">
-      起算方法
+      <i class="fa-solid fa-calculator"></i>
+      <%= t('common.start_count') %>
       <button class="hint--right hint--info" data-hint="ここに色々説明を入れます">
       <i class="fa fa-question-circle" style="margin-left:10px;"></i></button>
     </p>
     <% @start_counts.each do |start_count| %>
       <div class="start_countModal" style="display:none" id="start_countModal_<%= start_count[1]%>">
-        <%= start_count[0] %>
+        <p class="start_count_modal"><%= start_count[0] %></p>
       </div>
     <% end %>
   </div>
@@ -30,12 +31,12 @@
     <a href="#" class="modal-close" data-action="click->home#closeModal">&times;</a>
     <p class="searchItemName">
       <%= image_tag 'calendar.png', alt: 'Vessel Image', class: 'icon' %>
-      起算日
+      <%= t('common.start') %>
     </p>
     <p class="searchItemText">
-        <%= text_field_tag :start, nil, 
-        id: "startDate", 
-        class: "start", 
+        <%= text_field_tag :start, nil,
+        id: "startDate",
+        class: "start",
         data: {
           home_target: "start",
           action: "change->home#onChange"
@@ -46,10 +47,10 @@
   <div class="searchItemField">
     <p class="searchItemName">
       <%= image_tag 'checked_calendar.png', alt: 'Vessel Image', class: 'icon' %>
-      PICK日
+      <%= t('common.finish') %>
     </p>
     <p class="searchItemText">
-        <%= text_field_tag :start, nil, 
+        <%= text_field_tag :finish, nil, 
         id: "finishDate", 
         class: "finish", 
         data: { 
@@ -59,79 +60,66 @@
     </p>
   </div>
 
-  <div class="searchItemField">
-    <p class="searchItemName">
-      <%= image_tag 'container.png', alt: 'Container Image', class: 'icon' %>
-      タイプ
-    </p>
-    <p class="searchItemSelect">
-      <%= select_tag "",
-        options_for_select([["選択してください", ""]] + FreeCalc::BIG_TYPE.map { |k, v| [k, v] }, ""),
-        data: { action: "change->home#onChange change->home#handleTypeSelect" },
-        class: "cntr_type",
-        id: "cntrType"
-      %>
-    </p>
-  </div>
-
-  <div class="grid-container" id="appendSearchField">
-    <div class="grid-header">
-      <i class="fas fa-hashtag"></i>
-        本数
-    </div>
-    <div class="grid-header">
-      <i class="fa-solid fa-ruler"></i>
-      コンテナサイズ
-    </div>
-
-    <button class="grid-header gridBtn" style="padding-bottom:10px;text-align:center;" data-action="click->home#addSearchItem" data-num="1">
-      <i class="fa fa-plus-circle"></i>
-      追加
-    </button>
-
-    <%= select_tag "", 
-      options_for_select([["選択してください", ""]] + (1..20).to_a, ""), 
-      data: { action: "change->home#onChange" }, 
-      class: "container_volume grid-item", 
-      id: "containerVolume"
-    %>
-
-    <%= select_tag "",
-      ([content_tag(:option, "選択してください", value: "", class: "defaultOption")] +
-      FreeCalc.container_types.map do |k, v|
-        content_tag(:option, k, value: v, class: "typeSelectOption")
-      end).join.html_safe,
-      data: { action: "change->home#onChange" },
-      class: "cntr_size grid-item",
-      id: "cntrSize"
-    %>
-    <div></div>
-  </div>
-
-
-
-  <div class="searchItemField" id="portSelect" style="visibility:hidden;">
+  <div class="searchItemField" id="portSelect" style="display:none;">
     <p class="searchItemName">
     <i class="fa-solid fa-anchor"></i>
-      揚げ港
+      <%= t('common.port') %>
     </p>
     <p class="searchItemSelect">
       <%= select_tag "", raw("<option id='default_port_option'>ALL</option>"), class: "port" %>
     </p>
   </div>
 
-  <div class="searchItemField" id="serviceSelect" style="visibility:hidden;">
+  <div class="searchItemField" id="serviceSelect" style="display:none;">
     <p class="searchItemName">
     <i class="fa fa-globe"></i>
-      航路
+      <%= t('common.service') %>
     </p>
     <p class="searchItemSelect">
       <%= select_tag "", raw("<option id='default_service_option'>ALL</option>"), class: "service" %>
     </p>
   </div>
 
+  <div class="grid-container" id="appendSearchField">
+    <div class="grid-header">
+      <i class="fa-solid fa-ruler"></i>
+      <%= t('common.cntr_type') %>
+    </div>
+    <div class="grid-header">
+      <i class="fas fa-hashtag"></i>
+      <%= t('common.volume') %>
+    </div>
+
+    <button class="grid-header gridBtn" style="padding-bottom:10px;text-align:center;" data-action="click->home#addSearchItem" data-num="1">
+      <i class="fa fa-plus-circle"></i>
+      <%= t('common.add') %>
+    </button>
+
+    <%= select_tag "",
+      ([content_tag(:option, t('common.choose'), value: "", class: "defaultOption")] +
+      FreeCalc.container_types.map do |k, v|
+        content_tag(:option, k, value: v, class: "typeSelectOption", data: { group: assign_cntr_group(v) })
+      end).join.html_safe,
+      data: { action: "change->home#onChange" },
+      class: "cntr_size grid-item",
+      id: "cntrSize"
+    %>
+
+    <%= select_tag "", 
+      options_for_select([[t('common.choose'), ""]] + (1..20).to_a, ""), 
+      data: { action: "change->home#onChange" }, 
+      class: "container_volume grid-item", 
+      id: "containerVolume"
+    %>
+
+    <div></div>
+  </div>
+
+  <div class="message" id="errorMsgField">
+  </div>
+
   <div class="searchBtnSection">
-    <%= submit_tag "クリア", class: "cancelBtn", data: {action: "click->home#clearInput"} %>
-    <%= submit_tag "計算する", disabled: true, id: "start_cal", class: "startBtn", data: {action: "click->home#computeDem"} %>
+    <%= submit_tag t('common.clear'), class: "cancelBtn", data: {action: "click->home#clearInput"} %>
+    <%= submit_tag t('common.start_cal'), disabled: true, id: "start_cal", class: "startBtn startCalcBtn", data: {action: "click->home#computeDem"} %>
   </div>
 </div>

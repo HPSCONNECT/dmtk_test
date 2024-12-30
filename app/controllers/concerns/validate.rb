@@ -6,7 +6,7 @@ module Validate
     messages = []
 
     # パラメータが空の場合
-    if params.blank?
+    if params[:start].blank? || params[:finish].blank?
       messages << "入力データ異常"
     else
       # 未選択の値があるかをチェック
@@ -31,9 +31,8 @@ module Validate
     start_count = records.map(&:start_count)
     free = records.map(&:free_day)
     calc_method = records.map(&:calc_method)
-  
     unless [start_count.uniq.length, free.uniq.length, calc_method.uniq.length].all? { |len| len == 1 }
-      errors << "不正な値が指定されました（コンテナ種類選択異常）"
+      errors << "データ登録異常"
     end
   
     errors

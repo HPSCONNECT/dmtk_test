@@ -18,10 +18,12 @@ $amountFont: 'DIN Condensed';
 $base-top: 20px;
 
 @mixin SelectInputSize($padding: 15px 0) {
-  margin-left: 10px;
+  margin-left: 20px;
   height: 100%;
-  width: 100%;
+  width: 90%;
+  line-height: 1.4;
   padding: $padding; 
+  background: $white;
 }
 
 .baseFont {
@@ -40,10 +42,21 @@ $base-top: 20px;
 }
 
 .adArea{
-  background: grey;
   max-width: 162px;
   width: 12.66%;
   margin-top: $base-top;
+  .language {
+    background: $white;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    height: 50px;
+  }
+  .adMain{
+    background: grey;
+    width: 100%;
+    height: 500px;
+  }
 }
 .addFlatPickerTag {
   position: absolute;
@@ -58,7 +71,11 @@ $base-top: 20px;
   position: relative;
 }
 
-.calendarArea {
+.flatpickr-current-month {
+  font-size: 100%;
+}
+
+.centerArea {
   max-width: 798px;
   width: 62.34%;
   margin-top: $base-top;
@@ -67,24 +84,9 @@ $base-top: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-bottom: 10px;
     font-size: x-large;
     position: relative;
-    margin-bottom: 10px;
-    .startBtn{
-      position: absolute;
-      right: 0px;
-      bottom: -5px;
-      border: solid 3px $blue;
-      background: $blue;
-      font-size: medium;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 5px;
-      color: $white;
-    }
+    height: 50px;
     .leftArrow{
       color: grey;
       margin-right: 30px;
@@ -94,6 +96,18 @@ $base-top: 20px;
       margin-left: 30px;
     }
   }
+}
+
+.footer {
+  padding: 2rem;
+  font-size: 15px;
+  color: #999;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer a:hover {
+  color: #000;
 }
 
 .errorMessageField{
@@ -147,7 +161,7 @@ $base-top: 20px;
         font-size: 35px;
         position: absolute;
         bottom: -9px;
-        right: 20px;
+        right: 30px;
       }
 
     }
@@ -295,10 +309,8 @@ $base-top: 20px;
   .searchItemField{
     width: 100%;
     padding: 10px;
-    display: flex;
     flex-wrap: wrap;
     .searchItemName{
-      width: 25%;
       display: flex;
       align-items: center;
       img {
@@ -309,21 +321,34 @@ $base-top: 20px;
       }
     }
     .searchItemText{
-      background: $white;
-      width: 65%;
+      width: 100%;
+      line-height: 1.4;
       .finish,
       .start{
-        @include SelectInputSize;
+        @include SelectInputSize(10px);
       }
     }
-    .searchItemSelect{
-      background: $white;
-      width: 65%;
+    .searchItemSelect
+    {
+      width: 100%;
       .carrier_name,
       .port,
       .cntr_type,
       .service {
-        @include SelectInputSize(20px 0);
+        @include SelectInputSize(10px);
+      }
+    }
+    .start_countModal
+    {
+      text-align: left;
+      width: 100%;
+      .start_count_modal{
+        margin-left: 40px;
+        height: 100%;
+        width: 90%;
+        padding: 10px;
+        background: $white;
+        line-height: 1.4;
       }
     }
   }
@@ -340,17 +365,6 @@ $base-top: 20px;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  .startBtn{
-    cursor: default;
-    border: solid 3px $blue;
-    background: $blue;
-    width: 40%;
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: $white;
-  }
   .cancelBtn{
     cursor: pointer;
     border: solid 3px $blue;
@@ -362,6 +376,23 @@ $base-top: 20px;
     align-items: center;
     color: $blue;
   }
+}
+
+.startBtn{
+  cursor: default;
+  border: solid 3px $blue;
+  background: $blue;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: $white;
+}
+
+.startCalcBtn{
+  max-width: 40%;
 }
 
 section {
@@ -504,11 +535,18 @@ section{
   display: grid;
   grid-template-columns: 1fr 1fr 15%; /* 左の3列は均等に、右端の列は15% */
   grid-gap: 10px;
+  align-content: flex-end;
+  .container_volume, .cntr_size{
+    margin-left: 50px;
+    line-height: 1.4;
+    padding: 10px;
+  }
 }
 
 .grid-header{
   padding: 10px 10px 0 10px;
   text-align: left;
+  align-content: flex-end;
 }
 
 .grid-item {
@@ -517,6 +555,7 @@ section{
 }
 
 .gridBtn{
+  max-width: max-content;
   background: $blue;
   color: $white;
   cursor: pointer;
@@ -541,4 +580,3 @@ section{
 .option-hide {
   display: none;
 }
-

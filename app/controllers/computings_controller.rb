@@ -1,10 +1,9 @@
 class ComputingsController < ApplicationController
-  include TimeParse
   include Validate
   
   def index
     @carriers = FreeCalc.active_carriers
-    @start_counts = @carriers.map{ |carrier| [carrier.start_count, carrier.carrier_id]}
+    @start_counts = @carriers.map{ |carrier| [t("start_count.rule_#{carrier.start_count.to_i}"), carrier.carrier_id]}
   end
 
   def search
@@ -55,11 +54,11 @@ class ComputingsController < ApplicationController
         port: search_params[:port],
         start: search_params[:start],
         finish: search_params[:finish],
-        calc_method: @calc_method,
+        calc_method: FreeCalc.calc_methods.key(@calc_method.to_i),
         carrier: @carrier_name,
         total_amount: calendar.values.last[:compute_total_by_the_day],
         status: :ok,
-        message: "処理が正常に完了しました。"
+        message: "success"
         }
       }
     end
@@ -78,7 +77,8 @@ class ComputingsController < ApplicationController
 
   def init_variables
     record = @records.first
-    @start_count = FreeCalc.start_counts.key(record.start_count.to_i)
+    I18n.locale = search_params[:language] == "English" ? :en : :ja
+    @start_count = t("start_count.rule_#{record.start_count.to_i}")    
     @free_day = record.free_day
     @calc_method = record.calc_method.to_s
     @carrier_name = record.carrier_name
@@ -91,6 +91,6 @@ class ComputingsController < ApplicationController
 
   # cntr_volume_set = {"1"=>["1", "3"], "2"=>["2"]}
   def search_params
-    params.permit(:format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
+    params.permit(:language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
   end
 end

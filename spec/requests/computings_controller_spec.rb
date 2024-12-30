@@ -80,7 +80,7 @@ RSpec.describe "ComputingsController", type: :request do
         cntr_volume_set: {"1"=>["1"]},
         port: "ALL",
         service: "ALL",
-        carrier: "#{carrier.id + 1}"
+        carrier: "#{carrier.id}"
       }
     end
 
@@ -94,6 +94,19 @@ RSpec.describe "ComputingsController", type: :request do
         carrier: "#{carrier.id + 1}"
       }
     end
+
+    let(:invalid_params3) do
+      {
+        start: "Hello",
+        finish: "2024-12-29",
+        cntr_volume_set: {"1"=>["1"]},
+        port: "ALL",
+        service: "ALL",
+        carrier: "#{carrier.id}"
+      }
+    end
+
+    let(:invalid_params4) {nil}
 
     let(:valid_params) do
       {
@@ -119,10 +132,68 @@ RSpec.describe "ComputingsController", type: :request do
       expect(response.body).to include("データが揃ってません。船社条件かコンテナタイプを再選択してください。")
     end
 
+    it "returns status 200 when invalid word is provided in Date" do
+      get computings_search_path, params: invalid_params3, as: :json
+      
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("無効な日付形式が指定されています")
+    end
+
+    it "returns status 200 when params is nil" do
+      get computings_search_path, params: invalid_params4, as: :json
+      
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("入力データ異常")
+    end
+
     it "returns a successful response with calendar and amount" do
       get computings_search_path, params: valid_params, as: :json
       expect(response).to have_http_status(:ok)
       expect(json_response).to eq(expected_json)
+    end
+
+    context "when duplicated data with different free_day exists" do
+      before {
+        FreeCalc.destroy_all
+        Computing.destroy_all
+
+        calc1 = create(:free_calc, 
+          free_day: 10,
+          calc_method: 1,
+          start_count: 2,
+          container_type: 1,
+          carrier: carrier)
+
+        create(:computing,
+          range: "first",
+          price: 4500,
+          from: 1,
+          to: 4,
+          carrier: carrier,
+          free_calc: calc1
+        )
+        calc2 = create(:free_calc, 
+          free_day: 5,
+          calc_method: 1,
+          start_count: 2,
+          container_type: 1,
+          carrier: carrier)
+
+        create(:computing,
+          range: "first",
+          price: 4500,
+          from: 1,
+          to: 4,
+          carrier: carrier,
+          free_calc: calc2
+        )
+      }
+
+      it "returns a successful response with errors" do
+        get computings_search_path, params: valid_params, as: :json
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("データ登録異常")
+      end
     end
   end
 end

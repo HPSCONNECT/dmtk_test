@@ -1,21 +1,15 @@
 module ApplicationHelper
-    def price_array
-      price_array = ["選択してください"]
-      1000.times do |n|
-        n = n*100
-        price_array << n
-      end
-      price_array
-    end
-  
-    def option_array(n)
-      option_array = ["選択してください"]
-      n.upto(999) {|n| option_array << n}
-      option_array
-    end
-  
-    def calc_array
-      option_array = ["選択してください", "calender_day", "working_day"]
+  def assign_cntr_group(value)
+    case value
+    when 1, 2, 3
+      "dryGroup"
+    when 4, 5
+      "rfGroup"
+    when 6, 7, 8, 9
+      "spGroup"
+    else
+      "emptyGroup"
     end
   end
+end
   

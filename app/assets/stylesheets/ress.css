@@ -66,6 +66,8 @@ abbr[title] {
 
 a {
   background-color: transparent; /* Remove the gray background on active links in IE 10 */
+  color: #999;
+  text-decoration: none;
 }
 
 a:active,
@@ -278,4 +280,9 @@ progress {
 /* Specify the unstyled cursor of disabled, not-editable, or otherwise inoperable elements */
 [aria-disabled='true'] {
   cursor: default;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
 }
