@@ -1,15 +1,13 @@
 class Computing < ApplicationRecord
-  belongs_to :carrier
   belongs_to :free_calc
 
   class << self
-    def find_base_tariff(data, container_types)
-      Computing.joins(:free_calc, :carrier)
+    def find_base_tariff(data, container_types, is_dem)
+      Computing.joins(free_calc: :carrier)
       .where(
-        carrier_id: data[:carrier],
         service: data[:service],
         port: data[:port],
-        free_calcs: { container_type: container_types }
+        free_calcs: {carrier_id: data[:carrier], container_type: container_types, is_dem: is_dem }
       )
       .select("
         carriers.name as carrier_name,

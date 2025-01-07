@@ -10,6 +10,7 @@ module LogiPlaza
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2
+    config.i18n.default_locale = :en
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
@@ -34,5 +35,6 @@ module LogiPlaza
         request_specs: false
       g.fixture_replacement :factory_bot, dir: "spec/factories"
     end
+    Rails.application.routes.default_url_options[:locale] = I18n.default_locale
   end
 end

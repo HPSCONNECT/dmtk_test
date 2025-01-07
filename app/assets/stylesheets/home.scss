@@ -144,7 +144,7 @@ $base-top: 20px;
       .amountTotalName {
         flex: 1;
         text-align: left;
-        padding: 10px;
+        padding-top: 10px;
       }
       .amountTotal{
         flex: 1;
@@ -285,7 +285,6 @@ $base-top: 20px;
   transform: translate(-50%, -50%); /* 中央に調整 */
   width: 50%;
   height: 80%;
-  text-align: center;
   background-color: $grey;
   z-index: 99; /* 最上層 */
   padding: 40px 20px;
@@ -331,24 +330,12 @@ $base-top: 20px;
     .searchItemSelect
     {
       width: 100%;
+      .start_count_in_modal,
       .carrier_name,
       .port,
       .cntr_type,
       .service {
         @include SelectInputSize(10px);
-      }
-    }
-    .start_countModal
-    {
-      text-align: left;
-      width: 100%;
-      .start_count_modal{
-        margin-left: 40px;
-        height: 100%;
-        width: 90%;
-        padding: 10px;
-        background: $white;
-        line-height: 1.4;
       }
     }
   }

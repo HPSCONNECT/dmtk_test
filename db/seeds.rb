@@ -5,21 +5,39 @@
 #  seedsフォルダ内に、小文字でrbファイルを作成
 #
 # 2. 起動コマンド
-#  rails db:seed
-# 3. 例外
-#  Hascoは、多くのCarrierを含むため、混乱するので除外
+#  rails db:seed action=dem
+#  rails db:seed action=det
 # ====[usage]====
-CARRIERS = ["Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing"]
-MAX = 999999
-items = ['carrier','free_calc']
 
-CARRIERS.each do |c|
-  items.push(c.downcase)
+MAX = 999999
+CARRIERS = ["OOCL","HMM","TSLine","Hapag", "CMACGM","CKLine","NumSung","SPGS","Pancon","KMTC", "Heunga", "Sinokor", "Maersk","IAL","Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing"]
+args = {}
+ARGV.each do |arg|
+  key, value = arg.split('=')
+  args[key] = value
 end
 
-items.each do |i|
-  path = Rails.root.join("db/seeds", i + ".rb")
-  if File.exist?(path)
-    require path
+if args["action"] == "det"
+  return pp "demから登録" if Carrier.all.blank?
+  items = ['free_calc']
+  CARRIERS.each { |c| items.push(c.downcase) }  
+  items.each do |item|
+    path = Rails.root.join("db/seeds/detentions", item + ".rb")
+    if File.exist?(path)
+      require path
+    else
+      pp "skip #{item}"
+    end
+  end
+else
+  items = ['carrier','free_calc']
+  CARRIERS.each { |c| items.push(c.downcase) }  
+  items.each do |item|
+    path = Rails.root.join("db/seeds", item + ".rb")
+    if File.exist?(path)
+      require path
+    else
+      pp "skip #{item}"
+    end
   end
 end

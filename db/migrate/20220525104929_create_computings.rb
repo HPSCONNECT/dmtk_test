@@ -1,5 +1,5 @@
 # Simple version use
-class CreateComputings < ActiveRecord::Migration[5.2]
+class CreateComputings < ActiveRecord::Migration[7.2]
   def change
     create_table :computings do |t|
       t.string :range, null: false
@@ -8,7 +8,6 @@ class CreateComputings < ActiveRecord::Migration[5.2]
       t.integer :to, null: false
       t.string :port, default: "all"
       t.string :service, default: "all"
-      t.references :carrier, foreign_key: true
       t.references :free_calc, foreign_key: true
       t.timestamps
     end

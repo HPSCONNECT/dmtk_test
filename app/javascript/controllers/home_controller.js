@@ -16,6 +16,8 @@ export default class extends Controller {
       labels = localeDataEN.js
     }
 
+    this.dem_name = labels.dem_total
+    this.det_name = labels.det_total
     this.weeks = labels.weeks
     this.pls_select = labels.pls_select
     this.month_array = labels.month_array
@@ -24,14 +26,19 @@ export default class extends Controller {
     this.finish_date = labels.finish_date
     this.language = labels.language
     this.delete_btn = labels.delete_btn
-    let wanhai_service_1 = labels.wanhai_service_1
-    let wanhai_service_2 = labels.wanhai_service_2
+    let wanhai_port_1 = labels.wanhai_port_1
+    let wanhai_port_2 = labels.wanhai_port_2
+    let ts_port_1 = labels.ts_port_1
+    let ts_port_2 = labels.ts_port_2
     let jj_port_1 = labels.jj_port_1
     let jj_port_2 = labels.jj_port_2
+    let hapag_port_1 = labels.hapag_port_1
+    let hapag_port_2 = labels.hapag_port_2
     let cosco_service_1 = labels.cosco_service_1
     let cosco_service_2 = labels.cosco_service_2
     this.date_error = labels.errors.date
     this.cntr_type_error = labels.errors.cntr_type
+    this.det_cma_cntr_type_error = labels.errors.det_cma_cntr_type
     this.label_sets = labels
 
 
@@ -112,12 +119,20 @@ export default class extends Controller {
 
     const defaultPortOption = `<option id="default_port_option">ALL</option>`;
     const optionWanhai = `
-      <option id="port_optional" value="Tokyo&Osaka">${wanhai_service_1}</option>
-      <option id="port_optional" value="Except Tokyo&Osaka">${wanhai_service_2}</option>
+      <option id="port_optional" value="Tokyo&Osaka">${wanhai_port_1}</option>
+      <option id="port_optional" value="Except Tokyo&Osaka">${wanhai_port_2}</option>
     `;
     const optionJinJiang = `
       <option id="port_optional" value="Naha">${jj_port_1}</option>
       <option id="port_optional" value="Except Naha">${jj_port_2}</option>
+    `;
+    const optionHapag = `
+      <option id="port_optional" value="Nagoya">${hapag_port_1}</option>
+      <option id="port_optional" value="Except Nagoya">${hapag_port_2}</option>
+    `;
+    const optionTS = `
+      <option id="port_optional" value="Tokyo&Osaka">${ts_port_1}</option>
+      <option id="port_optional" value="Except Tokyo&Osaka">${ts_port_2}</option>
     `;
     const optionCosco = `
       <option id="service_optional" value="Japan China Service">${cosco_service_1}</option>
@@ -127,7 +142,9 @@ export default class extends Controller {
     this.defaultPortOption = defaultPortOption
     this.optionWanhai = optionWanhai
     this.optionJinJiang = optionJinJiang
+    this.optionHapag = optionHapag
     this.optionCosco = optionCosco
+    this.optionTS = optionTS
     this.defaultServiceOption = defaultServiceOption
   }
 
@@ -240,18 +257,38 @@ export default class extends Controller {
 
   setExceptionByCarrier(event) {
     const carrier = event === "default" ? event : event.target.selectedOptions[0].textContent;
-  
+    const selectedDem = $('input[name="dem_det"]:checked').val() == "dem" ? true : false;
+
     // Clear previous options
     $('p #port_optional').remove();
     $('p #service_optional').remove();
   
     // Append new options based on carrier
+
     switch (carrier) {
       case "WanHai":
-        this.appendPortOptions(this.optionWanhai);
+        if (selectedDem){
+          this.appendPortOptions(this.optionWanhai);
+        } else {
+          this.appendDefaultOptions();
+        }
         break;
       case "JinJiang":
         this.appendPortOptions(this.optionJinJiang);
+        break;
+      case "Hapag":
+        if (selectedDem){
+          this.appendPortOptions(this.optionHapag);
+        } else {
+          this.appendDefaultOptions();
+        }
+        break;
+      case "TSLine":
+        if (selectedDem){
+          this.appendPortOptions(this.optionTS);
+        } else {
+          this.appendDefaultOptions();
+        }
         break;
       case "Cosco":
         this.appendServiceOptions(this.optionCosco);
@@ -260,21 +297,16 @@ export default class extends Controller {
         this.appendDefaultOptions();
         break;
     }
-  
-    // Handle visibility and display of port and service fields
-    this.toggleVisibility(carrier);
-  
-    // Adjust container size options for YangMing
-    // Temporary ignore
-    // this.adjustContainerSize(carrier);
+    this.toggleVisibility(carrier, selectedDem);
   }
 
   handleStartCount(event){
-    $('[class="start_countModal"]').css('display', 'none')
+    $('[class="searchItemSelect start_countModal"]').css('display', 'none')
     const carrier_id = event.target.selectedOptions[0].value;
+    const selectedDemDet = $('input[name="dem_det"]:checked').val();
     if (carrier_id.length > 0){
       $('#startCountField').css('display', 'block')
-      $(`#start_countModal_${carrier_id}`).css("display","block")
+      $(`#start_countModal_${carrier_id}_${selectedDemDet}`).css("display","block")
     } else {
       $('#startCountField').css('display', 'none')
     }
@@ -305,31 +337,17 @@ export default class extends Controller {
     }
   }
   
-  toggleVisibility(carrier) {
-    const isPortVisible = carrier === "WanHai" || carrier === "JinJiang";
-    const isServiceVisible = carrier === "Cosco";
+  toggleVisibility(carrier, selectedDem) {
+    const portCarriers = ["WanHai", "JinJiang", "Hapag", "TSLine"];
+    const serviceCarriers = ["Cosco"]
+    const isPortVisible = portCarriers.includes(carrier);
+    const isServiceVisible = serviceCarriers.includes(carrier);
   
-    $("#portSelect").css('display', isPortVisible ? 'flex' : 'none');
+    $("#portSelect").css('display', isPortVisible && selectedDem? 'flex' : 'none');
     $("#serviceSelect").css('display', isServiceVisible ? 'flex' : 'none');
-    $('#outputItemFieldPort').css("display", isPortVisible ? 'flex' : 'none');
+    $('#outputItemFieldPort').css("display", isPortVisible && selectedDem ? 'flex' : 'none');
     $('#outputItemFieldService').css("display", isServiceVisible ? 'flex' : 'none');
   }
-  
-  
-  // adjustContainerSize(carrier) {
-  //   if (carrier === "YangMing") {
-  //     $('p .cntr_size option[value=6]').text("20FT OpenTop（Ingage）");
-  //     $('p .cntr_size option[value=7]').text("40FT OpenTop（Ingage）");
-  //     $('p .cntr_size option[value=8]').text("20FT FlatRack（Ingage）");
-  //     $('p .cntr_size option[value=9]').text("40FT FlatRack（Ingage）");
-  //   } else {
-  //     $('p .cntr_size option[value=6]').text("20FT OpenTop");
-  //     $('p .cntr_size option[value=7]').text("40FT OpenTop");
-  //     $('p .cntr_size option[value=8]').text("20FT FlatRack");
-  //     $('p .cntr_size option[value=9]').text("40FT FlatRack");
-  //   }
-  // }
-  
 
   async computeDem() {
     let cntr_volume_set = {};
@@ -341,7 +359,6 @@ export default class extends Controller {
       let num = id.split('_')[1];
       let type = $(`#cntrSize_${num}`).val();
       let volume = $(`#containerVolume_${num}`).val();
-  
       // 同じキーの場合は配列に追加
       if (!cntr_volume_set[type]) {
         cntr_volume_set[type] = [];
@@ -353,6 +370,7 @@ export default class extends Controller {
         type: 'GET',
         url: '/computings/search',
         data: {
+          dem_det: $('input[name="dem_det"]:checked').val(),
           service: $('.service').val(),
           start: $('.start').val(),
           finish: $('.finish').val(),
@@ -365,7 +383,6 @@ export default class extends Controller {
         },
         dataType: 'json'
       });
-  
       const date = new Date($('.start').val());
       let year = date.getFullYear();
       let month = date.getMonth() + 1;
@@ -391,6 +408,7 @@ export default class extends Controller {
       ];
   
       const config = {
+        dem_det: data.dem_det,
         show: getMonthsDifference(months[0], months[1]),
         build: "update",
         start: data.start,
@@ -622,7 +640,8 @@ export default class extends Controller {
         return ["first", "second", "third", "fourth"][ordinal - 1];
       }      
     }
-
+    const selectedDemDet = $('input[name="dem_det"]:checked').val();
+    $('#amountTotalName').text(selectedDemDet == "dem" ? this.dem_name : this.det_name)
     $("#amountTotalNum").text(config.totalAmount)
     $("[id='amountVolumeNum']").text(config.volume)
   }
@@ -672,6 +691,8 @@ export default class extends Controller {
     $("#start_cal").prop("disabled", true)
     $("#start_cal").css("cursor", "default")
     $("#errorMsgField").text("")
+    $('#startCountField').css('display', 'none')
+    $("#carrierName").val($("#carrierName option:first").val());
     this.updateOutput()
     this.updateBreakDown()
     this.setExceptionByCarrier("default")
@@ -733,12 +754,19 @@ export default class extends Controller {
     let CntrSelected = $("#cntrSize").val().length > 0
     let containerVolume = $("#containerVolume").val().length > 0
     let checkAppendItem = $(`[class*="searchAppendItem"]`).length > 0 ? false : true
+    let isCMACGM = ($("#carrierName option:selected").text() == "CMACGM" )
+    let selectedDet = $('input[name="dem_det"]:checked').val() == "det" ? true : false;
 
     // コンテナタイプの選択が、dry,rf,spごちゃ混ぜになっていないか確認
     let cntr_set = []
     let checkCntrType = false
     $(`[id*="cntrSize"] option:selected`).each(function() {
-      cntr_set.push($(this).data("group")); 
+      if(isCMACGM && selectedDet && $(this).data("group") == "dryGroup"){
+        let cntrSelected = $(this).text().slice(0, 4) + $(this).text().slice(-3); // 40FT HighCube DRY to 40FT DRY 
+        cntr_set.push(cntrSelected);
+      } else {
+        cntr_set.push($(this).data("group")); 
+      }
     });
     cntr_set = [...new Set(cntr_set)];
     checkCntrType = cntr_set.length == 1 ? true : false
@@ -763,13 +791,17 @@ export default class extends Controller {
       $("#start_cal").prop("disabled", true)
       $("#start_cal").css("cursor", "default")
       let msg = ""
-      if(!checkDate && !checkCntrType && startDateSelected && finishDateSelected){
-        msg = this.date_error + this.cntr_type_error
-      } else if (!checkCntrType) {
-        msg = this.cntr_type_error
-      } else if (!checkDate && startDateSelected && finishDateSelected) {
-        msg = this.date_error
+      if (!checkCntrType) {
+        msg += this.cntr_type_error;
+        if (selectedDet && isCMACGM) {
+          msg += this.det_cma_cntr_type_error;
+        }
       }
+
+      if (!checkDate && startDateSelected && finishDateSelected) {
+        msg += this.date_error;
+      }
+
       $("#errorMsgField").text(msg)
     }
   }

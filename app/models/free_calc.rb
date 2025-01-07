@@ -2,17 +2,6 @@ class FreeCalc < ApplicationRecord
   belongs_to :carrier
   has_many :computings, dependent: :destroy
 
-  scope :active_carriers, lambda {
-    joins(:carrier)
-    .where(carriers: { active_flag: 1 })
-    .select(
-      "free_calcs.carrier_id AS carrier_id, 
-        MAX(carriers.name) AS name, 
-        MAX(free_calcs.start_count) AS start_count"
-    )
-    .group("free_calcs.carrier_id")
-  }
-
   GROUP = {
     "first": 0,
     "second": 1,
@@ -33,5 +22,5 @@ class FreeCalc < ApplicationRecord
   }
 
   enum container_type: TYPE
-  enum calc_method: {calender_day: 0, working_day: 1}
+  enum calc_method: {calender_day: 0, working_day: 1, half_working_day: 2}
 end

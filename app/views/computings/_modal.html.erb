@@ -1,12 +1,24 @@
 <div class="searchSection" id="modal-container">
   <div class="searchItemField">
     <p class="searchItemName">
+      <i class="fa-solid fa-hand-point-right"></i>
+      <%= t('common.dem') %> or <%= t('common.det')%>
+    </p>
+    <p class="searchItemSelect" style="text-align:center;">
+      <%= radio_button '', 'dem_det', 'dem', checked: true, data: { action: "change->home#clearInput"} %>
+      <label for="dem_det_dem"><%= t('common.dem') %></label>
+      <%= radio_button '', 'dem_det', 'det', checked: false, data: { action: "change->home#clearInput"} %>
+      <label for="dem_det_det"><%= t('common.det') %></label>
+    </p>
+  </div>
+  <div class="searchItemField">
+    <p class="searchItemName">
       <%= image_tag 'vessel.png', alt: 'Vessel Image', class: 'icon' %>
       <%= t('common.carrier') %>
     </p>
     <p class="searchItemSelect">
       <%= select_tag "", 
-        options_for_select([[t('common.choose'), ""]] + @carriers.map { |c| [c.name, c.carrier_id] }, ""), 
+        options_for_select([[t('common.choose'), ""]] + @carriers.map { |carrier| [carrier.name, carrier.id] }, ""), 
         data: { action: "change->home#setExceptionByCarrier change->home#handleStartCount change->home#onChange" }, 
         class: "carrier_name", 
         id: "carrierName" %>
@@ -20,9 +32,9 @@
       <button class="hint--right hint--info" data-hint="ここに色々説明を入れます">
       <i class="fa fa-question-circle" style="margin-left:10px;"></i></button>
     </p>
-    <% @start_counts.each do |start_count| %>
-      <div class="start_countModal" style="display:none" id="start_countModal_<%= start_count[1]%>">
-        <p class="start_count_modal"><%= start_count[0] %></p>
+    <% @free_calcs.each do |free_calcs| %>
+      <div class="searchItemSelect start_countModal" style="display:none;" id="start_countModal_<%= free_calcs[:carrier_id] %>_<%= free_calcs[:is_dem] ? "dem" : "det"%>">
+        <div class="start_count_in_modal"><%= free_calcs[:sentence] %></div>
       </div>
     <% end %>
   </div>

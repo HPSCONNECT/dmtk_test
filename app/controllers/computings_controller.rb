@@ -2,8 +2,13 @@ class ComputingsController < ApplicationController
   include Validate
   
   def index
-    @carriers = FreeCalc.active_carriers
-    @start_counts = @carriers.map{ |carrier| [t("start_count.rule_#{carrier.start_count.to_i}"), carrier.carrier_id]}
+    @carriers = Carrier.active_carriers
+    free_calcs = FreeCalc.joins(:carrier).select(:name, :is_dem, :carrier_id, :start_count).group(:is_dem, :carrier_id)
+    @free_calcs = []
+
+    free_calcs.each do |free_calc|
+      @free_calcs << {name: free_calc.name, carrier_id: free_calc.carrier_id, is_dem: free_calc.is_dem, sentence: t("start_count.rule_#{free_calc.start_count.to_i}")}
+    end
   end
 
   def search
@@ -12,8 +17,10 @@ class ComputingsController < ApplicationController
   
     type_volume_hash = init_type_volume(search_params[:cntr_volume_set])
     container_types = type_volume_hash.keys
- 
-    @records = Computing.find_base_tariff(search_params, container_types)
+    is_dem = search_params[:dem_det] == "dem"
+
+    @records = Computing.find_base_tariff(search_params, container_types, is_dem)
+
     if @records.blank?
       messages << "データが揃ってません。船社条件かコンテナタイプを再選択してください。"
       return render_error_response(messages)
@@ -29,7 +36,7 @@ class ComputingsController < ApplicationController
                                    Date.parse(search_params[:start]), Date.parse(search_params[:finish]), 
                                    type_volume_hash, @calc_method).generate
     amount = Utils::Amount.new(@incurred_days, @range, @tariff, type_volume_hash).generate
-  
+
     respond_to_success(calendar, amount)
   end
   
@@ -56,6 +63,7 @@ class ComputingsController < ApplicationController
         finish: search_params[:finish],
         calc_method: FreeCalc.calc_methods.key(@calc_method.to_i),
         carrier: @carrier_name,
+        dem_det: search_params[:dem_det],
         total_amount: calendar.values.last[:compute_total_by_the_day],
         status: :ok,
         message: "success"
@@ -91,6 +99,6 @@ class ComputingsController < ApplicationController
 
   # cntr_volume_set = {"1"=>["1", "3"], "2"=>["2"]}
   def search_params
-    params.permit(:language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
+    params.permit(:dem_det, :language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
   end
 end

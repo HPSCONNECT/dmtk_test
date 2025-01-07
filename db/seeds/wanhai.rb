@@ -18,7 +18,7 @@ require_relative './build_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "WanHai").first
-free_calcs = @carrier.free_calcs
+free_calcs = @carrier.free_calcs.where(is_dem: true)
 
 def build_tokyo_osaka(free_calc)
   dem_from_dry = [1, 4, 7]
@@ -47,7 +47,6 @@ def build_tokyo_osaka(free_calc)
   when "40FT FlatRack"
     BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [26000, 37000, 49000], ["first", "second", "third"], option)
   end
-  pp "tokyo/osaka #{free_calc.container_type}生成"
 end
 
 def build_other_port(free_calc)
@@ -77,7 +76,6 @@ def build_other_port(free_calc)
   when "40FT FlatRack"
     BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [26000, 37000, 49000], ["first", "second", "third"], option)
   end
-  pp "tokyo/osaka以外の #{free_calc.container_type}生成"
 end
 
 free_calcs.each do |free_calc|

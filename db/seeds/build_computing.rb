@@ -16,12 +16,11 @@ class BuildComputing
       from = @dem_from[index]
       to = @dem_to[index]
       price = @prices[index]
-      Computing.create(
+      Computing.create!(
         from: from,
         to: to,
         price: price,
         free_calc: @free_calc,
-        carrier: @free_calc.carrier,
         range: range,
         port: @port,
         service: @service

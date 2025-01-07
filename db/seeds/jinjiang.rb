@@ -18,7 +18,7 @@ require_relative './set_attr_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "JinJiang").first
-free_calcs = @carrier.free_calcs
+free_calcs = @carrier.free_calcs.where(is_dem: true)
 
 def build_other_port(free_calc)
   @free_calc = free_calc

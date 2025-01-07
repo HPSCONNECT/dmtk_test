@@ -20,7 +20,7 @@ require_relative './build_computing'
 # ["first", "second", "third"]
 
 
-free_calcs = @carrier.free_calcs
+free_calcs = @carrier.free_calcs.where(is_dem: true)
 
 def build(free_calc)
   dem_from_dry = [1, 5, 10]
@@ -48,7 +48,6 @@ def build(free_calc)
   when "40FT FlatRack"
     BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [17000, 37200, 62000], ["first", "second", "third"])
   end
-  pp "#{free_calc.container_type}生成"
 end
 
 free_calcs.each { |free_calc| build(free_calc) }
