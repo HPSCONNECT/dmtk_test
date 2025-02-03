@@ -69,6 +69,10 @@ group :test do
   gem "selenium-webdriver"
 end
 
+group :production do
+  gem 'unicorn'
+end
+
 gem 'momentjs-rails'
 gem 'business_time'
 gem 'font-awesome-sass'
