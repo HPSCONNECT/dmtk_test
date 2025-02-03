@@ -78,3 +78,4 @@ gem 'business_time'
 gem 'font-awesome-sass'
 gem 'holiday_jp'
 gem "jquery-rails"
+gem 'dotenv-rails'
