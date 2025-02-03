@@ -1,31 +1,83 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  javascripts:
+    dem_total: "Demmurage Total"
+    det_total: "Detention Total"
+    weeks: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    pls_select: "Please Select"
+    free_time: "Free Time"
+    excess_days: "Exceeded"
+    start_date: "Start"
+    finish_date: "Pick"
+    calc_method: "Counting Method"
+    language: "English"
+    wanhai_port_1: "Tokyo&Osaka"
+    wanhai_port_2: "Except Tokyo&Osaka"
+    jj_port_1: "Naha"
+    jj_port_2: "Except Naha"
+    hapag_port_1: "Nagoya"
+    hapag_port_2: "Except Nagoya"
+    ts_port_1: "Tokyo&Osaka"
+    ts_port_2: "Except Tokyo&Osaka"
+    cosco_service_1: "Japan China Service"
+    cosco_service_2: "Except Japan China Service"
+    delete_btn: "Del"
+    language: "English"
+    month_array:
+      - ", Jan"
+      - ", Feb"
+      - ", Mar"
+      - ", Apr"
+      - ", May"
+      - ", Jun"
+      - ", Jul"
+      - ", Aug"
+      - ", Sep"
+      - ", Oct"
+      - ", Nov"
+      - ", Dec"
+    errors:
+      date: "The PICK date must be set after the start date."
+      cntr_type: "Please search by dry, refrigerated, and special containers separately. "
+      det_cma_cntr_type: "For DET and Dry of CMACGM, please search by 20FT/40FT separately."
+  common:
+    carrier: "Carrier name"
+    start_count: "Counting method"
+    start: "Start date"
+    finish: "Pick up date"
+    port: "Port"
+    service: "Service"
+    cntr_type: "Container Type"
+    volume: "Volume"
+    add: "Add"
+    choose: "Please select"
+    clear: "Clear"
+    start_cal: "Start Calculate"
+    start_btn: "Open Form"
+    amount_total: "Demurrage Total"
+    excess_date: "Exceeded"
+    yen: "Yen"
+    days: "Days"
+    tariff: "Tariff"
+    small_total: "Small Total"
+    free_days: "Free Time"
+    dem: "Demmurage"
+    det: "Detention"
+  start_count:
+    rule_0: "The day following the departure date of Japan port"
+    rule_1: "The day following the berthing date"
+    rule_2: "The cargo in date"
+    rule_3: "The berthing date"
+    rule_4: "The start date of the vessel operation"
+    rule_5: "8:00 AM on the day after the container's unloading"
+    rule_6: "The next working day of Actual Time of Arrival (for Tokyo/Osaka OffDock, the day after arrival at OffDock)"
+    rule_7: "The day of discharging"
+    rule_8: "船舶からのコンテナの荷揚げ日(国内の内航船を含む)から"
+    rule_9: "貨物のカットオフ同日"
+    rule_10: "入港日"
+    rule_11: "本船が荷卸した港を出航した翌日"
+    rule_12: "荷揚げ完了日"
+    rule_13: "本船からのコンテナの荷揚げ日"
+    rule_14: "The day container enters a facility/depot"
+    rule_15: "コンテナの荷揚げ日"
+    rule_98: "Counting from the cargo pick-up date"
+    rule_99: "Counting from the day after the cargo pick-up date"

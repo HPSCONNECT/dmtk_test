@@ -1,0 +1,103 @@
+require_relative './set_attr_computing'
+# 
+# dem_from_dry [x, y, z]
+# x = 最初のタリフ from 
+# y = 第２期間のタリフ from
+# z = 第３期間のタリフ from
+#
+# dem_from_dry [xx, yy, zz]
+# xx = 最初のタリフ to
+# yy = 最初のタリフ to 
+# zz = 最初のタリフ to 
+#
+# newの第４引数
+# [最初のタリフ, 第２期間のタリフ、第３期間のタリフ、最後の期間のタリフ]
+#
+# newの第５引数
+# 第１から第４まで。
+# ["first", "second", "third"]
+
+@carrier = Carrier.where(name: "JinJiang").first
+free_calcs = @carrier.free_calcs.where(is_dem: true)
+
+def build_other_port(free_calc)
+  @free_calc = free_calc
+  @dem_from_dry = [1,5,10]
+  @dem_to_dry = [4,9,MAX]
+  @dem_from_sp = [1,5,10]
+  @dem_to_sp = [4,9,MAX]
+  @dem_from_ref = [1, 5, 9, 14]
+  @dem_to_ref = [4, 8, 13, MAX]
+
+  @twenty_d_price = [3000,6000,12000] #20FT DRY
+  @fourty_d_price = [4500,9000,18000] #40FT DRY
+  @hq_d_price = [4500,9000,18000] #40FT HighCube DRY
+  @twenty_r_price = [5000,9000,18000,36000] #20FT Reefer
+  @hq_r_price = [5000,13500,27000,54000] #40FT HighCube Reefer
+  @twenty_o_price = [9000,18000,36000] #20FT OpenTop
+  @hq_o_price = [13500,27000,54000] #40FT OpenTop
+  @twenty_f_price = [9000,18000,36000] #20FT FlatRack
+  @hq_f_price = [13500,27000,54000] #40FT FlatRack
+  @options = {port: "Except Naha", service: "all"}
+  set_attr_computing
+end
+
+def build_naha(free_calc)
+  @free_calc = free_calc
+  @dem_from_dry = [1,5,10]
+  @dem_to_dry = [4,9,MAX]
+  @dem_from_sp = [1,5,10]
+  @dem_to_sp = [4,9,MAX]
+  @dem_from_ref = [1, 5, 9, 14]
+  @dem_to_ref = [4, 8, 13, MAX]
+  @options = {port: "Naha", service: "all"}
+
+  @twenty_d_price = [5000, 10000, 15000] #20FT DRY
+  @fourty_d_price = [10000, 20000, 30000] #40FT DRY
+  @hq_d_price = [10000, 20000, 30000] #40FT HighCube DRY
+  @twenty_r_price = [5000, 10000, 20000, 30000] #20FT Reefer
+  @hq_r_price = [5000, 20000, 30000, 40000] #40FT HighCube Reefer
+  @twenty_o_price = [10000, 20000, 30000] #20FT OpenTop
+  @hq_o_price = [20000, 30000, 40000] #40FT OpenTop
+  @twenty_f_price = [10000, 20000, 30000] #20FT FlatRack
+  @hq_f_price = [20000, 30000, 40000] #40FT FlatRack
+  set_attr_computing
+end
+
+def set_attr_computing
+  SetAttrComputing.new(
+    @free_calc,
+    {
+      dry: @dem_from_dry,
+      sp: @dem_from_sp,
+      ref: @dem_from_ref
+    },
+    {
+      dry: @dem_to_dry,
+      sp: @dem_to_sp,
+      ref: @dem_to_ref
+    },
+    {
+      twenty_dry: @twenty_d_price,
+      fourty_dry: @fourty_d_price,
+      hq_dry: @hq_d_price,
+      twenty_ref: @twenty_r_price,
+      hq_ref: @hq_r_price,
+      twenty_op: @twenty_o_price,
+      hq_op: @hq_o_price,
+      twenty_fr: @twenty_f_price,
+      hq_fr: @hq_f_price
+    },
+    @options
+  )
+end
+
+free_calcs.each do |free_calc|
+  next if free_calc.port == "Except Naha"
+  build_other_port(free_calc) 
+end
+
+free_calcs.each do |free_calc|
+  next if free_calc.port == "Naha"
+  build_naha(free_calc) 
+end

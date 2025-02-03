@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html class="baseFont">
   <head>
-    <title><%= content_for(:title) || "Logi Plaza" %></title>
+    <title><%= content_for(:title) || "DemTaku" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
@@ -13,8 +13,15 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <script async src="https://ga.jspm.io/npm:es-module-shims@1.8.2/dist/es-module-shims.js" data-turbo-track="reload"></script>
     <%= javascript_importmap_tags %>
+    <script> 
+      let localeDataEN = <%= raw locale_json_en %>;
+      let localeDataJA = <%= raw locale_json_ja %>;
+    </script>
+    <%= yield(:js) %>
   </head>
 
   <body>

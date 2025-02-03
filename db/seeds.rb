@@ -1,9 +1,43 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# ====[usage]====
+# 起動することで、seedsフォルダ配下のrbファイル全てが読み込まれる
+# 1. 船社を追加した時
+#  CARRIERSの配列に、表示させたい船社名を追加
+#  seedsフォルダ内に、小文字でrbファイルを作成
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# 2. 起動コマンド
+#  rails db:seed action=dem
+#  rails db:seed action=det
+# ====[usage]====
+
+MAX = 999999
+CARRIERS = ["OOCL","HMM","TSLine","Hapag", "CMACGM","CKLine","NumSung","SPGS","Pancon","KMTC", "Heunga", "Sinokor", "Maersk","IAL","Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing"]
+args = {}
+ARGV.each do |arg|
+  key, value = arg.split('=')
+  args[key] = value
+end
+
+if args["action"] == "det"
+  return pp "demから登録" if Carrier.all.blank?
+  items = ['free_calc']
+  CARRIERS.each { |c| items.push(c.downcase) }  
+  items.each do |item|
+    path = Rails.root.join("db/seeds/detentions", item + ".rb")
+    if File.exist?(path)
+      require path
+    else
+      pp "skip #{item}"
+    end
+  end
+else
+  items = ['carrier','free_calc']
+  CARRIERS.each { |c| items.push(c.downcase) }  
+  items.each do |item|
+    path = Rails.root.join("db/seeds", item + ".rb")
+    if File.exist?(path)
+      require path
+    else
+      pp "skip #{item}"
+    end
+  end
+end

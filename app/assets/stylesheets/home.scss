@@ -1,0 +1,569 @@
+$blue: #4D92FA; //freetime
+$blueOpacity: rgba(77, 146, 250, 0.1);
+$black: #333333;
+$red: #F22F2F; //超過期間２
+$redOpacity: rgba(242, 47, 47, 0.1);
+$white: #FFFFFF;
+$grey: #CCCCCC;
+$lightblue: #F1F6FF;
+$darkgrey: #ddd;
+$orange: #F9AA35; // 超過期間１
+$orangeOpacity: rgba(249, 170, 53, 0.1);
+$purple: #A72FF2; // 超過期間３
+$purpleOpacity: rgba(167, 47, 242, 0.1);
+$green: #54A972; // 超過期間４
+$greenOpacity: rgba(84, 169, 114, 0.1);
+$boxShadow: 4px 4px 30px rgba(0, 0, 0, 0.15);
+$amountFont: 'DIN Condensed';
+$base-top: 20px;
+
+@mixin SelectInputSize($padding: 15px 0) {
+  margin-left: 20px;
+  height: 100%;
+  width: 90%;
+  line-height: 1.4;
+  padding: $padding; 
+  background: $white;
+}
+
+.baseFont {
+  font-family: 'Hiragino Kaku Gothic Pro';
+  font-style: normal;
+  font-weight: 200;
+  font-size: 16px;
+}
+
+.computingWrapper{
+  padding: 0 50px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.adArea{
+  max-width: 162px;
+  width: 12.66%;
+  margin-top: $base-top;
+  .language {
+    background: $white;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    height: 50px;
+  }
+  .adMain{
+    background: grey;
+    width: 100%;
+    height: 500px;
+  }
+}
+.addFlatPickerTag {
+  position: absolute;
+  bottom: 5px;
+  left: 35px;
+  background: $blue;
+  color: $white;
+  padding: 2px;
+}
+
+.addFlatPickerStyle {
+  position: relative;
+}
+
+.flatpickr-current-month {
+  font-size: 100%;
+}
+
+.centerArea {
+  max-width: 798px;
+  width: 62.34%;
+  margin-top: $base-top;
+  position: relative;
+  .calendarTitle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: x-large;
+    position: relative;
+    height: 50px;
+    .leftArrow{
+      color: grey;
+      margin-right: 30px;
+    }
+    .rightArrow{
+      color: grey;
+      margin-left: 30px;
+    }
+  }
+}
+
+.footer {
+  padding: 2rem;
+  font-size: 15px;
+  color: #999;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer a:hover {
+  color: #000;
+}
+
+.errorMessageField{
+  background: $white;
+  width: 100%;
+  border-bottom: solid 0.5px $grey;
+  min-height: 65px;
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: bold;
+  color: $red;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 100px;
+  z-index: 1;
+}
+
+.calculatorArea {
+  width: 25%;
+  max-width: 320px;
+  margin-top: $base-top;
+  .amountSection{
+    background: $lightblue;
+    margin-bottom: 20px;
+    padding-right: 10px;
+    .amountTotalField {
+      width: 100%;
+      border-bottom: solid 0.5px $grey;
+      min-height: 65px;
+      padding: 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      .amountTotalName {
+        flex: 1;
+        text-align: left;
+        padding-top: 10px;
+      }
+      .amountTotal{
+        flex: 1;
+        color: $blue;
+        display: flex;
+        align-items: flex-end;
+        justify-content: end;
+        position: relative;
+      }
+      .amountTotalNum{
+        font-family: $amountFont;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 35px;
+        position: absolute;
+        bottom: -9px;
+        right: 30px;
+      }
+
+    }
+    .amountItemField{
+      padding: 10px 0 10px 10px;
+      svg{
+        margin-right: 15px;
+      }
+      .firstDot{
+        color: $orange;
+      }
+      .secondDot{
+        color: $red;
+      }
+      .thirdDot{
+        color: $purple;
+      }
+      .fourthDot{
+        color: $green;
+      }
+
+      .amountItemBreakDown {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        .amountItemRangeName {
+          flex: 1;
+          text-align: left;
+          padding: 10px;
+        }
+        .amountSmallTotal{
+          flex: 1;
+          text-align: right;
+          padding: 10px;
+          span{
+            font-weight: 700;
+            font-size: 28px;
+            font-family: $amountFont;
+            margin-right: 5px;
+          }
+        }
+      }
+      .breakdownTable{
+        width: 100%;
+        tbody {
+          width: 100%;
+          tr {
+            width: 100%;
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+  .outputSection{
+    background: $white;
+    .outputItemLastField{
+      height:63px;
+    }
+    .outputItemField{
+      position: relative;
+      width: 100%;
+      height: 53px;
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: solid 0.5px $grey;
+      .outputItemName {
+        position: absolute;
+        top: 16px;
+        left: 10px;
+      }
+      .outputItemResult{
+        position: absolute;
+        top: 16px;
+        right: 10px;
+      }
+    }
+    .outputItemFieldLast{
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: column;
+      margin-bottom: 50px;
+      .outputItemNameLast {
+        margin: 16px 0 0 10px;
+      }
+      .outputItemResultLast{
+        margin: 4px 0 0 10px;
+      }
+    }
+    .outputItemField_half{
+      padding-top: 10px;
+      min-height: 63px;
+      display: flex;
+      position:relative;
+      border-bottom: solid 0.5px $grey;
+      .outputItemName_Firsthalf {
+        width: 60%;
+        padding-left:10px;
+      }
+      .outputItemName_Lasthalf {
+        width: 40%;
+        padding-left:10px;
+      }
+      .middleRightArrow {
+        bottom: 8px;
+        right: 50%;
+        color: $grey;
+        position: absolute;
+      }
+    }
+  }
+}
+
+
+.searchSection{
+  box-shadow: $boxShadow;
+  border-radius: 10px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 中央に調整 */
+  width: 50%;
+  height: 80%;
+  background-color: $grey;
+  z-index: 99; /* 最上層 */
+  padding: 40px 20px;
+  overflow: auto;
+  opacity: 0;
+  display: none;
+  transition: .3s;
+  .modal-close{
+    text-decoration: none;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    cursor: pointer;
+  }
+  .searchItemField{
+    width: 100%;
+    padding: 10px;
+    flex-wrap: wrap;
+    .searchItemName{
+      display: flex;
+      align-items: center;
+      img {
+        margin-right: 5px;
+      }
+      svg {
+        margin-right: 5px;
+      }
+    }
+    .searchItemText{
+      width: 100%;
+      line-height: 1.4;
+      .finish,
+      .start{
+        @include SelectInputSize(10px);
+      }
+    }
+    .searchItemSelect
+    {
+      width: 100%;
+      .start_count_in_modal,
+      .carrier_name,
+      .port,
+      .cntr_type,
+      .service {
+        @include SelectInputSize(10px);
+      }
+    }
+  }
+}
+
+.searchSection.active{
+  opacity: 1;
+  display: block;
+}
+
+.searchBtnSection{
+  padding: 20px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  .cancelBtn{
+    cursor: pointer;
+    border: solid 3px $blue;
+    background: $white;
+    width: 40%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $blue;
+  }
+}
+
+.startBtn{
+  cursor: default;
+  border: solid 3px $blue;
+  background: $blue;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: $white;
+}
+
+.startCalcBtn{
+  max-width: 40%;
+}
+
+section {
+  margin: 20px;
+}
+
+h1 {
+  font-size: 18px;
+}
+
+table.calendar {
+  border-spacing: 0;
+  border-collapse: collapse;
+  width: 100%;
+  tr:not(:first-child) {
+    height: 100px;
+  }
+  
+  td {
+    border: 1px solid $darkgrey;
+    vertical-align: top;
+    position: relative;
+    width: 14%;
+    .color {
+      display: flex;
+      max-width: 100%;
+      height: 45px;
+      content: "";
+      cursor: pointer;
+    }
+    .dayNum{
+      height: 50px;
+      margin: 5px;
+    }
+  }
+  
+  td:first-child {
+    color: $red;
+  }
+  
+  td:last-child {
+    color: $blue;
+  }
+  
+  td.is-disabled {
+    color: $white;
+  }
+}
+
+.freeStart{
+  color: $blue;
+  border-left: solid 3px $blue;
+  background: $blueOpacity;
+}
+
+.freeFinish{
+  background: $blueOpacity;
+}
+
+.freeBetween {
+  background: $blueOpacity;
+}
+
+.firstStart{
+  border-left: solid 3px $orange;
+  background: $orangeOpacity;
+  color: $orange;
+}
+
+.firstFinish{
+  background: $orangeOpacity;
+}
+
+.firstBetween {
+  background: $orangeOpacity;
+}
+
+.secondStart{
+  color: $red;
+  border-left: solid 3px $red;
+  background: $redOpacity;
+}
+
+.secondFinish{
+  background: $redOpacity;
+}
+
+.secondBetween {
+  background: $redOpacity;
+}
+
+.thirdStart{
+  color: $purple;
+  border-left: solid 3px $purple;
+  background: $purpleOpacity;
+}
+
+.thirdFinish{
+  background: $purpleOpacity;
+}
+
+.thirdBetween {
+  background: $purpleOpacity;
+}
+
+.fourthStart{
+  color: $green;
+  border-left: solid 3px $green;
+  background: $greenOpacity;
+}
+
+.fourthFinish{
+  background: $greenOpacity;
+}
+
+.fourthBetween {
+  background: $greenOpacity;
+}
+
+section.current{
+  display: block;
+}
+
+section{
+  display: none;
+}
+
+.sunday{
+  color: $red;
+}
+.holiday{
+  color: $red;
+}
+.saturday{
+  color: $blue;
+}
+
+.grid-container {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 15%; /* 左の3列は均等に、右端の列は15% */
+  grid-gap: 10px;
+  align-content: flex-end;
+  .container_volume, .cntr_size{
+    margin-left: 50px;
+    line-height: 1.4;
+    padding: 10px;
+  }
+}
+
+.grid-header{
+  padding: 10px 10px 0 10px;
+  text-align: left;
+  align-content: flex-end;
+}
+
+.grid-item {
+  background-color:$white; /* 背景色 */
+  padding: 15px; /* パディング */
+}
+
+.gridBtn{
+  max-width: max-content;
+  background: $blue;
+  color: $white;
+  cursor: pointer;
+}
+
+.tooltip{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: darkgrey;
+  flex-flow: column;
+  display: none;
+  font-size: xx-small;
+  color: $white;
+  z-index: 1;
+  span {
+    width: 100%;
+  }
+}
+
+.option-hide {
+  display: none;
+}

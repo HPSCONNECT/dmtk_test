@@ -1,0 +1,137 @@
+<div class="searchSection" id="modal-container">
+  <div class="searchItemField">
+    <p class="searchItemName">
+      <i class="fa-solid fa-hand-point-right"></i>
+      <%= t('common.dem') %> or <%= t('common.det')%>
+    </p>
+    <p class="searchItemSelect" style="text-align:center;">
+      <%= radio_button '', 'dem_det', 'dem', checked: true, data: { action: "change->home#clearInput"} %>
+      <label for="dem_det_dem"><%= t('common.dem') %></label>
+      <%= radio_button '', 'dem_det', 'det', checked: false, data: { action: "change->home#clearInput"} %>
+      <label for="dem_det_det"><%= t('common.det') %></label>
+    </p>
+  </div>
+  <div class="searchItemField">
+    <p class="searchItemName">
+      <%= image_tag 'vessel.png', alt: 'Vessel Image', class: 'icon' %>
+      <%= t('common.carrier') %>
+    </p>
+    <p class="searchItemSelect">
+      <%= select_tag "", 
+        options_for_select([[t('common.choose'), ""]] + @carriers.map { |carrier| [carrier.name, carrier.id] }, ""), 
+        data: { action: "change->home#setExceptionByCarrier change->home#handleStartCount change->home#onChange" }, 
+        class: "carrier_name", 
+        id: "carrierName" %>
+    </p>
+  </div>
+
+  <div class="searchItemField" id="startCountField" style="display:none;">
+    <p class="searchItemName">
+      <i class="fa-solid fa-calculator"></i>
+      <%= t('common.start_count') %>
+      <button class="hint--right hint--info" data-hint="ここに色々説明を入れます">
+      <i class="fa fa-question-circle" style="margin-left:10px;"></i></button>
+    </p>
+    <% @free_calcs.each do |free_calcs| %>
+      <div class="searchItemSelect start_countModal" style="display:none;" id="start_countModal_<%= free_calcs[:carrier_id] %>_<%= free_calcs[:is_dem] ? "dem" : "det"%>">
+        <div class="start_count_in_modal"><%= free_calcs[:sentence] %></div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="searchItemField modal-wrapper">
+    <a href="#" class="modal-close" data-action="click->home#closeModal">&times;</a>
+    <p class="searchItemName">
+      <%= image_tag 'calendar.png', alt: 'Vessel Image', class: 'icon' %>
+      <%= t('common.start') %>
+    </p>
+    <p class="searchItemText">
+        <%= text_field_tag :start, nil,
+        id: "startDate",
+        class: "start",
+        data: {
+          home_target: "start",
+          action: "change->home#onChange"
+        } %>
+    </p>
+  </div>
+
+  <div class="searchItemField">
+    <p class="searchItemName">
+      <%= image_tag 'checked_calendar.png', alt: 'Vessel Image', class: 'icon' %>
+      <%= t('common.finish') %>
+    </p>
+    <p class="searchItemText">
+        <%= text_field_tag :finish, nil, 
+        id: "finishDate", 
+        class: "finish", 
+        data: { 
+          home_target: "finish",
+          action: "change->home#onChange"
+        } %>
+    </p>
+  </div>
+
+  <div class="searchItemField" id="portSelect" style="display:none;">
+    <p class="searchItemName">
+    <i class="fa-solid fa-anchor"></i>
+      <%= t('common.port') %>
+    </p>
+    <p class="searchItemSelect">
+      <%= select_tag "", raw("<option id='default_port_option'>ALL</option>"), class: "port" %>
+    </p>
+  </div>
+
+  <div class="searchItemField" id="serviceSelect" style="display:none;">
+    <p class="searchItemName">
+    <i class="fa fa-globe"></i>
+      <%= t('common.service') %>
+    </p>
+    <p class="searchItemSelect">
+      <%= select_tag "", raw("<option id='default_service_option'>ALL</option>"), class: "service" %>
+    </p>
+  </div>
+
+  <div class="grid-container" id="appendSearchField">
+    <div class="grid-header">
+      <i class="fa-solid fa-ruler"></i>
+      <%= t('common.cntr_type') %>
+    </div>
+    <div class="grid-header">
+      <i class="fas fa-hashtag"></i>
+      <%= t('common.volume') %>
+    </div>
+
+    <button class="grid-header gridBtn" style="padding-bottom:10px;text-align:center;" data-action="click->home#addSearchItem" data-num="1">
+      <i class="fa fa-plus-circle"></i>
+      <%= t('common.add') %>
+    </button>
+
+    <%= select_tag "",
+      ([content_tag(:option, t('common.choose'), value: "", class: "defaultOption")] +
+      FreeCalc.container_types.map do |k, v|
+        content_tag(:option, k, value: v, class: "typeSelectOption", data: { group: assign_cntr_group(v) })
+      end).join.html_safe,
+      data: { action: "change->home#onChange" },
+      class: "cntr_size grid-item",
+      id: "cntrSize"
+    %>
+
+    <%= select_tag "", 
+      options_for_select([[t('common.choose'), ""]] + (1..20).to_a, ""), 
+      data: { action: "change->home#onChange" }, 
+      class: "container_volume grid-item", 
+      id: "containerVolume"
+    %>
+
+    <div></div>
+  </div>
+
+  <div class="message" id="errorMsgField">
+  </div>
+
+  <div class="searchBtnSection">
+    <%= submit_tag t('common.clear'), class: "cancelBtn", data: {action: "click->home#clearInput"} %>
+    <%= submit_tag t('common.start_cal'), disabled: true, id: "start_cal", class: "startBtn startCalcBtn", data: {action: "click->home#computeDem"} %>
+  </div>
+</div>
