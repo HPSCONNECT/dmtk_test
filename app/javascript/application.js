@@ -1,6 +1,9 @@
 import "@hotwired/turbo-rails"
 import "controllers"
-import "jquery"
+import jquery from "jquery";
+window.$ = jquery; // グローバルに jQuery を設定
+window.jQuery = jquery;
+// remember to execute yarn add jquery
 import { fas } from '@fortawesome/free-solid-svg-icons'
 import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
