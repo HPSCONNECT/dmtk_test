@@ -4,17 +4,18 @@ $black: #333333;
 $red: #F22F2F; //超過期間２
 $redOpacity: rgba(242, 47, 47, 0.1);
 $white: #FFFFFF;
-$grey: #CCCCCC;
 $lightblue: #F1F6FF;
-$darkgrey: #ddd;
+$grey: #CCCCCC;
+$lightdarkgrey: #ddd;
+$darkgrey: darkgrey;
 $orange: #F9AA35; // 超過期間１
 $orangeOpacity: rgba(249, 170, 53, 0.1);
 $purple: #A72FF2; // 超過期間３
 $purpleOpacity: rgba(167, 47, 242, 0.1);
 $green: #54A972; // 超過期間４
+$lightgreen: rgb(237, 248, 237);
 $greenOpacity: rgba(84, 169, 114, 0.1);
 $boxShadow: 4px 4px 30px rgba(0, 0, 0, 0.15);
-$amountFont: 'DIN Condensed';
 $base-top: 20px;
 
 @mixin SelectInputSize($padding: 15px 0) {
@@ -22,7 +23,7 @@ $base-top: 20px;
   height: 100%;
   width: 90%;
   line-height: 1.4;
-  padding: $padding; 
+  padding: $padding;
   background: $white;
 }
 
@@ -53,7 +54,7 @@ $base-top: 20px;
     height: 50px;
   }
   .adMain{
-    background: grey;
+    background: $darkgrey;
     width: 100%;
     height: 500px;
   }
@@ -88,11 +89,11 @@ $base-top: 20px;
     position: relative;
     height: 50px;
     .leftArrow{
-      color: grey;
+      color: $grey;
       margin-right: 30px;
     }
     .rightArrow{
-      color: grey;
+      color: $grey;
       margin-left: 30px;
     }
   }
@@ -101,13 +102,13 @@ $base-top: 20px;
 .footer {
   padding: 2rem;
   font-size: 15px;
-  color: #999;
-  background: #fff;
-  border-top: 1px solid #e5e7eb;
+  color: $grey;
+  background: $white;
+  border-top: 1px solid $lightdarkgrey;
 }
 
 .footer a:hover {
-  color: #000;
+  color: $black;
 }
 
 .errorMessageField{
@@ -127,11 +128,22 @@ $base-top: 20px;
 }
 
 .calculatorArea {
+  .amount_bk_det{
+    background: $lightgreen;
+  }
+  .amount_bk_dem {
+    background: $lightblue;
+  }
   width: 25%;
   max-width: 320px;
   margin-top: $base-top;
+  .amountTotalName {
+    width: 100%;
+    text-align: center;
+    height: 25px;
+  }
   .amountSection{
-    background: $lightblue;
+    margin-top: 5px;
     margin-bottom: 20px;
     padding-right: 10px;
     .amountTotalField {
@@ -141,21 +153,15 @@ $base-top: 20px;
       padding: 0 10px;
       display: flex;
       flex-wrap: wrap;
-      .amountTotalName {
-        flex: 1;
-        text-align: left;
-        padding-top: 10px;
-      }
       .amountTotal{
         flex: 1;
-        color: $blue;
+        font-family: 'DIN Condensed';
         display: flex;
         align-items: flex-end;
         justify-content: end;
         position: relative;
       }
       .amountTotalNum{
-        font-family: $amountFont;
         font-style: normal;
         font-weight: 700;
         font-size: 35px;
@@ -163,7 +169,12 @@ $base-top: 20px;
         bottom: -9px;
         right: 30px;
       }
-
+      .amount_font_dem {
+        color: $blue;
+      }
+      .amount_font_det {
+        color: $green;
+      }
     }
     .amountItemField{
       padding: 10px 0 10px 10px;
@@ -199,7 +210,7 @@ $base-top: 20px;
           span{
             font-weight: 700;
             font-size: 28px;
-            font-family: $amountFont;
+            font-family: "DIN Condensed";
             margin-right: 5px;
           }
         }
@@ -365,10 +376,17 @@ $base-top: 20px;
   }
 }
 
+.startBtn_det{
+  background: $green;
+  border: solid 3px $green;
+}
+.startBtn_dem, .defaultBtnColor{
+  background: $blue;
+  border: solid 3px $blue;
+}
+
 .startBtn{
   cursor: default;
-  border: solid 3px $blue;
-  background: $blue;
   width: 100%;
   padding: 10px;
   margin: 10px 0;
@@ -399,7 +417,7 @@ table.calendar {
   }
   
   td {
-    border: 1px solid $darkgrey;
+    border: 1px solid $lightdarkgrey;
     vertical-align: top;
     position: relative;
     width: 14%;
@@ -553,7 +571,7 @@ section{
   bottom: 0;
   left: 0;
   width: 100%;
-  background: darkgrey;
+  background: $darkgrey;
   flex-flow: column;
   display: none;
   font-size: xx-small;

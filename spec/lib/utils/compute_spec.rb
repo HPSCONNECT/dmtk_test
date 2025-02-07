@@ -4,10 +4,10 @@ require 'rails_helper'
 RSpec.describe Utils::Compute do
   describe '.compute_total_in_this_day' do
     subject { described_class.new(options, method).compute_total_in_this_day }
-    let(:method){"calendar"}
+    let(:method) { "calendar" }
 
     context "when elements is empty" do
-      let(:options){{elements:{}}}
+      let(:options) { { elements: {} } }
       it "returns 0" do
         expect(subject).to be 0
       end
@@ -15,22 +15,22 @@ RSpec.describe Utils::Compute do
 
     context "when one hash" do
       let(:options) do
-        { 
-          elements: { 
-            day: 2, 
+        {
+          elements: {
+            day: 2,
             details: [
               {
-                group: "firstStart", 
-                volume: 3, 
-                tariff: 5000, 
-                type: "20FT Reefer", 
+                group: "firstStart",
+                volume: 3,
+                tariff: 5000,
+                type: "20FT Reefer",
                 add_amount: 15000
               }
             ]
           }
         }
       end
-      
+
       it 'returns one add_amount' do
         expect(subject).to eq 15000
       end
@@ -59,7 +59,7 @@ RSpec.describe Utils::Compute do
             ]
           }
         }
-      end    
+      end
 
       it 'retuns adding two add_amounts' do
         expect(subject).to eq 25000
@@ -69,18 +69,18 @@ RSpec.describe Utils::Compute do
 
   describe '.build_element' do
     subject { described_class.new(options, method).build_element }
-    let(:method){"build_element"}
+    let(:method) { "build_element" }
 
     context "consists each attribute in elements hash" do
       let(:options) do
         {
           tariff: {
-            2 => [7750, 18600, 31000, 0],
-            1 => [6750, 12600, 22000, 0]
+            2 => [ 7750, 18600, 31000, 0 ],
+            1 => [ 6750, 12600, 22000, 0 ]
           },
           range: {
-            2 => [[1, 4], [5, 9], [10, 999999], [0, 0]],
-            1 => [[1, 5], [6, 11], [12, 999999], [0, 0]]
+            2 => [ [ 1, 4 ], [ 5, 9 ], [ 10, 999999 ], [ 0, 0 ] ],
+            1 => [ [ 1, 5 ], [ 6, 11 ], [ 12, 999999 ], [ 0, 0 ] ]
           },
           billing_day: 1,
           type_volume_hash: {
@@ -108,12 +108,12 @@ RSpec.describe Utils::Compute do
       let(:options) do
         {
           tariff: {
-            2 => [7750, 18600, 31000, 0],
-            1 => [6750, 12600, 22000, 0]
+            2 => [ 7750, 18600, 31000, 0 ],
+            1 => [ 6750, 12600, 22000, 0 ]
           },
           range: {
-            2 => [[1, 4], [5, 9], [10, 999999], [0, 0]],
-            1 => [[1, 5], [6, 11], [12, 999999], [0, 0]]
+            2 => [ [ 1, 4 ], [ 5, 9 ], [ 10, 999999 ], [ 0, 0 ] ],
+            1 => [ [ 1, 5 ], [ 6, 11 ], [ 12, 999999 ], [ 0, 0 ] ]
           },
           billing_day: 5,
           type_volume_hash: {
@@ -132,24 +132,24 @@ RSpec.describe Utils::Compute do
   end
 
   describe '.group' do
-    subject { described_class.new({elements:[]}, "").group(arr, billing_day) }
-    let(:arr){[1,5]}
+    subject { described_class.new({ elements: [] }, "").group(arr, billing_day) }
+    let(:arr) { [ 1, 5 ] }
     context "when the edge of arry[0]" do
-      let(:billing_day){1}
+      let(:billing_day) { 1 }
       it "returns Start" do
         expect(subject).to eq "Start"
       end
     end
 
     context "when the edge of arry[1]" do
-      let(:billing_day){5}
+      let(:billing_day) { 5 }
       it "returns Finish" do
         expect(subject).to eq "Finish"
       end
     end
 
     context "when inbetween arry" do
-      let(:billing_day){3}
+      let(:billing_day) { 3 }
       it "returns Between" do
         expect(subject).to eq "Between"
       end

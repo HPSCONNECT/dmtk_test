@@ -219,7 +219,7 @@ export default class extends Controller {
       const theDate = new Date(startDate[0]);
       flatpickr(trigger, {
         minDate: theDate,
-        locale: Japanese, // locale for this instance only
+        locale: Japanese,
         onDayCreate: function(dObj, dStr, fp, dayElem){
           addColor(dayElem)
         }
@@ -642,6 +642,24 @@ export default class extends Controller {
     }
     const selectedDemDet = $('input[name="dem_det"]:checked').val();
     $('#amountTotalName').text(selectedDemDet == "dem" ? this.dem_name : this.det_name)
+
+    const isDemSelected = selectedDemDet === "dem";
+    $('.amountSection')
+      .toggleClass('amount_bk_dem', isDemSelected)
+      .toggleClass('amount_bk_det', !isDemSelected);
+    
+    $('#amountTotalName')
+      .toggleClass('amount_bk_dem', isDemSelected)
+      .toggleClass('amount_bk_det', !isDemSelected);
+    
+    $('#open_modal')
+      .toggleClass('startBtn_dem', isDemSelected)
+      .toggleClass('startBtn_det', !isDemSelected);
+    
+    $('#amountTotalNum')
+      .toggleClass('amount_font_dem', isDemSelected)
+      .toggleClass('amount_font_det', !isDemSelected);
+    
     $("#amountTotalNum").text(config.totalAmount)
     $("[id='amountVolumeNum']").text(config.volume)
   }
@@ -690,7 +708,16 @@ export default class extends Controller {
     $(`[class*="searchAppendItem"]`).remove();
     $("#start_cal").prop("disabled", true)
     $("#start_cal").css("cursor", "default")
+    $(`[id*="typeOutput_"]`).each(function() {
+      $(this).text("")
+    });
+    $(`[id*="volumeOutput_"]`).each(function() {
+      $(this).text("")
+    });
+    $('.freeStart, .freeBetween, .freeFinish, .firstStart, .firstBetween, .firstFinish, .secondStart, .secondBetween, .secondFinish, .thirdStart, .thirdBetween, .thirdFinish, .fourthStart, .fourthBetween, .fourthFinish').remove();
+    $("#typeOutput_1")
     $("#errorMsgField").text("")
+    $("#amountTotalNum").text("0")
     $('#startCountField').css('display', 'none')
     $("#carrierName").val($("#carrierName option:first").val());
     this.updateOutput()

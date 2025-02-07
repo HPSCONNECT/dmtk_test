@@ -1,16 +1,16 @@
 require_relative './build_computing'
 
 @carrier = Carrier.where(name: "ONE").first
-# 
+#
 # dem_from_dry [x, y, z]
-# x = 最初のタリフ from 
+# x = 最初のタリフ from
 # y = 第２期間のタリフ from
 # z = 第３期間のタリフ from
 #
 # dem_from_dry [xx, yy, zz]
 # xx = 最初のタリフ to
-# yy = 最初のタリフ to 
-# zz = 最初のタリフ to 
+# yy = 最初のタリフ to
+# zz = 最初のタリフ to
 #
 # newの第４引数
 # [最初のタリフ, 第２期間のタリフ、第３期間のタリフ、最後の期間のタリフ]
@@ -23,30 +23,30 @@ require_relative './build_computing'
 free_calcs = @carrier.free_calcs.where(is_dem: true)
 
 def build(free_calc)
-  dem_from_dry = [1, 5, 10]
-  dem_to_dry = [4, 9, MAX]
+  dem_from_dry = [ 1, 5, 10 ]
+  dem_to_dry = [ 4, 9, MAX ]
   dem_from_ref = []
   dem_to_ref = []
 
   case free_calc.container_type
   when "20FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [5200, 12400, 20700], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 5200, 12400, 20700 ], [ "first", "second", "third" ])
   when "40FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [7750, 18600, 31000], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7750, 18600, 31000 ], [ "first", "second", "third" ])
   when "40FT HighCube DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [7750, 18600, 31000], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7750, 18600, 31000 ], [ "first", "second", "third" ])
   when "20FT Reefer"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [11400, 24800, 41300], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11400, 24800, 41300 ], [ "first", "second", "third" ])
   when "40FT HighCube Reefer"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [17000, 37200, 62000], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17000, 37200, 62000 ], [ "first", "second", "third" ])
   when "20FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [11400, 24800, 41300], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11400, 24800, 41300 ], [ "first", "second", "third" ])
   when "40FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [17000, 37200, 62000], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17000, 37200, 62000 ], [ "first", "second", "third" ])
   when "20FT FlatRack"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [11400, 24800, 41300], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11400, 24800, 41300 ], [ "first", "second", "third" ])
   when "40FT FlatRack"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [17000, 37200, 62000], ["first", "second", "third"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17000, 37200, 62000 ], [ "first", "second", "third" ])
   end
 end
 

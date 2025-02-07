@@ -22,5 +22,5 @@ class FreeCalc < ApplicationRecord
   }
 
   enum container_type: TYPE
-  enum calc_method: {calender_day: 0, working_day: 1, half_working_day: 2}
+  enum calc_method: { calender_day: 0, working_day: 1, half_working_day: 2 }
 end

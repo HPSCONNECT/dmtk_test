@@ -22,19 +22,19 @@ module Validate
 
     messages.uniq
   rescue ArgumentError
-    ["無効な日付形式が指定されています"]
+    [ "無効な日付形式が指定されています" ]
   end
-  
+
   # レコードの検証
   def validate_records(records)
     errors = []
     start_count = records.map(&:start_count)
     free = records.map(&:free_day)
     calc_method = records.map(&:calc_method)
-    unless [start_count.uniq.length, free.uniq.length, calc_method.uniq.length].all? { |len| len == 1 }
+    unless [ start_count.uniq.length, free.uniq.length, calc_method.uniq.length ].all? { |len| len == 1 }
       errors << "データ登録異常"
     end
-  
+
     errors
   end
 end

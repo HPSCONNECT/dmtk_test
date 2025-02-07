@@ -1,8 +1,8 @@
 require_relative './build_computing'
 class SetAttrComputing
-  def initialize(free_calc, dem_from, dem_to, prices, options={port: "all", service: "all"})
-    normal_range = ["first", "second", "third"]
-    long_range = ["first", "second", "third", "fourth"]
+  def initialize(free_calc, dem_from, dem_to, prices, options = { port: "all", service: "all" })
+    normal_range = [ "first", "second", "third" ]
+    long_range = [ "first", "second", "third", "fourth" ]
     case free_calc.container_type&.upcase
     when "20FT DRY"
       ranges = prices[:twenty_dry].length == 3 ? normal_range : long_range

@@ -10,16 +10,16 @@ class ApplicationController < ActionController::Base
   end
 
   def locale_json_en
-    I18n.locale = 'en'
+    I18n.locale = "en"
     {
-      js: I18n.t('javascripts')
+      js: I18n.t("javascripts")
     }.to_json
   end
 
   def locale_json_ja
-    I18n.locale = 'ja'
+    I18n.locale = "ja"
     {
-      js: I18n.t('javascripts')
+      js: I18n.t("javascripts")
     }.to_json
   end
 
@@ -30,9 +30,9 @@ class ApplicationController < ActionController::Base
     return if params[:action] == "search"
     allowed_locales = %w[ja en]
     locale = params[:locale]
-  
+
     unless allowed_locales.include?(locale)
-      redirect_to url_for(params.to_unsafe_h.merge(locale: 'en')), status: :found
+      redirect_to root_path(locale: "en"), status: :ok
     end
   end
 end

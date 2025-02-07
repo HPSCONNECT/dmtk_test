@@ -6,12 +6,12 @@ class Utils::Compute
       @tariff = options[:tariff]
       @range = options[:range]
       @billing_day = options[:billing_day]
-      @type_volume_hash = options[:type_volume_hash]    
+      @type_volume_hash = options[:type_volume_hash]
     end
   end
 
   # total
-  # return 25000 integer 
+  # return 25000 integer
   def compute_total_in_this_day
     return 0 unless @computing_elements[:details].present?
     total = @computing_elements[:details].sum do |item|
@@ -21,9 +21,9 @@ class Utils::Compute
   end
 
   # @computing_elements
-  # return {day: 2, 
+  # return {day: 2,
   #         details: [
-  #           {volume: 2, tariff: 3000, type: 2, group: "firstStart", type: "20FT DRY", add_amount: 4000}, 
+  #           {volume: 2, tariff: 3000, type: 2, group: "firstStart", type: "20FT DRY", add_amount: 4000},
   #           {volume: 1, tariff: 4000, type: 1, group: "firstStart", type: "40FT DRY", add_amount: 12100}
   #         ]
   #        }

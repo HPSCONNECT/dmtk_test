@@ -18,15 +18,15 @@ class Utils::Calendar
         @calendar["#{date}"][:compute_total_by_the_day] = 0
         @calendar["#{date}"][:compute_elements] = {
           day: nil,
-          details: [{
+          details: [ {
             group: "free" + free_day_group(@free_day_count, Date.parse(date) == @count_start_date)
-          }]
+          } ]
         }
         @free_day_count += 1
       else
         billing_day = (Date.parse(date) - @count_start_date).to_i
-        compute_elements = Utils::Compute.new({tariff: @tariff, range: @range, billing_day: billing_day, type_volume_hash: @type_volume_hash, elements: {}}, "element").build_element
-        compute_total_in_this_day = Utils::Compute.new({elements: compute_elements}, "calendar").compute_total_in_this_day
+        compute_elements = Utils::Compute.new({ tariff: @tariff, range: @range, billing_day: billing_day, type_volume_hash: @type_volume_hash, elements: {} }, "element").build_element
+        compute_total_in_this_day = Utils::Compute.new({ elements: compute_elements }, "calendar").compute_total_in_this_day
         @calendar["#{date}"][:compute_elements] = compute_elements
         @compute_total_by_the_day << compute_total_in_this_day
         @calendar["#{date}"][:compute_total_by_the_day] = @compute_total_by_the_day.sum

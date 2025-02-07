@@ -9,26 +9,26 @@ RSpec.describe Utils::Amount do
       let(:incurred_days) do
         (Date.today .. Date.today + 10.days).to_a
       end
-    
+
       let(:ranges) do
-        {1=>[[1, 2], [3, 7], [8, 999999], [0, 0]]}
+        { 1=>[ [ 1, 2 ], [ 3, 7 ], [ 8, 999999 ], [ 0, 0 ] ] }
       end
-    
+
       let(:tariff) do
-        {1=>[4000, 8000, 16000, 0]}
+        { 1=>[ 4000, 8000, 16000, 0 ] }
       end
-    
+
       let(:type_volume_hash) do
-        {"1"=>1}
+        { "1"=>1 }
       end
 
       it 'container type name in keys' do
-        expect(subject.keys).to eq(["20FT DRY"])
+        expect(subject.keys).to eq([ "20FT DRY" ])
       end
 
       it 'attributes in values' do
-        expect(subject["20FT DRY"]).to eq({ 
-          first_days: 2, 
+        expect(subject["20FT DRY"]).to eq({
+          first_days: 2,
           second_days: 5,
           third_days: 4,
           fourth_days: 0,
@@ -45,29 +45,29 @@ RSpec.describe Utils::Amount do
       let(:incurred_days) do
         (Date.today .. Date.today + 10.days).to_a
       end
-    
+
       let(:ranges) do
-        {1=>[ [1, 2], [3, 7], [8, 999999], [0, 0] ],
-         2=>[ [1, 2], [3, 7], [8, 999999], [0, 0] ] }
+        { 1=>[ [ 1, 2 ], [ 3, 7 ], [ 8, 999999 ], [ 0, 0 ] ],
+         2=>[ [ 1, 2 ], [ 3, 7 ], [ 8, 999999 ], [ 0, 0 ] ] }
       end
-    
+
       let(:tariff) do
-        {1=>[4000, 8000, 16000, 0],
-         2=>[6000, 10000, 22000, 0]
+        { 1=>[ 4000, 8000, 16000, 0 ],
+         2=>[ 6000, 10000, 22000, 0 ]
         }
       end
-    
+
       let(:type_volume_hash) do
-        {"1"=>1, "2"=>4}
+        { "1"=>1, "2"=>4 }
       end
 
       it 'container type name in keys' do
-        expect(subject.keys).to eq(["20FT DRY","40FT DRY"])
+        expect(subject.keys).to eq([ "20FT DRY", "40FT DRY" ])
       end
 
       it 'attributes in values' do
-        expect(subject["40FT DRY"]).to eq({ 
-          first_days: 2, 
+        expect(subject["40FT DRY"]).to eq({
+          first_days: 2,
           second_days: 5,
           third_days: 4,
           fourth_days: 0,
@@ -81,23 +81,23 @@ RSpec.describe Utils::Amount do
     end
 
     context "when incurred_days is empty" do
-      let(:incurred_days) {[]}
-    
+      let(:incurred_days) { [] }
+
       let(:ranges) do
-        {1=>[ [1, 2], [3, 7], [8, 999999], [0, 0] ]}
+        { 1=>[ [ 1, 2 ], [ 3, 7 ], [ 8, 999999 ], [ 0, 0 ] ] }
       end
-    
+
       let(:tariff) do
-        {1=>[4000, 8000, 16000, 0]}
+        { 1=>[ 4000, 8000, 16000, 0 ] }
       end
-    
+
       let(:type_volume_hash) do
-        {"1"=>1}
+        { "1"=>1 }
       end
 
       it 'attributes in values' do
-        expect(subject["20FT DRY"]).to eq({ 
-          first_days: 0, 
+        expect(subject["20FT DRY"]).to eq({
+          first_days: 0,
           second_days: 0,
           third_days: 0,
           fourth_days: 0,
@@ -114,22 +114,22 @@ RSpec.describe Utils::Amount do
       let(:incurred_days) do
         (Date.today .. Date.today + 10.days).to_a
       end
-    
+
       let(:ranges) do
-        {1=>[[1, 2], [3, 5], [6, 9], [10, 999999]]}
+        { 1=>[ [ 1, 2 ], [ 3, 5 ], [ 6, 9 ], [ 10, 999999 ] ] }
       end
-    
+
       let(:tariff) do
-        {1=>[4000, 8000, 16000, 22000]}
+        { 1=>[ 4000, 8000, 16000, 22000 ] }
       end
-    
+
       let(:type_volume_hash) do
-        {"1"=>1}
+        { "1"=>1 }
       end
 
       it 'attributes in values' do
-        expect(subject["20FT DRY"]).to eq({ 
-          first_days: 2, 
+        expect(subject["20FT DRY"]).to eq({
+          first_days: 2,
           second_days: 3,
           third_days: 4,
           fourth_days: 2,
@@ -140,6 +140,6 @@ RSpec.describe Utils::Amount do
           volume: type_volume_hash["1"]
         })
       end
-    end 
+    end
   end
 end

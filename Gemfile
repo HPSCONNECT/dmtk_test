@@ -43,19 +43,19 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-  gem 'pry-rails'
-  gem 'pry-byebug'
-  gem 'rspec-rails'
-  gem 'factory_bot_rails'
-  gem 'spring-commands-rspec'
-  gem 'capybara'
-  gem 'launchy'
-  gem 'webdrivers'
-  gem 'webmock'
-  gem 'vcr'
+  gem "pry-rails"
+  gem "pry-byebug"
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "spring-commands-rspec"
+  gem "capybara"
+  gem "launchy"
+  gem "webdrivers"
+  gem "webmock"
+  gem "vcr"
   gem "shoulda-matchers"
-  gem 'simplecov'
-  gem 'database_cleaner'
+  gem "simplecov"
+  gem "database_cleaner"
 end
 
 group :development do
@@ -70,11 +70,11 @@ group :test do
 end
 
 group :production do
-  gem 'unicorn'
+  gem "unicorn"
 end
 
-gem 'momentjs-rails'
-gem 'business_time'
-gem 'font-awesome-sass'
-gem 'holiday_jp'
-gem 'dotenv-rails'
+gem "momentjs-rails"
+gem "business_time"
+gem "font-awesome-sass"
+gem "holiday_jp"
+gem "dotenv-rails"

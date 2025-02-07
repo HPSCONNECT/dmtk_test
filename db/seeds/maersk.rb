@@ -1,14 +1,14 @@
 require_relative './build_computing'
-# 
+#
 # dem_from_dry [x, y, z]
-# x = 最初のタリフ from 
+# x = 最初のタリフ from
 # y = 第２期間のタリフ from
 # z = 第３期間のタリフ from
 #
 # dem_from_dry [xx, yy, zz]
 # xx = 最初のタリフ to
-# yy = 最初のタリフ to 
-# zz = 最初のタリフ to 
+# yy = 最初のタリフ to
+# zz = 最初のタリフ to
 #
 # newの第４引数
 # [最初のタリフ, 第２期間のタリフ、第３期間のタリフ、最後の期間のタリフ]
@@ -21,25 +21,25 @@ require_relative './build_computing'
 free_calcs = @carrier.free_calcs.where(is_dem: true)
 
 def build(free_calc)
-  dem_from_dry = [1,5,10]
-  dem_to_dry = [4,9,MAX]
-  dem_from_ref = [1,5,10]
-  dem_to_ref = [4,9,MAX]
-  dem_from_sp = [1,5,10]
-  dem_to_sp = [4,9,MAX]
+  dem_from_dry = [ 1, 5, 10 ]
+  dem_to_dry = [ 4, 9, MAX ]
+  dem_from_ref = [ 1, 5, 10 ]
+  dem_to_ref = [ 4, 9, MAX ]
+  dem_from_sp = [ 1, 5, 10 ]
+  dem_to_sp = [ 4, 9, MAX ]
 
-  twenty_d_price = [4950,9000,15900] #20FT DRY
-  fourty_d_price = [7200,13800,22800] #40FT DRY
-  hq_d_price = [7200,13800,22800] #40FT HighCube DRY
-  twenty_r_price = [11100,19500,37500] #20FT Reefer
-  hq_r_price = [17500,28500,55500] #40FT HighCube Reefer
-  twenty_o_price = [11100,19500,37500] #20FT OpenTop
-  hq_o_price = [17500,28500,55500] #40FT OpenTop
-  twenty_f_price = [11100,19500,37500] #20FT FlatRack
-  hq_f_price = [17500,28500,55500] #40FT FlatRack
+  twenty_d_price = [ 4950, 9000, 15900 ] # 20FT DRY
+  fourty_d_price = [ 7200, 13800, 22800 ] # 40FT DRY
+  hq_d_price = [ 7200, 13800, 22800 ] # 40FT HighCube DRY
+  twenty_r_price = [ 11100, 19500, 37500 ] # 20FT Reefer
+  hq_r_price = [ 17500, 28500, 55500 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 11100, 19500, 37500 ] # 20FT OpenTop
+  hq_o_price = [ 17500, 28500, 55500 ] # 40FT OpenTop
+  twenty_f_price = [ 11100, 19500, 37500 ] # 20FT FlatRack
+  hq_f_price = [ 17500, 28500, 55500 ] # 40FT FlatRack
 
-  normal_range = ["first", "second", "third"]
-  long_range = ["first", "second", "third", "fourth"]
+  normal_range = [ "first", "second", "third" ]
+  long_range = [ "first", "second", "third", "fourth" ]
 
   case free_calc.container_type
   when "20FT DRY"

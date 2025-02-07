@@ -4,20 +4,20 @@ RSpec.describe "ComputingsController", type: :request do
   include ComputingSpecHelper
   let!(:carrier) { create(:carrier, name: "Carrier 1", active_flag: true) }
   let!(:carrier1) { create(:carrier, name: "Carrier 2", active_flag: true) }
-  let!(:free_calc) do 
-    create(:free_calc, 
-           free_day: 3, 
-           calc_method: 0, 
-           start_count: 1, 
-           container_type: 1, 
+  let!(:free_calc) do
+    create(:free_calc,
+           free_day: 3,
+           calc_method: 0,
+           start_count: 1,
+           container_type: 1,
            carrier: carrier)
   end
-  let!(:free_calc1) do 
-    create(:free_calc, 
-           free_day: 3, 
-           calc_method: 1, 
-           start_count: 2, 
-           container_type: 2, 
+  let!(:free_calc1) do
+    create(:free_calc,
+           free_day: 3,
+           calc_method: 1,
+           start_count: 2,
+           container_type: 2,
            carrier: carrier1)
   end
 
@@ -27,7 +27,6 @@ RSpec.describe "ComputingsController", type: :request do
       price: 4500,
       from: 1,
       to: 4,
-      carrier: carrier,
       free_calc: free_calc
     )
   end
@@ -38,7 +37,6 @@ RSpec.describe "ComputingsController", type: :request do
       price: 6000,
       from: 5,
       to: 7,
-      carrier: carrier,
       free_calc: free_calc
     )
   end
@@ -49,7 +47,6 @@ RSpec.describe "ComputingsController", type: :request do
       price: 9000,
       from: 8,
       to: 999999,
-      carrier: carrier,
       free_calc: free_calc
     )
   end
@@ -77,7 +74,7 @@ RSpec.describe "ComputingsController", type: :request do
       {
         start: "2024-12-20",
         finish: "2024-10-10",
-        cntr_volume_set: {"1"=>["1"]},
+        cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
         carrier: "#{carrier.id}"
@@ -88,7 +85,7 @@ RSpec.describe "ComputingsController", type: :request do
       {
         start: "2024-10-10",
         finish: "2024-12-10",
-        cntr_volume_set: {"1"=>["1"]},
+        cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
         carrier: "#{carrier.id + 1}"
@@ -99,23 +96,25 @@ RSpec.describe "ComputingsController", type: :request do
       {
         start: "Hello",
         finish: "2024-12-29",
-        cntr_volume_set: {"1"=>["1"]},
+        cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
         carrier: "#{carrier.id}"
       }
     end
 
-    let(:invalid_params4) {nil}
+    let(:invalid_params4) { nil }
 
     let(:valid_params) do
       {
         start: "2024-12-15",
         finish: "2024-12-29",
-        cntr_volume_set: {"1"=>["1"]},
+        cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
-        carrier: "#{carrier.id}"
+        carrier: "#{carrier.id}",
+        dem_det: "dem",
+        language: "Japanese"
       }
     end
 
@@ -127,21 +126,21 @@ RSpec.describe "ComputingsController", type: :request do
 
     it "returns status 200 when no records are found" do
       get computings_search_path, params: invalid_params2, as: :json
-      
+
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("データが揃ってません。船社条件かコンテナタイプを再選択してください。")
     end
 
     it "returns status 200 when invalid word is provided in Date" do
       get computings_search_path, params: invalid_params3, as: :json
-      
+
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("無効な日付形式が指定されています")
     end
 
     it "returns status 200 when params is nil" do
       get computings_search_path, params: invalid_params4, as: :json
-      
+
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("入力データ異常")
     end
@@ -157,7 +156,7 @@ RSpec.describe "ComputingsController", type: :request do
         FreeCalc.destroy_all
         Computing.destroy_all
 
-        calc1 = create(:free_calc, 
+        calc1 = create(:free_calc,
           free_day: 10,
           calc_method: 1,
           start_count: 2,
@@ -169,10 +168,9 @@ RSpec.describe "ComputingsController", type: :request do
           price: 4500,
           from: 1,
           to: 4,
-          carrier: carrier,
           free_calc: calc1
         )
-        calc2 = create(:free_calc, 
+        calc2 = create(:free_calc,
           free_day: 5,
           calc_method: 1,
           start_count: 2,
@@ -184,7 +182,6 @@ RSpec.describe "ComputingsController", type: :request do
           price: 4500,
           from: 1,
           to: 4,
-          carrier: carrier,
           free_calc: calc2
         )
       }
@@ -194,6 +191,26 @@ RSpec.describe "ComputingsController", type: :request do
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("データ登録異常")
       end
+    end
+  end
+
+  describe "GET /comutings" do
+    it 'redirects to the same URL with locale set to "en" if locale is nil' do
+      get root_path, params: { locale: nil }
+      expect(request.params[:locale]).to eq('en')
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'redirects to the same URL with locale set to "en" if locale is nil' do
+      get computings_search_path, params: { locale: 'Fuga' }
+      expect(request.params[:locale]).to eq('en')
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'does not redirect if locale is allowed' do
+      get root_path, params: { locale: 'ja' }
+
+      expect(response).to have_http_status(:ok)
     end
   end
 end

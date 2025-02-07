@@ -22,10 +22,10 @@ module LogiPlaza
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    config.time_zone = 'Tokyo'
+    config.time_zone = "Tokyo"
     # config.eager_load_paths << Rails.root.join("extras")
     config.middleware.delete ActionDispatch::HostAuthorization
-    config.secret_key_base = ENV['SECRET_KEY_BASE']
+    config.secret_key_base = ENV["SECRET_KEY_BASE"]
     config.generators do |g|
       g.test_framework :rspec,
         fixtures: true,

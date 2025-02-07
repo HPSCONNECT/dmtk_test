@@ -1,14 +1,14 @@
 <div class="computingWrapper" data-controller="home">
   <%= render partial: "modal"%>
   <div class="calculatorArea">
-    <input type="submit" name="commit" value="<%= t('common.start_btn') %>" id="open_modal" class="startBtn" data-action="click->home#openModal" data-disable-with="入力画面表示">
-    <div class="amountSection">
-      <div class="amountTotalField">        
-        <p class="amountTotalName" id="amountTotalName">
-          <%= t('common.amount_total') %>
-        </p>
+    <input type="submit" name="commit" value="<%= t('common.start_btn') %>" id="open_modal" class="startBtn startBtn_dem" data-action="click->home#openModal" data-disable-with="入力画面表示">
+    <div class="amountTotalName amount_bk_dem" id="amountTotalName">
+        <%= t('common.amount_total') %>
+    </div>
+    <div class="amountSection amount_bk_dem">
+      <div class="amountTotalField">
         <p class="amountTotal">
-          <span id="amountTotalNum" class="amountTotalNum">0</span><%= t('common.yen') %>
+          <span id="amountTotalNum" class="amountTotalNum amount_font_dem">0</span><%= t('common.yen') %>
         </p>
       </div>
       <% 1.upto(4) do |num| %>

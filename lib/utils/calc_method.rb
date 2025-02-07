@@ -8,7 +8,7 @@ class Utils::CalcMethod
 
     if FreeCalc.calc_methods.key(@calc_method.to_i) == "working_day"
       @sat_sun_holidays_count = (@start_date..(@start_date + @free_day.day)).to_a.map do |date|
-        [0, 6].include?(date.wday) || holidays.map(&:date).include?(date) || is_end_new_year_holiday?(date) ? date : nil
+        [ 0, 6 ].include?(date.wday) || holidays.map(&:date).include?(date) || is_end_new_year_holiday?(date) ? date : nil
       end.compact.length
     elsif FreeCalc.calc_methods.key(@calc_method.to_i) == "half_working_day"
       @holidays_count = (@start_date..(@start_date + @free_day.day)).to_a.map do |date|
@@ -41,7 +41,7 @@ class Utils::CalcMethod
     result
   end
 
-    # 三が日をHolidayとする判定ロジック
+  # 三が日をHolidayとする判定ロジック
   def is_end_new_year_holiday?(date)
     date.month == 1 && date.day <= 3 || date.month == 12 && date.day == 31
   end

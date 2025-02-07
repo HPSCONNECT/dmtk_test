@@ -7,7 +7,7 @@ class Computing < ApplicationRecord
       .where(
         service: data[:service],
         port: data[:port],
-        free_calcs: {carrier_id: data[:carrier], container_type: container_types, is_dem: is_dem }
+        free_calcs: { carrier_id: data[:carrier], container_type: container_types, is_dem: is_dem }
       )
       .select("
         carriers.name as carrier_name,
@@ -17,7 +17,7 @@ class Computing < ApplicationRecord
         free_calcs.calc_method as calc_method,
         computings.*
       ")
-      .order('free_calcs.container_type, computings.from')
+      .order("free_calcs.container_type, computings.from")
     end
   end
 end

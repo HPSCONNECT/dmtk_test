@@ -17,8 +17,8 @@ class Utils::Tariff
   def range_table
     result = @grouped.transform_values do |group|
       # priceを配列にして、足りない分を0で補充
-      ranges = group.map { |record| [record["from"], record["to"]] }
-      ranges.fill([0,0], ranges.size...4) # 足りない分を0で補充
+      ranges = group.map { |record| [ record["from"], record["to"] ] }
+      ranges.fill([ 0, 0 ], ranges.size...4) # 足りない分を0で補充
     end
     result
   end

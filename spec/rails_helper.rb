@@ -24,7 +24,6 @@ Dir[Rails.root.join("spec/support/helper/*.rb")].each { |f| require f }
 Dir[File.join(__dir__, '../../../lib/utils/*.rb')].sort.each { |file| require_relative file }
 
 RSpec.configure do |config|
-
   # focusタグがあればそれだけ実行、なければ全spec実行
   config.filter_run focus: true
   config.run_all_when_everything_filtered = true

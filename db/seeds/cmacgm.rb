@@ -4,25 +4,25 @@ require_relative './build_computing'
 free_calcs = @carrier.free_calcs.where(is_dem: true)
 
 def build(free_calc)
-  dem_from_dry = [1,4,15,30]
-  dem_to_dry = [3,14,29,MAX]
-  dem_from_ref = [1,4,8,12]
-  dem_to_ref = [3,7,11,MAX]
-  dem_from_sp = [1,4,8,12]
-  dem_to_sp = [3,7,11,MAX]
+  dem_from_dry = [ 1, 4, 15, 30 ]
+  dem_to_dry = [ 3, 14, 29, MAX ]
+  dem_from_ref = [ 1, 4, 8, 12 ]
+  dem_to_ref = [ 3, 7, 11, MAX ]
+  dem_from_sp = [ 1, 4, 8, 12 ]
+  dem_to_sp = [ 3, 7, 11, MAX ]
 
-  twenty_d_price = [6500,11500,14800,29700]
-  fourty_d_price = [10200,16000,21200,42400] #40FT DRY
-  hq_d_price = [10200,16000,21200,42400] #40FT HighCube DRY
-  twenty_r_price = [14000,21500,38300,76500] #20FT Reefer
-  hq_r_price = [20900,31000,57500,115000] #40FT HighCube Reefer
-  twenty_o_price = [14000,21500,38300,76500] #20FT OpenTop
-  hq_o_price = [20900,31000,57500,115000] #40FT OpenTop
-  twenty_f_price = [14000,21500,38300,76500] #20FT FlatRack
-  hq_f_price = [20900,31000,57500,115000] #40FT FlatRack
+  twenty_d_price = [ 6500, 11500, 14800, 29700 ]
+  fourty_d_price = [ 10200, 16000, 21200, 42400 ] # 40FT DRY
+  hq_d_price = [ 10200, 16000, 21200, 42400 ] # 40FT HighCube DRY
+  twenty_r_price = [ 14000, 21500, 38300, 76500 ] # 20FT Reefer
+  hq_r_price = [ 20900, 31000, 57500, 115000 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 14000, 21500, 38300, 76500 ] # 20FT OpenTop
+  hq_o_price = [ 20900, 31000, 57500, 115000 ] # 40FT OpenTop
+  twenty_f_price = [ 14000, 21500, 38300, 76500 ] # 20FT FlatRack
+  hq_f_price = [ 20900, 31000, 57500, 115000 ] # 40FT FlatRack
 
-  normal_range = ["first", "second", "third"]
-  long_range = ["first", "second", "third", "fourth"]
+  normal_range = [ "first", "second", "third" ]
+  long_range = [ "first", "second", "third", "fourth" ]
 
   case free_calc.container_type
   when "20FT DRY"

@@ -10,7 +10,7 @@
 # ====[usage]====
 
 MAX = 999999
-CARRIERS = ["OOCL","HMM","TSLine","Hapag", "CMACGM","CKLine","NumSung","SPGS","Pancon","KMTC", "Heunga", "Sinokor", "Maersk","IAL","Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing"]
+CARRIERS = [ "OOCL", "HMM", "TSLine", "Hapag", "CMACGM", "CKLine", "NumSung", "SPGS", "Pancon", "KMTC", "Heunga", "Sinokor", "Maersk", "IAL", "Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing" ]
 args = {}
 ARGV.each do |arg|
   key, value = arg.split('=')
@@ -19,8 +19,8 @@ end
 
 if args["action"] == "det"
   return pp "demから登録" if Carrier.all.blank?
-  items = ['free_calc']
-  CARRIERS.each { |c| items.push(c.downcase) }  
+  items = [ 'free_calc' ]
+  CARRIERS.each { |c| items.push(c.downcase) }
   items.each do |item|
     path = Rails.root.join("db/seeds/detentions", item + ".rb")
     if File.exist?(path)
@@ -30,8 +30,8 @@ if args["action"] == "det"
     end
   end
 else
-  items = ['carrier','free_calc']
-  CARRIERS.each { |c| items.push(c.downcase) }  
+  items = [ 'carrier', 'free_calc' ]
+  CARRIERS.each { |c| items.push(c.downcase) }
   items.each do |item|
     path = Rails.root.join("db/seeds", item + ".rb")
     if File.exist?(path)
