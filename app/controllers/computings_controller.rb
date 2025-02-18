@@ -2,6 +2,7 @@ class ComputingsController < ApplicationController
   include Validate
 
   def index
+    @free_days = [[7, "7"], [14, "14"], [21, "21"], [28, "28"]]
     @carriers = Carrier.active_carriers
     free_calcs = FreeCalc.joins(:carrier).select(:name, :is_dem, :carrier_id, :start_count).group(:is_dem, :carrier_id)
     @free_calcs = []
@@ -87,7 +88,7 @@ class ComputingsController < ApplicationController
     record = @records.first
     I18n.locale = search_params[:language] == "English" ? :en : :ja
     @start_count = t("start_count.rule_#{record.start_count.to_i}")
-    @free_day = record.free_day
+    @free_day = search_params[:free]&.to_i || record.free_day
     @calc_method = record.calc_method.to_s
     @carrier_name = record.carrier_name
     @tariff = Utils::Tariff.new(@records).tariff_table # tariff = {"1"=>[3000, 6000, 9000, 0], "2"=>[5000, 7000, 12000, 0]}
@@ -99,6 +100,6 @@ class ComputingsController < ApplicationController
 
   # cntr_volume_set = {"1"=>["1", "3"], "2"=>["2"]}
   def search_params
-    params.permit(:dem_det, :language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
+    params.permit(:free, :dem_det, :language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
   end
 end

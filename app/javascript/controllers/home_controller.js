@@ -720,6 +720,7 @@ export default class extends Controller {
     $("#amountTotalNum").text("0")
     $('#startCountField').css('display', 'none')
     $("#carrierName").val($("#carrierName option:first").val());
+    $("#free_time").val($("#free_time option:first").val());
     this.updateOutput()
     this.updateBreakDown()
     this.setExceptionByCarrier("default")
@@ -783,6 +784,7 @@ export default class extends Controller {
     let checkAppendItem = $(`[class*="searchAppendItem"]`).length > 0 ? false : true
     let isCMACGM = ($("#carrierName option:selected").text() == "CMACGM" )
     let selectedDet = $('input[name="dem_det"]:checked').val() == "det" ? true : false;
+    let FreeTimeSelected = $("#cntrSize").val().length > 0
 
     // コンテナタイプの選択が、dry,rf,spごちゃ混ぜになっていないか確認
     let cntr_set = []
@@ -810,7 +812,7 @@ export default class extends Controller {
     let numericFinishDate = parseInt($("#finishDate").val().replace(/-/g, ''), 10);
     checkDate = numericStartDate < numericFinishDate ? true : false
 
-    if (checkDate && checkCntrType && checkAppendItem && containerVolume && startDateSelected && finishDateSelected && CarrierSelected && CntrSelected){
+    if (FreeTimeSelected && checkDate && checkCntrType && checkAppendItem && containerVolume && startDateSelected && finishDateSelected && CarrierSelected && CntrSelected){
       $("#start_cal").prop("disabled", false)
       $("#start_cal").css("cursor", "pointer")
       $("#errorMsgField").text("")

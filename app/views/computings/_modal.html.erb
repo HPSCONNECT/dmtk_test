@@ -72,6 +72,20 @@
     </p>
   </div>
 
+  <div class="searchItemField">
+    <p class="searchItemName">
+      <i class="fa-regular fa-clock"></i>
+      <%= t('common.free_days') %>
+    </p>
+    <p class="searchItemSelect">
+      <%= select_tag "", 
+        options_for_select([[t('common.choose'), ""]] + @free_days, ""), 
+        data: { action: "change->home#onChange" }, 
+        class: "free_time", 
+        id: "free_time" %>
+    </p>
+  </div>
+
   <div class="searchItemField" id="portSelect" style="display:none;">
     <p class="searchItemName">
     <i class="fa-solid fa-anchor"></i>

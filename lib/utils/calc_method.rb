@@ -5,15 +5,29 @@ class Utils::CalcMethod
     @calc_method = calc_method
     @free_day = free_day
     holidays = HolidayJp.between(@start_date, @finish_date)
+    sat_sun_holidays_count = []
 
-    if FreeCalc.calc_methods.key(@calc_method.to_i) == "working_day"
-      @sat_sun_holidays_count = (@start_date..(@start_date + @free_day.day)).to_a.map do |date|
-        [ 0, 6 ].include?(date.wday) || holidays.map(&:date).include?(date) || is_end_new_year_holiday?(date) ? date : nil
-      end.compact.length
-    elsif FreeCalc.calc_methods.key(@calc_method.to_i) == "half_working_day"
-      @holidays_count = (@start_date..(@start_date + @free_day.day)).to_a.map do |date|
-        holidays.map(&:date).include?(date) || is_end_new_year_holiday?(date) ? date : nil
-      end.compact.length
+    if FreeCalc.calc_methods.key(@calc_method.to_i) == "working_day" #土日祝日と年末年始を除外
+      (@start_date..@finish_date).to_a.each do |date|
+        if [ 0, 6 ].include?(date.wday) || holidays.map(&:date).include?(date) || is_end_new_year_holiday?(date)
+          sat_sun_holidays_count << date
+        else
+          sat_sun_holidays_count << nil
+        end
+        break if sat_sun_holidays_count.count(nil) == @free_day
+      end
+      @sat_sun_holidays_count = sat_sun_holidays_count.compact.length
+
+    elsif FreeCalc.calc_methods.key(@calc_method.to_i) == "half_working_day" #祝日と年末年始を除外
+      (@start_date..@finish_date).to_a.each do |date|
+        if holidays.map(&:date).include?(date) || is_end_new_year_holiday?(date)
+          sat_sun_holidays_count << date
+        else
+          sat_sun_holidays_count << nil
+        end
+        break if sat_sun_holidays_count.count(nil) == @free_day
+      end
+      @holidays_count = sat_sun_holidays_count.compact.length
     end
   end
 
