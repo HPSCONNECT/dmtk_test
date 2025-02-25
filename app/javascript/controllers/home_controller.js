@@ -227,6 +227,9 @@ export default class extends Controller {
       trigger.click();
     }
 
+    // OOCLを非表示
+    this.update_carrierList()
+
     const date = new Date();
     let year = date.getFullYear();
     let month = date.getMonth() + 1;
@@ -234,7 +237,7 @@ export default class extends Controller {
       show: 1,
       build: "new"
     };
-    this.update(year, month, config, holidays);    
+    this.update(year, month, config, holidays);
   }
 
   caledarAhead(){
@@ -454,6 +457,17 @@ export default class extends Controller {
     }
   }
   
+  update_carrierList(){
+    // 特定の船社を非表示にする処理
+    let selectedDem = $('input[name="dem_det"]:checked').val() == "dem" ? true : false;
+    if (selectedDem) {
+      $("#carrierName option").filter(function() {
+        return $(this).text().trim() === "OOCL";
+      }).wrap("<optgroup hidden></optgroup>");
+    } else {
+      $("#carrierName optgroup:hidden option").unwrap();
+    }
+  }
 
   update(year, month, config, holidays){
     const weeks = this.weeks;
@@ -665,20 +679,17 @@ export default class extends Controller {
   }
 
   updateOutput(config='clear'){
-    $("#type_volumeOutput").remove()
-    if(config == 'clear'){
-      $('#typeOutput, #volumeOutput, #carrierOutput, #portOutput, #serviceOutput, #typeOutput, #startOutput, #finishOutput, #startCountOutput').text('');
-      $("#type_volumeOutput").remove();
-    } else {
-      let type_volume = ""
-      $.each(config.summary, function (key, val) {
-        type_volume += `<div class="outputItemResult" id="type_volumeOutput">${key}: ${val.volume}</p>`
-      })
+    $('#typeOutput_1, #typeOutput_2, #typeOutput_3').text('')
+    $('#volumeOutput_1, #volumeOutput_2, #volumeOutput_3').text('')
+    $('#freeDaysOutput, #carrierOutput, #portOutput, #serviceOutput, #typeOutput, #startOutput, #finishOutput, #startCountOutput').text('');
+
+    if(config != 'clear'){
       $('#carrierOutput').text(config.carrier)
       $('#portOutput').text(config.port)
       $('#serviceOutput').text(config.service)
       $('#startOutput').text(config.start)
       $('#finishOutput').text(config.finish)
+      $('#freeDaysOutput').text(config.freeDay)
       $('#startCountOutput').text(config.startCount)
       // 1つ目のオブジェクトを取得
       const firstSummary = Object.values(config.summary)[0];

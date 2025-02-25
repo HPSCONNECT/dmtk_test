@@ -33,22 +33,22 @@ def set_range(tariff)
 end
 
 def build(free_calc)
-  dem_from_dry = [ 1, 5, 10 ]
-  dem_to_dry = [ 4, 9, MAX ]
-  dem_from_ref = [ 1, 5, 10 ]
-  dem_to_ref = [ 4, 9, MAX ]
-  dem_from_sp = [ 1, 5, 10 ]
-  dem_to_sp = [ 4, 9, MAX ]
+  dem_from_dry = [ 1, 6 ]
+  dem_to_dry = [ 5, MAX ]
+  dem_from_ref = [ 1, 6 ]
+  dem_to_ref = [ 5, MAX ]
+  dem_from_sp = [ 1, 6 ]
+  dem_to_sp = [ 5, MAX ]
 
-  twenty_d_price = [ 4000, 8000, 16000 ]
-  fourty_d_price = [ 6000, 12000, 24000 ] # 40FT DRY
-  hq_d_price = [ 6000, 12000, 24000 ] # 40FT HighCube DRY
-  twenty_r_price = [ 9000, 18000, 36000 ] # 20FT Reefer
-  hq_r_price = [ 13500, 27000, 54000 ] # 40FT HighCube Reefer
-  twenty_o_price = [ 9000, 18000, 36000 ] # 20FT OpenTop
-  hq_o_price = [ 13500, 27000, 54000 ] # 40FT OpenTop
-  twenty_f_price = [ 9000, 18000, 36000 ] # 20FT FlatRack
-  hq_f_price = [ 13500, 27000, 54000 ] # 40FT FlatRack
+  twenty_d_price = [ 1200, 2400 ]
+  fourty_d_price = [ 1800, 3600 ] # 40FT DRY
+  hq_d_price = [ 1800, 3600 ] # 40FT HighCube DRY
+  twenty_r_price = [ 5500, 8000 ] # 20FT Reefer
+  hq_r_price = [ 7500, 12000 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 5500, 8000 ] # 20FT OpenTop
+  hq_o_price = [ 7500, 12000 ] # 40FT OpenTop
+  twenty_f_price = [ 5500, 8000 ] # 20FT FlatRack
+  hq_f_price = [ 7500, 12000 ] # 40FT FlatRack
 
   case free_calc.container_type
   when "20FT DRY"
