@@ -16,7 +16,7 @@
 
           <div class="amountItemBreakDown">
             <div class = "amountItemRangeName">
-              <i class="fa-solid fa-circle <%= ['', 'first', 'second', 'third', 'fourth'][num]%>Dot"></i>          
+              <i class="fa-solid fa-circle <%= ['', 'first', 'second', 'third', 'fourth'][num]%>Dot"></i>
               <%= t('common.excess_date')%>&#x246<%= num - 1%>;
             </div>
             <div class="amountSmallTotal">
@@ -26,6 +26,7 @@
 
           <table class="breakdownTable amountItemBreakDownDetail_<%= num %>" style="display:none;">
             <tr>
+              <th width="20%"><%= t('common.cntr_type')%></th>
               <th width="20%"><%= t('common.days')%></th>
               <th width="20%"><%= t('common.volume')%></th>
               <th width="20%"><%= t('common.tariff')%></th>
@@ -33,6 +34,9 @@
             </tr>
             <% 0.upto(2) do |small_num|%>
               <tr>
+                <td>
+                  <span id="amountCntrType_<%= num %>_<%= small_num%>" style="display:none;"></span>
+                </td>
                 <td>
                   <span id="amountDateCount_<%= num %>_<%= small_num%>" style="display:none;">0</span>
                 </td>

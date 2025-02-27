@@ -49,7 +49,7 @@ def build(free_calc)
   when "40FT HighCube DRY"
     BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, range)
   when "20FT Reefer"
-    BuildComputing.new(free_calc, dem_from_ref, dem_from_ref, twenty_r_price, range)
+    BuildComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, range)
   when "40FT HighCube Reefer"
     BuildComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, range)
   when "20FT OpenTop"

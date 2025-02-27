@@ -401,7 +401,7 @@ export default class extends Controller {
       } else {
         // 正常時の処理
         $('#calendar').empty();
-        this.updateBreakDown();
+        this.updateUpperBreakDown();
         $("#errorMsg").hide().text("");
       }
   
@@ -582,13 +582,18 @@ export default class extends Controller {
 
     showCalendar(year, month);
     if (config.build == "update"){
-      this.updateBreakDown(config);
-      this.updateOutput(config)
+      this.updateUpperBreakDown(config);
+      this.updateLowerBreakDown(config)
       $('#modal-container').removeClass('active');
     }
   }
 
-  updateBreakDown(config='clear'){
+  updateUpperBreakDown(config='clear'){
+    // 左上の明細細部を全て一度削除
+    ["amountTariff_", "amountSmallTotal_", "amountVolumeNum_", "amountDateCount_"].forEach(idPrefix => {
+      $(`[id*="${idPrefix}"]`).text("");
+    });
+
     if (config == 'clear'){
       $("#amountItemField_1").css("visibility", "hidden")
       $("#amountItemField_2").css("visibility", "hidden") 
@@ -605,32 +610,33 @@ export default class extends Controller {
         smallTotals[1].push(val.second_days * val.volume * val.second_tariff);
         smallTotals[2].push(val.third_days * val.volume * val.third_tariff);
         smallTotals[3].push(val.fourth_days * val.volume * val.fourth_tariff);
-      
-        // 各種データをループで設定
+
+        // 超過期間明細をループで設定
         for (let i = 1; i <= 4; i++) {
           let dateCount = val[`${ordinalToKey(i)}_days`]
-
           if (dateCount > 0) {
             $(`#amountDateCount_${i}_${index}`).text(dateCount);
+            $(`#amountCntrType_${i}_${index}`).text(val.cntr_type)
             $(`#amountVolumeNum_${i}_${index}`).text(val.volume);
             $(`#amountTariff_${i}_${index}`).text(val[`${ordinalToKey(i)}_tariff`].toLocaleString());
             let smallTotalAmount = dateCount * val[`${ordinalToKey(i)}_tariff`] * val.volume
             $(`#amountSmallTotal_${i}_${index}`).text(smallTotalAmount.toLocaleString())
 
             $(`#amountDateCount_${i}_${index}, 
+            #amountCntrType_${i}_${index},
             #amountVolumeNum_${i}_${index}, 
             #amountTariff_${i}_${index}, 
             #amountSmallTotal_${i}_${index}`).css('display', 'block');
-         
 
             $(`.amountItemBreakDownDetail_${i}`).css("display", "flex")
             $(`#amountItemField_${i}`).css("visibility", "visible");
           } else {
             $(`.amountItemBreakDownDetail_${i}`).css("display", "none")
             $(`#amountDateCount_${i}_${index}, 
+            #amountCntrType_${i}_${index},
             #amountVolumeNum_${i}_${index}, 
             #amountTariff_${i}_${index}, 
-            #amountSmallTotal_${i}_${index}`).css('display', 'none');         
+            #amountSmallTotal_${i}_${index}`).css('display', 'none');
             $(`#amountItemField_${i}`).css("visibility", "hidden");
           }
         }
@@ -678,7 +684,7 @@ export default class extends Controller {
     $("[id='amountVolumeNum']").text(config.volume)
   }
 
-  updateOutput(config='clear'){
+  updateLowerBreakDown(config='clear'){
     $('#typeOutput_1, #typeOutput_2, #typeOutput_3').text('')
     $('#volumeOutput_1, #volumeOutput_2, #volumeOutput_3').text('')
     $('#freeDaysOutput, #carrierOutput, #portOutput, #serviceOutput, #typeOutput, #startOutput, #finishOutput, #startCountOutput').text('');
@@ -715,25 +721,20 @@ export default class extends Controller {
   }
 
   clearInput(){
-    $("#startDate, #finishDate, #carrierName, #cntrSize, #cntrType, #containerVolume").val('');
-    $(`[class*="searchAppendItem"]`).remove();
+    $("#startDate, #finishDate, #carrierName, #cntrSize, #cntrType, #containerVolume").val(''); // modal入力欄
+    $(`[class*="searchAppendItem"]`).remove(); // modal入力欄 追加したコンテナタイプと本数、削除ボタン
+    $('#startCountField').css('display', 'none') // modal入力欄 起算方法の表示
+    $("#carrierName").val($("#carrierName option:first").val()); // modal入力欄 船社名の選択肢
+    $("#free_time").val($("#free_time option:first").val()); // modal入力欄 フリータイムの選択肢
     $("#start_cal").prop("disabled", true)
     $("#start_cal").css("cursor", "default")
-    $(`[id*="typeOutput_"]`).each(function() {
-      $(this).text("")
-    });
-    $(`[id*="volumeOutput_"]`).each(function() {
-      $(this).text("")
-    });
+     // カレンダー内部
     $('.freeStart, .freeBetween, .freeFinish, .firstStart, .firstBetween, .firstFinish, .secondStart, .secondBetween, .secondFinish, .thirdStart, .thirdBetween, .thirdFinish, .fourthStart, .fourthBetween, .fourthFinish').remove();
-    $("#typeOutput_1")
+
     $("#errorMsgField").text("")
     $("#amountTotalNum").text("0")
-    $('#startCountField').css('display', 'none')
-    $("#carrierName").val($("#carrierName option:first").val());
-    $("#free_time").val($("#free_time option:first").val());
-    this.updateOutput()
-    this.updateBreakDown()
+    this.updateLowerBreakDown()
+    this.updateUpperBreakDown()
     this.setExceptionByCarrier("default")
   }
 

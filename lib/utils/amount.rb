@@ -14,7 +14,8 @@ class Utils::Amount
       incurred_summary[cntr_type_name] = {
         first_days: 0, second_days: 0, third_days: 0, fourth_days: 0,
         first_tariff: tariff[0], second_tariff: tariff[1], third_tariff: tariff[2], fourth_tariff: tariff[3],
-        volume: @type_volume_hash[cntr_type.to_s]
+        volume: @type_volume_hash[cntr_type.to_s],
+        cntr_type: cntr_type_name
       }
 
       @incurred_days.each.with_index(1) do |_, index|

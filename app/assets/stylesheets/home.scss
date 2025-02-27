@@ -135,8 +135,8 @@ $base-top: 20px;
   .amount_bk_dem {
     background: $lightblue;
   }
-  width: 25%;
-  max-width: 320px;
+  width: 30%;
+  max-width: 500px;
   margin-top: $base-top;
   .amountTotalName {
     width: 100%;
@@ -274,7 +274,8 @@ $base-top: 20px;
       }
       .outputItemName_Lasthalf {
         width: 40%;
-        padding-left:10px;
+        padding-right: 10px;
+        text-align: right;
       }
       .middleRightArrow {
         bottom: 8px;

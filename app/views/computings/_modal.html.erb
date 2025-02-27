@@ -145,7 +145,7 @@
   </div>
 
   <div class="searchBtnSection">
-    <%= submit_tag t('common.clear'), class: "cancelBtn", data: {action: "click->home#clearInput"} %>
+    <%= submit_tag t('common.clear'), class: "cancelBtn", id: "start_clear", data: {action: "click->home#clearInput"} %>
     <%= submit_tag t('common.start_cal'), disabled: true, id: "start_cal", class: "startBtn startCalcBtn defaultBtnColor", data: {action: "click->home#computeDem"} %>
   </div>
 </div>
