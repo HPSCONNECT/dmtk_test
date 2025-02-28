@@ -590,7 +590,7 @@ export default class extends Controller {
 
   updateUpperBreakDown(config='clear'){
     // 左上の明細細部を全て一度削除
-    ["amountTariff_", "amountSmallTotal_", "amountVolumeNum_", "amountDateCount_"].forEach(idPrefix => {
+    ["amountTariff_", "amountSmallTotal_", "amountVolumeNum_", "amountDateCount_", "amountCntrType_"].forEach(idPrefix => {
       $(`[id*="${idPrefix}"]`).text("");
     });
 
