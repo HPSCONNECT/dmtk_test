@@ -570,14 +570,12 @@ section{
 
 .tooltip{
   position: absolute;
-  bottom: 0;
-  left: 0;
+  top: 36%;
+  left: 5%;
+  font-weight: bold;
   width: 100%;
-  background: $darkgrey;
-  flex-flow: column;
+  color: $black;
   display: none;
-  font-size: xx-small;
-  color: $white;
   z-index: 1;
   span {
     width: 100%;

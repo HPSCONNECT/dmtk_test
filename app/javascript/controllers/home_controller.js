@@ -41,8 +41,6 @@ export default class extends Controller {
     this.det_cma_cntr_type_error = labels.errors.det_cma_cntr_type
     this.label_sets = labels
 
-
-
     const today= new Date();
     const holidays = holiday_jp.between(new Date(today.getFullYear() -3, today.getMonth(), 1), new Date(today.getFullYear() +3, today.getMonth() + 1, 0));
     holidays.push(
@@ -555,28 +553,12 @@ export default class extends Controller {
       let eventData = config.events[theDataDate].compute_elements.details
       let group = eventData[0].group
       let label = calendarLabels[group] || "";
-      let explain_calc_method = ""
-
-      if (label_sets.language == "English"){
-        explain_calc_method = `${config.freeDay} days after ${config.startCount.toLowerCase()}`
-      } else {
-        explain_calc_method = `${config.startCount.toLowerCase()} から ${config.freeDay} 日`
-      }
 
       if (["freeStart", "freeBetween", "freeFinish"].includes(group)) {
-        if (group == "freeStart"){
-          return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" class="color ${group}">
-          <span class="tooltip">
-          ${label_sets.calc_method}: <p style="padding-bottom:5px;">${explain_calc_method}</p>
-          ${label_sets.free_time}: <p>${config.calcMethod}</p>
-          </span>${label}</div></td>`;
-        } else {
-          return `${defaultHTML}<div class="color ${group}"><span class="tooltip">${config.startCount}</span>${label}</div></td>`;
-        }
+        return `${defaultHTML}<div class="color ${group}"><span class="tooltip">${config.startCount}</span>${label}</div></td>`;
       } else {
         let total_by_the_day = config.events[theDataDate].compute_total_by_the_day
-
-        return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}"><span class="tooltip">${total_by_the_day.toLocaleString()}円</span>${label}</div></td>`
+        return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}"><span class="tooltip">${total_by_the_day.toLocaleString()}${label_sets.yen}</span>${label}</div></td>`
       }
     }
 

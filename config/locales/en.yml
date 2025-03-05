@@ -1,5 +1,6 @@
 en:
   javascripts:
+    yen: "yen"
     dem_total: "Demmurage Total"
     det_total: "Detention Total"
     weeks: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']

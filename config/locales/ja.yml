@@ -1,5 +1,6 @@
 ja:
   javascripts:
+    yen: "円"
     dem_total: "デマレージ合計"
     det_total: "ディテンション合計"
     weeks: ['日', '月', '火', '水', '木', '金', '土']
