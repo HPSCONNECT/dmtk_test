@@ -53,17 +53,17 @@ RSpec.describe "ComputingsController", type: :request do
 
   describe "GET /computings/index" do
     it "returns a successful response" do
-      get root_path
+      get root_path, params: { locale: 'en' }
       expect(response).to have_http_status(:ok)
     end
 
     it "includes the active carriers in the response body" do
-      get root_path
+      get root_path, params: { locale: 'en' }
       expect(response.body).to include(carrier.name, carrier1.name)
     end
 
     it "includes the start counts in the response body" do
-      get root_path
+      get root_path, params: { locale: 'en' }
       expect(response.body).to include("1", carrier.id.to_s)
       expect(response.body).to include("2", carrier1.id.to_s)
     end
@@ -77,7 +77,8 @@ RSpec.describe "ComputingsController", type: :request do
         cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
-        carrier: "#{carrier.id}"
+        carrier: "#{carrier.id}",
+        free: "3"
       }
     end
 
@@ -88,7 +89,8 @@ RSpec.describe "ComputingsController", type: :request do
         cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
-        carrier: "#{carrier.id + 1}"
+        carrier: "#{carrier.id + 1}",
+        free: "3"
       }
     end
 
@@ -99,13 +101,14 @@ RSpec.describe "ComputingsController", type: :request do
         cntr_volume_set: { "1"=>[ "1" ] },
         port: "ALL",
         service: "ALL",
-        carrier: "#{carrier.id}"
+        carrier: "#{carrier.id}",
+        free: "3"
       }
     end
 
     let(:invalid_params4) { nil }
 
-    let(:valid_params) do
+    let(:valid_params_not_default) do
       {
         start: "2024-12-15",
         finish: "2024-12-29",
@@ -114,7 +117,22 @@ RSpec.describe "ComputingsController", type: :request do
         service: "ALL",
         carrier: "#{carrier.id}",
         dem_det: "dem",
-        language: "Japanese"
+        language: "Japanese",
+        free: "3"
+      }
+    end
+
+    let(:valid_params_default) do
+      {
+        start: "2024-12-15",
+        finish: "2024-12-29",
+        cntr_volume_set: { "1"=>[ "1" ] },
+        port: "ALL",
+        service: "ALL",
+        carrier: "#{carrier.id}",
+        dem_det: "dem",
+        language: "Japanese",
+        free: "99"
       }
     end
 
@@ -145,9 +163,14 @@ RSpec.describe "ComputingsController", type: :request do
       expect(response.body).to include("入力データ異常")
     end
 
-    it "returns a successful response with calendar and amount" do
-      get computings_search_path, params: valid_params, as: :json
+    it "returns a successful response with calendar and amount with default carrier tariff days" do
+      get computings_search_path, params: valid_params_default, as: :json
       expect(response).to have_http_status(:ok)
+      expect(json_response).to eq(expected_json)
+    end
+
+    it "returns a calendar and amount with user selected days" do
+      get computings_search_path, params: valid_params_not_default, as: :json
       expect(json_response).to eq(expected_json)
     end
 
@@ -187,7 +210,7 @@ RSpec.describe "ComputingsController", type: :request do
       }
 
       it "returns a successful response with errors" do
-        get computings_search_path, params: valid_params, as: :json
+        get computings_search_path, params: valid_params_not_default, as: :json
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("データ登録異常")
       end

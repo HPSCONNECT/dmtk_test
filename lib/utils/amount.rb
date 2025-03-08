@@ -10,7 +10,7 @@ class Utils::Amount
     incurred_summary = {}
     @ranges.each do |cntr_type, range|
       tariff = @tariff[cntr_type]
-      cntr_type_name = FreeCalc::TYPE.key(cntr_type.to_i).to_s
+      cntr_type_name = FreeCalc::SHORTEN_TYPE.key(cntr_type.to_i).to_s
       incurred_summary[cntr_type_name] = {
         first_days: 0, second_days: 0, third_days: 0, fourth_days: 0,
         first_tariff: tariff[0], second_tariff: tariff[1], third_tariff: tariff[2], fourth_tariff: tariff[3],

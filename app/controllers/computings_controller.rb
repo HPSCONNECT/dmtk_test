@@ -2,9 +2,9 @@ class ComputingsController < ApplicationController
   include Validate
 
   def index
-    @free_days = [[7, "7"], [14, "14"], [21, "21"], [28, "28"]]
+    @free_days = [ [ t("common.carrier_default"), "99" ], [ 7, "7" ], [ 14, "14" ], [ 21, "21" ], [ 28, "28" ] ]
     @carriers = Carrier.active_carriers
-    free_calcs = FreeCalc.joins(:carrier).select(:name, :is_dem, :carrier_id, :start_count).group(:is_dem, :carrier_id)
+    free_calcs = FreeCalc.joins(:carrier).select(:name, :is_dem, :carrier_id, :start_count).group(:is_dem, :carrier_id, :start_count)
     @free_calcs = []
 
     free_calcs.each do |free_calc|
@@ -88,14 +88,18 @@ class ComputingsController < ApplicationController
     record = @records.first
     I18n.locale = search_params[:language] == "English" ? :en : :ja
     @start_count = t("start_count.rule_#{record.start_count.to_i}")
-    @free_day = search_params[:free]&.to_i || record.free_day
+    @free_day = set_freeday(search_params[:free]&.to_i, record.free_day)
     @calc_method = record.calc_method.to_s
     @carrier_name = record.carrier_name
     @tariff = Utils::Tariff.new(@records).tariff_table # tariff = {"1"=>[3000, 6000, 9000, 0], "2"=>[5000, 7000, 12000, 0]}
     @range = Utils::Tariff.new(@records).range_table # range = {"1"=>[[1,10], [11,15], [15,999999], [0,0]], "2"=>[[1,10], [11,15], [15,999999], [0,0]]}
     @days_in_cy = (Date.parse(search_params[:start])..Date.parse(search_params[:finish])).to_a.map(&:to_s)
-    @count_start_date = Date.parse(search_params[:start]) + @free_day.day
+    @count_start_date = Date.parse(search_params[:start]) + @free_day&.day
     @incurred_days = Utils::CalcMethod.new(Date.parse(search_params[:start]), Date.parse(search_params[:finish]), @calc_method, @free_day).generate_incurred_days
+  end
+
+  def set_freeday(para_freeday, record_freeday)
+    para_freeday == 99 ? record_freeday : para_freeday
   end
 
   # cntr_volume_set = {"1"=>["1", "3"], "2"=>["2"]}

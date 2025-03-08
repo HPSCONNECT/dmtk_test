@@ -58,18 +58,13 @@ jobs:
 
     services:
       mysql:
-        image: mysql
+        image: mysql:latest
         env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: true
+          MYSQL_ROOT_PASSWORD: 12345
+          MYSQL_ROOT_HOST: '%'
         ports:
           - 3306:3306
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
-
-      # redis:
-      #   image: redis
-      #   ports:
-      #     - 6379:6379
-      #   options: --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1" --health-interval 20s --health-timeout 10s --health-retries 10
 
     steps:
       - name: Install packages
@@ -84,12 +79,29 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
-      - name: Run tests
+      # 環境変数の設定を行う
+      - name: Set environment variables for test DB
+        run: |
+          echo "USER_NAME=root" >> $GITHUB_ENV
+          echo "DATABASE_PASSWORD=12345" >> $GITHUB_ENV
+
+      - name: MySQLの接続確認
+        run: mysql -h 127.0.0.1 -u root -p12345 -e "SHOW DATABASES;"
+
+      - name: Set up database
+        run: |
+          export RAILS_ENV=test
+          mysql -h 127.0.0.1 -u root -p12345 -e "CREATE DATABASE IF NOT EXISTS logi_plaza_test;"
+
+      - name: Prepare database
+        run: |
+          RAILS_ENV=test bundle exec rails db:create
+          RAILS_ENV=test bundle exec rails db:migrate
+
+      - name: Run RSpec
+        run: bundle exec rspec
         env:
           RAILS_ENV: test
-          DATABASE_URL: mysql2://127.0.0.1:3306
-          # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test test:system
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4

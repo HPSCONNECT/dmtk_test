@@ -38,13 +38,13 @@ $base-top: 20px;
   padding: 0 50px;
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
 }
 
 .adArea{
-  max-width: 162px;
-  width: 12.66%;
+  flex: none;
+  width: 162px;
   margin-top: $base-top;
   .language {
     background: $white;
@@ -78,8 +78,8 @@ $base-top: 20px;
 
 .centerArea {
   max-height: 626px;
-  max-width: 798px;
-  width: 62.34%;
+  max-width: 698px;
+  width: 52.34%;
   margin-top: $base-top;
   position: relative;
   .calendarTitle{

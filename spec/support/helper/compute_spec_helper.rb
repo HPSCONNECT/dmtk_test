@@ -6,7 +6,8 @@ module ComputingSpecHelper
   def expected_json
     {
       "amount_summary" => {
-        "20FT DRY" => {
+        "20FT" => {
+          "cntr_type"=>"20FT",
           "first_days" => 4,
           "second_days" => 3,
           "third_days" => 5,

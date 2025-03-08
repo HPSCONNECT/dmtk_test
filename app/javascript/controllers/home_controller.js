@@ -417,7 +417,7 @@ export default class extends Controller {
         carrier: data.carrier,
         service: data.service,
         port: data.port,
-        freeDay: data.free_day,
+        freeDay: data.free_day + `${this.label_sets.day}`,
         startCount: data.start_count,
         calcMethod: data.calc_method,
         totalAmount: data.total_amount.toLocaleString(),

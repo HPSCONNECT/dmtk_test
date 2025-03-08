@@ -23,6 +23,7 @@ en:
     cosco_service_2: "Except Japan China Service"
     delete_btn: "Del"
     language: "English"
+    day: "Day"
     month_array:
       - ", Jan"
       - ", Feb"
@@ -48,6 +49,7 @@ en:
     port: "Port"
     service: "Service"
     cntr_type: "Container Type"
+    cntr: "Container"
     volume: "Volume"
     add: "Add"
     choose: "Please select"
@@ -63,6 +65,7 @@ en:
     free_days: "Free Time"
     dem: "Demmurage"
     det: "Detention"
+    carrier_default: "Carrier Default"
   start_count:
     rule_0: "The day following the departure date of Japan port"
     rule_1: "The day following the berthing date"

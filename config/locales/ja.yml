@@ -23,6 +23,7 @@ ja:
     cosco_service_2: "日中航路以外"
     delete_btn: "削除"
     language: "Japanese"
+    day: "日"
     month_array:
       - "年1月"
       - "年2月"
@@ -48,6 +49,7 @@ ja:
     port: "揚げ港"
     service: "航路"
     cntr_type: "コンテナタイプ"
+    cntr: "コンテナ"
     volume: "本数"
     add: "追加"
     choose: "選択してください"
@@ -63,6 +65,7 @@ ja:
     free_days: "フリータイム"
     dem: "デマレージ"
     det: "ディテンション"
+    carrier_default: "船社デフォルト"
   start_count:
     rule_0: "日本出港日の翌日"
     rule_1: "着岸日の翌日"

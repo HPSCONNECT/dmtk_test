@@ -23,11 +23,12 @@ RSpec.describe Utils::Amount do
       end
 
       it 'container type name in keys' do
-        expect(subject.keys).to eq([ "20FT DRY" ])
+        expect(subject.keys).to eq([ "20FT" ])
       end
 
       it 'attributes in values' do
-        expect(subject["20FT DRY"]).to eq({
+        expect(subject["20FT"]).to eq({
+          cntr_type: "20FT",
           first_days: 2,
           second_days: 5,
           third_days: 4,
@@ -62,11 +63,12 @@ RSpec.describe Utils::Amount do
       end
 
       it 'container type name in keys' do
-        expect(subject.keys).to eq([ "20FT DRY", "40FT DRY" ])
+        expect(subject.keys).to eq([ "20FT", "40FT" ])
       end
 
       it 'attributes in values' do
-        expect(subject["40FT DRY"]).to eq({
+        expect(subject["40FT"]).to eq({
+          cntr_type: "40FT",
           first_days: 2,
           second_days: 5,
           third_days: 4,
@@ -96,7 +98,8 @@ RSpec.describe Utils::Amount do
       end
 
       it 'attributes in values' do
-        expect(subject["20FT DRY"]).to eq({
+        expect(subject["20FT"]).to eq({
+          cntr_type: "20FT",
           first_days: 0,
           second_days: 0,
           third_days: 0,
@@ -128,7 +131,8 @@ RSpec.describe Utils::Amount do
       end
 
       it 'attributes in values' do
-        expect(subject["20FT DRY"]).to eq({
+        expect(subject["20FT"]).to eq({
+          cntr_type: "20FT",
           first_days: 2,
           second_days: 3,
           third_days: 4,
