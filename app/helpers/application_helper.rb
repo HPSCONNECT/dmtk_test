@@ -11,4 +11,8 @@ module ApplicationHelper
       "emptyGroup"
     end
   end
+
+  def locale
+    params[:locale] || "en"
+  end
 end

@@ -467,6 +467,14 @@ export default class extends Controller {
     }
   }
 
+  hideHint(){
+    $('#hintForDem').hide()
+  }
+
+  showHint(){
+    $('#hintForDem').show()
+  }
+
   update(year, month, config, holidays){
     const weeks = this.weeks;
     const calendarLabels = this.calendarLabels

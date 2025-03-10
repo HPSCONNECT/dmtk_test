@@ -85,3 +85,18 @@ en:
     rule_15: "Container unloading date"
     rule_98: "Counting from the cargo pick-up date"
     rule_99: "Counting from the day after the cargo pick-up date"
+  explain:
+    dem: |
+      For the calculation of demurrage, the starting date for free time differs from one shipping company to another. Therefore, it is important to understand the calculation method used by each shipping company in order to accurately calculate the container's demurrage period.
+
+      1.Vessel Arrival Date / Port Arrival Date
+      This is the date on which a vessel loaded with containers arrives at its destination port (port of destination). However, due to congestion at the port, it may take some time before the actual loading and unloading operations commence.
+
+      2.Berthing Date
+      The date on which a vessel berths at the terminal quay.
+
+      3.Discharge Completion Date
+      This is the date on which the container is ‘unloaded’ from the vessel to the terminal (not immediately ready for discharge). 4.
+
+      4.Gate-in Date / Full Container Delivery Date
+      This refers to the date on which import containers are delivered together at the terminal and can be ‘unloaded’.

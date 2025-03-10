@@ -585,3 +585,7 @@ section{
 .option-hide {
   display: none;
 }
+
+.hint--info::after {
+  white-space: pre-line;
+}

@@ -5,9 +5,9 @@
       <%= t('common.dem') %> or <%= t('common.det')%>
     </p>
     <p class="searchItemSelect" style="text-align:center;">
-      <%= radio_button '', 'dem_det', 'dem', checked: true, data: { action: "change->home#clearInput change->home#update_carrierList"} %>
+      <%= radio_button '', 'dem_det', 'dem', checked: true, data: { action: "change->home#clearInput change->home#update_carrierList change->home#showHint"} %>
       <label for="dem_det_dem"><%= t('common.dem') %></label>
-      <%= radio_button '', 'dem_det', 'det', checked: false, data: { action: "change->home#clearInput change->home#update_carrierList"} %>
+      <%= radio_button '', 'dem_det', 'det', checked: false, data: { action: "change->home#clearInput change->home#update_carrierList change->home#hideHint"} %>
       <label for="dem_det_det"><%= t('common.det') %></label>
     </p>
   </div>
@@ -29,7 +29,7 @@
     <p class="searchItemName">
       <i class="fa-solid fa-calculator"></i>
       <%= t('common.start_count') %>
-      <button class="hint--right hint--info" data-hint="ここに色々説明を入れます">
+      <button class="hint--down-left hint--info hint--large" data-hint="<%= t('explain.dem')%>" style="text-align:left;" id="hintForDem">
       <i class="fa fa-question-circle" style="margin-left:10px;"></i></button>
     </p>
     <% @free_calcs.each do |free_calcs| %>
