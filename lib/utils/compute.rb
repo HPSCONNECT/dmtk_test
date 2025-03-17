@@ -2,7 +2,7 @@ class Utils::Compute
   def initialize(options, method)
       @computing_elements = options[:elements]
 
-    if method = "build_element"
+    if method == "build_element"
       @tariff = options[:tariff]
       @range = options[:range]
       @billing_day = options[:billing_day]
