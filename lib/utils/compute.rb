@@ -1,13 +1,10 @@
 class Utils::Compute
   def initialize(options, method)
-      @computing_elements = options[:elements]
-
-    if method == "build_element"
-      @tariff = options[:tariff]
-      @range = options[:range]
-      @billing_day = options[:billing_day]
-      @type_volume_hash = options[:type_volume_hash]
-    end
+    @computing_elements = options[:elements]
+    @tariff = options[:tariff]
+    @range = options[:range]
+    @billing_day = options[:billing_day]
+    @type_volume_hash = options[:type_volume_hash]
   end
 
   # total
