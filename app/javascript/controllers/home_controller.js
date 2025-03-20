@@ -461,9 +461,11 @@ export default class extends Controller {
     if (selectedDem) {
       $("#carrierName option").filter(function() {
         return $(this).text().trim() === "OOCL";
-      }).wrap("<optgroup hidden></optgroup>");
+      }).addClass("option-hide");
     } else {
-      $("#carrierName optgroup:hidden option").unwrap();
+      $("#carrierName option").filter(function() {
+        return $(this).text().trim() === "OOCL";
+      }).removeClass("option-hide");
     }
   }
 
@@ -677,7 +679,7 @@ export default class extends Controller {
   updateLowerBreakDown(config='clear'){
     $('#typeOutput_1, #typeOutput_2, #typeOutput_3').text('')
     $('#volumeOutput_1, #volumeOutput_2, #volumeOutput_3').text('')
-    $('#freeDaysOutput, #carrierOutput, #portOutput, #serviceOutput, #typeOutput, #startOutput, #finishOutput, #startCountOutput').text('');
+    $('#freeDaysCalcMenthodOutput, #freeDaysOutput, #carrierOutput, #portOutput, #serviceOutput, #typeOutput, #startOutput, #finishOutput, #startCountOutput').text('');
 
     if(config != 'clear'){
       $('#carrierOutput').text(config.carrier)
@@ -686,6 +688,7 @@ export default class extends Controller {
       $('#startOutput').text(config.start)
       $('#finishOutput').text(config.finish)
       $('#freeDaysOutput').text(config.freeDay)
+      $('#freeDaysCalcMenthodOutput').text(config.calcMethod)
       $('#startCountOutput').text(config.startCount)
       // 1つ目のオブジェクトを取得
       const firstSummary = Object.values(config.summary)[0];

@@ -58,11 +58,11 @@ class ComputingsController < ApplicationController
         calendar_events: calendar,
         start_count: @start_count,
         free_day: @free_day,
-        service: search_params[:service],
-        port: search_params[:port],
+        service: set_name(search_params[:service], "service"),
+        port: set_name(search_params[:port], "port"),
         start: search_params[:start],
         finish: search_params[:finish],
-        calc_method: FreeCalc.calc_methods.key(@calc_method.to_i),
+        calc_method: set_name(FreeCalc.calc_methods.key(@calc_method.to_i), "calc_method"),
         carrier: @carrier_name,
         dem_det: search_params[:dem_det],
         total_amount: calendar.values.last[:compute_total_by_the_day],
@@ -102,6 +102,26 @@ class ComputingsController < ApplicationController
     para_freeday == 99 ? record_freeday : para_freeday
   end
 
+  def set_name(name, type)
+    if type == "calc_method"
+      t("common.#{name}")
+    else
+      case @carrier_name.downcase
+      when "cosco"
+        name == "Japan China Service" ? t("javascripts.cosco_service_1") : t("javascripts.cosco_service_2")
+      when "wanhai"
+        name == "Tokyo&Osaka" ? t("javascripts.wanhai_port_1") : t("javascripts.wanhai_port_2")
+      when "tsline"
+        name == "Tokyo&Osaka" ? t("javascripts.ts_port_1") : t("javascripts.ts_port_2")
+      when "jinjiang"
+        name == "Naha" ? t("javascripts.jj_port_1") : t("javascripts.jj_port_2")
+      when "hapag"
+        name == "Nagoya" ? t("javascripts.hapag_port_1") : t("javascripts.hapag_port_2")
+      else
+        "ALL"
+      end
+    end
+  end
   # cntr_volume_set = {"1"=>["1", "3"], "2"=>["2"]}
   def search_params
     params.permit(:free, :dem_det, :language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})

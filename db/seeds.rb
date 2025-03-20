@@ -10,7 +10,12 @@
 # ====[usage]====
 
 MAX = 999999
-CARRIERS = [ "OOCL", "HMM", "TSLine", "Hapag", "CMACGM", "CKLine", "NumSung", "SPGS", "Pancon", "KMTC", "Heunga", "Sinokor", "Maersk", "IAL", "Cosco", "JinJiang", "ONE", "WanHai", "Sinotrans", "SITC", "YangMing" ]
+CARRIERS = [
+  "CMACGM", "Cosco", "CKLine", "Heunga", "HMM", "Hapag", "IAL", "JinJiang",
+  "KMTC", "Maersk", "NumSung", "OOCL", "ONE", "Pancon", "Sinokor", "Sinotrans",
+  "SITC", "SPGS", "TSLine", "WanHai", "YangMing"
+]
+
 args = {}
 ARGV.each do |arg|
   key, value = arg.split('=')

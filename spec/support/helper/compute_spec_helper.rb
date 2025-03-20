@@ -132,7 +132,7 @@ module ComputingSpecHelper
       "port" => "ALL",
       "start" => "2024-12-15",
       "finish" => "2024-12-29",
-      "calc_method" => "calender_day",
+      "calc_method" => "Calendar Day",
       "carrier" => "Carrier 1",
       "total_amount" => 81000,
       "status" => "ok",

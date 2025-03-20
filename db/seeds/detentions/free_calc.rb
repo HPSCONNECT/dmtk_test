@@ -5,13 +5,13 @@ CARRIERS.each_with_index do |carrier, index|
   case carrier_name.upcase
   when "ONE"
     [ 1, 2, 3 ].each do |container_type|
-      FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 10, calc_method: 1, start_count: 99, container_type: container_type) # DEM dry
+      FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 4, calc_method: 1, start_count: 99, container_type: container_type) # DEM dry
     end
     [ 4, 5 ].each do |container_type|
-      FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 7, calc_method: 1, start_count: 99, container_type: container_type) # DEM RF
+      FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 4, calc_method: 1, start_count: 99, container_type: container_type) # DEM RF
     end
     (6..9).to_a.each do |container_type|
-      FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 7, calc_method: 1, start_count: 99, container_type: container_type) # DEM RF
+      FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 4, calc_method: 1, start_count: 99, container_type: container_type) # DEM RF
     end
     pp [ "DET", carrier_name, carrier_id ]
   when "HMM"
