@@ -1,5 +1,5 @@
 class BuildComputing
-  def initialize(free_calc, dem_from, dem_to, prices, ranges, options = { port: "all", service: "all" })
+  def initialize(free_calc, dem_from, dem_to, prices, ranges, options = { port: "ALL", service: "ALL" })
     @free_calc = free_calc
     @dem_from = dem_from
     @dem_to = dem_to

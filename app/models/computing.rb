@@ -7,7 +7,11 @@ class Computing < ApplicationRecord
       .where(
         service: data[:service],
         port: data[:port],
-        free_calcs: { carrier_id: data[:carrier], container_type: container_types, is_dem: is_dem }
+        free_calcs: { 
+          carrier_id: data[:carrier],
+          container_type: container_types,
+          is_dem: is_dem
+        }
       )
       .select("
         carriers.name as carrier_name,

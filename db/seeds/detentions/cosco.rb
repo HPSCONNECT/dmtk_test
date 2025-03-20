@@ -18,7 +18,8 @@ require_relative './build_det_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "Cosco").first
-free_calcs = @carrier.free_calcs.where(is_dem: false)
+other_free_calcs = @carrier.free_calcs.where(is_dem: true, service: "Except Japan China Service")
+jp_cn_free_calcs = @carrier.free_calcs.where(is_dem: true, service: "Japan China Service")
 def set_range(tariff)
   case tariff.length
   when 2
@@ -112,12 +113,10 @@ def build_other(free_calc)
   end
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.service == "Except Japan China Service"
+other_free_calcs.each do |free_calc|
   build_japan_china(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.service == "Japan China Service"
+jp_cn_free_calcs.each do |free_calc|
   build_other(free_calc)
 end

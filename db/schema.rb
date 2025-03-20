@@ -23,8 +23,8 @@ ActiveRecord::Schema[7.2].define(version: 2022_05_25_104929) do
     t.integer "price", null: false
     t.integer "from", null: false
     t.integer "to", null: false
-    t.string "port", default: "all"
-    t.string "service", default: "all"
+    t.string "port", default: "ALL"
+    t.string "service", default: "ALL"
     t.bigint "free_calc_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -36,8 +36,8 @@ ActiveRecord::Schema[7.2].define(version: 2022_05_25_104929) do
     t.integer "calc_method", null: false
     t.integer "start_count", null: false
     t.integer "container_type", null: false
-    t.string "port", default: "all"
-    t.string "service", default: "all"
+    t.string "port", default: "ALL"
+    t.string "service", default: "ALL"
     t.boolean "is_dem", default: true
     t.bigint "carrier_id", null: false
     t.datetime "created_at", null: false

@@ -18,7 +18,8 @@ require_relative './set_attr_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "Cosco").first
-free_calcs = @carrier.free_calcs.where(is_dem: true)
+other_free_calcs = @carrier.free_calcs.where(is_dem: true, service: "Except Japan China Service")
+jp_cn_free_calcs = @carrier.free_calcs.where(is_dem: true, service: "Japan China Service")
 
 def build_japan_china(free_calc)
   @free_calc = free_calc
@@ -43,7 +44,7 @@ def build_japan_china(free_calc)
   @twenty_f_price = [ 9000, 18000, 36000 ] # 20FT FlatRack
   @hq_f_price = [ 13500, 27000, 54000 ] # 40FT FlatRack
 
-  @options = { service: "Except Japan China Service", port: "all" }
+  @options = { service: "Except Japan China Service", port: "ALL" }
   set_attr_computing
 end
 
@@ -70,7 +71,7 @@ def build_other(free_calc)
   @hq_o_price = [ 18000, 27000, 54000 ] # 40FT OpenTop
   @twenty_f_price = [ 12000, 18000, 36000 ] # 20FT FlatRack
   @hq_f_price = [ 18000, 27000, 54000 ] # 40FT FlatRack
-  @options = { service: "Japan China Service", port: "all" }
+  @options = { service: "Japan China Service", port: "ALL" }
   set_attr_computing
 end
 
@@ -102,12 +103,10 @@ def set_attr_computing
   )
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.service == "Except Japan China Service"
+other_free_calcs.each do |free_calc|
   build_japan_china(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.service == "Japan China Service"
+jp_cn_free_calcs.each do |free_calc|
   build_other(free_calc)
 end

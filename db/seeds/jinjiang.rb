@@ -18,7 +18,8 @@ require_relative './set_attr_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "JinJiang").first
-free_calcs = @carrier.free_calcs.where(is_dem: true)
+other_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Except Naha")
+naha_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Naha")
 
 def build_other_port(free_calc)
   @free_calc = free_calc
@@ -38,7 +39,7 @@ def build_other_port(free_calc)
   @hq_o_price = [ 13500, 27000, 54000 ] # 40FT OpenTop
   @twenty_f_price = [ 9000, 18000, 36000 ] # 20FT FlatRack
   @hq_f_price = [ 13500, 27000, 54000 ] # 40FT FlatRack
-  @options = { port: "Except Naha", service: "all" }
+  @options = { port: "Except Naha", service: "ALL" }
   set_attr_computing
 end
 
@@ -50,7 +51,7 @@ def build_naha(free_calc)
   @dem_to_sp = [ 4, 9, MAX ]
   @dem_from_ref = [ 1, 5, 9, 14 ]
   @dem_to_ref = [ 4, 8, 13, MAX ]
-  @options = { port: "Naha", service: "all" }
+  @options = { port: "Naha", service: "ALL" }
 
   @twenty_d_price = [ 5000, 10000, 15000 ] # 20FT DRY
   @fourty_d_price = [ 10000, 20000, 30000 ] # 40FT DRY
@@ -92,12 +93,10 @@ def set_attr_computing
   )
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Except Naha"
+other_free_calcs.each do |free_calc|
   build_other_port(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Naha"
+naha_free_calcs.each do |free_calc|
   build_naha(free_calc)
 end

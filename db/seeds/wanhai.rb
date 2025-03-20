@@ -18,7 +18,8 @@ require_relative './build_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "WanHai").first
-free_calcs = @carrier.free_calcs.where(is_dem: true)
+tyo_osa_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Tokyo&Osaka")
+other_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Except Tokyo&Osaka")
 
 def build_tokyo_osaka(free_calc)
   dem_from_dry = [ 1, 4, 7 ]
@@ -78,13 +79,11 @@ def build_other_port(free_calc)
   end
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Except Tokyo&Osaka"
+tyo_osa_free_calcs.each do |free_calc|
   build_tokyo_osaka(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Tokyo&Osaka"
+other_free_calcs.each do |free_calc|
   build_other_port(free_calc)
 end
 

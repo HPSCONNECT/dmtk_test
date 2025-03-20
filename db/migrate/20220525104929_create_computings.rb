@@ -6,8 +6,8 @@ class CreateComputings < ActiveRecord::Migration[7.2]
       t.integer :price, null: false
       t.integer :from, null: false
       t.integer :to, null: false
-      t.string :port, default: "all"
-      t.string :service, default: "all"
+      t.string :port, default: "ALL"
+      t.string :service, default: "ALL"
       t.references :free_calc, foreign_key: true
       t.timestamps
     end

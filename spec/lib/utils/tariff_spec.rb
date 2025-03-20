@@ -7,7 +7,7 @@ RSpec.describe Utils::Tariff do
   describe '.tariff_table' do
     subject { described_class.new(records).tariff_table }
     let(:records) do
-      data = { carrier: carrier.id, service: "all", port: "all" }
+      data = { carrier: carrier.id, service: "ALL", port: "ALL" }
       container_types = [ 1 ]
       Computing.find_base_tariff(data, container_types, true)
     end
@@ -41,7 +41,7 @@ RSpec.describe Utils::Tariff do
       let!(:computing_y) { create(:computing, from: 10, to: 14, free_calc_id: free_calc_x.id, range: "second", price: 32000) }
       let!(:computing_z) { create(:computing, from: 15, to: 999999, free_calc_id: free_calc_x.id, range: "third", price: 46000) }
       let(:records) do
-        data = { carrier: carrier.id, service: "all", port: "all" }
+        data = { carrier: carrier.id, service: "ALL", port: "ALL" }
         container_types = [ 1, 2 ]
         Computing.find_base_tariff(data, container_types, true)
       end
@@ -79,7 +79,7 @@ RSpec.describe Utils::Tariff do
     let!(:computing_y) { create(:computing, from: 10, to: 14, free_calc_id: free_calc_x.id, range: "second", price: 32000) }
     let!(:computing_z) { create(:computing, from: 15, to: 999999, free_calc_id: free_calc_x.id, range: "third", price: 46000) }
     let(:records) do
-      data = { carrier: carrier.id, service: "all", port: "all" }
+      data = { carrier: carrier.id, service: "ALL", port: "ALL" }
       container_types = [ 1 ]
       Computing.find_base_tariff(data, container_types, true)
     end

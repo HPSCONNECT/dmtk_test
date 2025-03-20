@@ -18,7 +18,9 @@ require_relative './build_det_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "JinJiang").first
-free_calcs = @carrier.free_calcs.where(is_dem: false)
+other_free_calcs = @carrier.free_calcs.where(is_dem: false, port: "Except Naha")
+naha_free_calcs = @carrier.free_calcs.where(is_dem: false, port: "Naha")
+
 def set_range(tariff)
   case tariff.length
   when 2
@@ -112,12 +114,10 @@ def build_naha(free_calc)
   end
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Except Naha"
+other_free_calcs.each do |free_calc|
   build_other_port(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Naha"
+naha_free_calcs.each do |free_calc|
   build_naha(free_calc)
 end

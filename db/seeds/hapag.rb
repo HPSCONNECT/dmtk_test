@@ -18,7 +18,8 @@ require_relative './build_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "Hapag").first
-free_calcs = @carrier.free_calcs.where(is_dem: true)
+ngo_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Nagoya")
+other_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Except Nagoya")
 
 def build_nagoya(free_calc)
   dem_from_dry = [ 1, 5, 10, 22 ]
@@ -28,7 +29,7 @@ def build_nagoya(free_calc)
   dem_from_sp = [ 1, 5, 10, 13 ]
   dem_to_sp = [ 4, 9, 12, MAX ]
 
-  option = { port: "Nagoya", service: "all" }
+  option = { port: "Nagoya", service: "ALL" }
   case free_calc.container_type
   when "20FT DRY"
     BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 6100, 12000, 20000, 32000 ], [ "first", "second", "third", "fourth" ], option)
@@ -58,7 +59,7 @@ def build_other_port(free_calc)
   dem_to_ref = [ 4, 9, 12, MAX ]
   dem_from_sp = [ 1, 5, 10, 13 ]
   dem_to_sp = [ 4, 9, 12, MAX ]
-  option = { port: "Except Nagoya", service: "all" }
+  option = { port: "Except Nagoya", service: "ALL" }
 
   case free_calc.container_type
   when "20FT DRY"
@@ -82,12 +83,10 @@ def build_other_port(free_calc)
   end
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Except Nagoya"
+ngo_free_calcs.each do |free_calc|
   build_nagoya(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Nagoya"
+other_free_calcs.each do |free_calc|
   build_other_port(free_calc)
 end

@@ -1,6 +1,6 @@
 require_relative './build_computing'
 class SetAttrComputing
-  def initialize(free_calc, dem_from, dem_to, prices, options = { port: "all", service: "all" })
+  def initialize(free_calc, dem_from, dem_to, prices, options = { port: "ALL", service: "ALL" })
     normal_range = [ "first", "second", "third" ]
     long_range = [ "first", "second", "third", "fourth" ]
     case free_calc.container_type&.upcase

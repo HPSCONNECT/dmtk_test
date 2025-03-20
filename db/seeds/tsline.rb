@@ -18,7 +18,8 @@ require_relative './build_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "TSLine").first
-free_calcs = @carrier.free_calcs.where(is_dem: true)
+tyo_osa_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Tokyo&Osaka")
+other_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Except Tokyo&Osaka")
 
 def build_tokyo_osaka(free_calc)
   dem_from_dry = [ 1, 4, 7 ]
@@ -27,14 +28,14 @@ def build_tokyo_osaka(free_calc)
   dem_to_ref = [ 3, 6, MAX ]
   dem_from_sp = [ 1, 4, 7 ]
   dem_to_sp = [ 3, 6, MAX ]
-  option = { port: "Tokyo&Osaka", service: "all" }
+  option = { port: "Tokyo&Osaka", service: "ALL" }
   case free_calc.container_type
   when "20FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7500, 13500, 20000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 8000, 14000, 22000 ], [ "first", "second", "third" ], option)
   when "40FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 15000, 27000, 40000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 16000, 28000, 44000 ], [ "first", "second", "third" ], option)
   when "40FT HighCube DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 15000, 27000, 40000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 16000, 28000, 44000 ], [ "first", "second", "third" ], option)
   when "20FT Reefer"
     BuildComputing.new(free_calc, dem_from_ref, dem_to_ref, [ 12700, 24700, 36700 ], [ "first", "second", "third" ], option)
   when "40FT HighCube Reefer"
@@ -61,11 +62,11 @@ def build_other_port(free_calc)
 
   case free_calc.container_type
   when "20FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 8000, 14000, 22000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7500, 13500, 20000 ], [ "first", "second", "third" ], option)
   when "40FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 16000, 28000, 44000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 15000, 27000, 40000 ], [ "first", "second", "third" ], option)
   when "40FT HighCube DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 16000, 28000, 44000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 15000, 27000, 40000 ], [ "first", "second", "third" ], option)
   when "20FT Reefer"
     BuildComputing.new(free_calc, dem_from_ref, dem_to_ref, [ 12700, 24700, 36700 ], [ "first", "second", "third" ], option)
   when "40FT HighCube Reefer"
@@ -81,12 +82,10 @@ def build_other_port(free_calc)
   end
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Except Tokyo&Osaka"
+tyo_osa_free_calcs.each do |free_calc|
   build_tokyo_osaka(free_calc)
 end
 
-free_calcs.each do |free_calc|
-  next if free_calc.port == "Tokyo&Osaka"
+other_free_calcs.each do |free_calc|
   build_other_port(free_calc)
 end
