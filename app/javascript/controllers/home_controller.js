@@ -385,6 +385,7 @@ export default class extends Controller {
         },
         dataType: 'json'
       });
+      console.log("通信完了", data.status);
       const date = new Date($('.start').val());
       let year = date.getFullYear();
       let month = date.getMonth() + 1;
@@ -575,10 +576,15 @@ export default class extends Controller {
       let label = calendarLabels[group] || "";
 
       if (["freeStart", "freeBetween", "freeFinish"].includes(group)) {
-        return `${defaultHTML}<div class="color ${group}"><span class="tooltip">${config.startCount}</span>${label}</div></td>`;
+        return `${defaultHTML}<div class="color ${group}"><span class="tooltip">${config.startCount}</span><span class="groupName">${label}</span></div></td>`;
       } else {
         let total_by_the_day = config.events[theDataDate].compute_total_by_the_day
-        return `${defaultHTML}<div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}"><span class="tooltip">${total_by_the_day.toLocaleString()}${label_sets.yen}</span>${label}</div></td>`
+        return `
+          ${defaultHTML}
+          <div data-action="mouseenter->home#handleTooltip" data-date="${theDataDate}" class="color ${group}">
+            <span class="tooltip">${total_by_the_day.toLocaleString()}${label_sets.yen}</span>
+            <span class="groupName">${label}</span>
+          </div></td>`
       }
     }
 
