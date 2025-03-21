@@ -5,7 +5,7 @@ ja:
     det_total: "ディテンション合計"
     weeks: ['日', '月', '火', '水', '木', '金', '土']
     pls_select: "選択してください"
-    free_time: "フリータイム"
+    free_time: "フリー<br>タイム"
     excess_days: "超過期間"
     start_date: "起算日"
     finish_date: "PICK日"
@@ -22,6 +22,7 @@ ja:
     cosco_service_1: "日中航路"
     cosco_service_2: "日中航路以外"
     delete_btn: "削除"
+    add_btn: "追加"
     language: "Japanese"
     day: "日"
     month_array:
@@ -72,38 +73,41 @@ ja:
     carrier_default: "船社デフォルト"
     all: "全て"
   start_count:
-    rule_0: "日本出港日の翌日"
-    rule_1: "着岸日の翌日"
-    rule_2: "本船一括搬入日"
-    rule_3: "着岸日"
-    rule_4: "本船作業開始日"
-    rule_5: "コンテナが陸揚げされた次の午前８時"
-    rule_6: "着岸日の翌営業日（東京/大阪OffDockは、OffDock到着の翌日）"
-    rule_7: "荷揚げ日"
-    rule_8: "船舶からのコンテナの荷揚げ日(国内の内航船を含む)から"
-    rule_9: "貨物のカットオフ同日"
-    rule_10: "入港日"
-    rule_11: "本船が荷卸した港を出航した翌日"
-    rule_12: "荷揚げ完了日"
-    rule_13: "本船からのコンテナの荷揚げ日"
-    rule_14: "For import cargo, the demurrage time is the duration elapsed as from when the container enters a facility/depot till gate-out of the full container"
+    rule_0: "一括搬入日から"
+    rule_1: "着岸日の翌日から / OSA OFF DOCK： 各コンテナの到着日の翌日から"
+    rule_2: "本船入港日の翌日から（入港日の翌日が祝日の場合に限りその翌日）"
+    rule_3: "本船着岸日の翌日から"
+    rule_4: "本船入港日から"
+    rule_5: "本船着岸日から"
+    rule_6: "荷上げ完了日より"
+    rule_7: "荷揚げ完了日から（土日含む、祝日除く）"
+    rule_8: "出航翌日から"
+    rule_9: "着岸日の翌日（本船作業日開始の翌日）"
+    rule_10: "コンテナが陸揚げされた次の午前８時から"
+    rule_11: "着岸日の翌日から"
+    rule_12: "日本港出航の翌日から"
+    rule_13: "着岸日から"
+    rule_14: "荷揚げ完了日から（土日祝日含む）"
     rule_15: "コンテナの荷揚げ日"
-    rule_98: "搬出日から起算"
-    rule_99: "搬出日の翌日から起算"
+    rule_97: "搬出日から（土日祝日含む）"
+    rule_98: "搬出日から"
+    rule_99: "搬出日の翌日から"
   explain:
     dem: |
-      デマレージ（Demurrage）の計算において、フリータイム（Free Time）の起算日は船会社ごとに異なります。
-      そのため、コンテナの滞留期間を正確に算出するには、各船会社が採用している起算方法を理解しておくことが重要です。
-
       1. 入港日（Vessel Arrival Date / Port Arrival Date）
-        コンテナを積載した船舶が目的港（仕向港）に到着した日を指します。
-        ただし、港の混雑状況により沖まちが発生し実際の荷役作業が開始されるまでには時間がかかることがあります。
+      コンテナを積載した船舶が目的港（仕向港）に到着した日を指します。
+      ＊港の混雑状況によっては沖待ちが発生し、実際の荷役作業が開始されるまで時間がかかることがあります。
 
       2. 着岸日（Berthing Date）
-        船舶がターミナルの岸壁に接岸した日を指します。
+      本船がターミナルの岸壁に接岸した日を指します。
 
-      3. 荷揚げ完了日（Discharge Completion Date）
-        コンテナが船からターミナルに「荷揚げされた日（すぐに搬出できるわけではない）」を指します。
+      3. 本船作業開始日（Mother Vessel Operation Start Date）
+      本船が着岸した後にコンテナの積み降ろしが開始されるタイミングを示します。
 
-      4. 一括搬入日（Gate-in Date / Full Container Delivery Date）
-        ターミナルにおいて輸入コンテナがまとめて搬入され、「搬出が可能となる日」を指します。
+      4. 荷揚げ完了日（Discharge Completion Date）
+      コンテナが船からターミナルに「荷揚げされた日」を指します。
+      ＊この時点ではまだ搬出ができる状態ではなく、整理・仕分けが必要な場合があります。
+
+      5. 一括搬入日（Gate-in Date / Full Container Delivery Date）
+      ターミナルにおいて輸入コンテナがまとめて搬入され、「搬出が可能な状態になった日」を指します。
+

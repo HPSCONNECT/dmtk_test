@@ -1,6 +1,6 @@
 en:
   javascripts:
-    yen: "yen"
+    yen: "JPY"
     dem_total: "Demmurage Total"
     det_total: "Detention Total"
     weeks: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -22,6 +22,7 @@ en:
     cosco_service_1: "Japan China Service"
     cosco_service_2: "Except Japan China Service"
     delete_btn: "Del"
+    add_btn: "Add"
     language: "English"
     day: "Day"
     month_array:
@@ -58,10 +59,10 @@ en:
     start_btn: "Open Form"
     amount_total: "Demurrage Total"
     excess_date: "Exceeded"
-    yen: "Yen"
+    yen: "JPY"
     days: "Days"
     tariff: "Tariff"
-    small_total: "Small Total"
+    small_total: "Sub Total"
     free_days: "Free Time"
     free_days_calc_method: "Free Time caluculation"
     half_working_day: "Calendar Day (Except holiday)"
@@ -72,36 +73,40 @@ en:
     carrier_default: "Carrier Default"
     all: "ALL"
   start_count:
-    rule_0: "The day following the departure date of Japan port"
-    rule_1: "The day following the berthing date"
-    rule_2: "The cargo in date"
-    rule_3: "The berthing date"
-    rule_4: "The start date of the vessel operation"
-    rule_5: "8:00 AM on the day after the container's unloading"
-    rule_6: "The next working day of Actual Time of Arrival (for Tokyo/Osaka OffDock, the day after arrival at OffDock)"
-    rule_7: "The day of discharging"
-    rule_8: "From the date of unloading of containers from vessels (including domestic feeders)"
-    rule_9: "Cargo cut-off date"
-    rule_10: "Arrival date"
-    rule_11: "The day after the vessel leaves the port where it unloaded"
-    rule_12: "Completion date of unloading"
-    rule_13: "Date of unloading of containers from the vessel"
-    rule_14: "The day container enters a facility/depot"
+    rule_0: "From the cargo ready date"
+    rule_1: "From the day after the berthing date / OSA OFF DOCK: From the day after the arrival date of each container"
+    rule_2: "From the day after the vessel's port entry date (only if the day after the port entry date is a holiday, then from the following day)"
+    rule_3: "From the day after the vessel's berthing date"
+    rule_4: "From the vessel's port entry date"
+    rule_5: "From the vessel's berthing date"
+    rule_6: "From the cargo unloading completion date"
+    rule_7: "From the cargo unloading completion date (including weekends, excluding holidays)"
+    rule_8: "From the day after departure"
+    rule_9: "From the day after the berthing date (the day after the vessel operation start date)"
+    rule_10: "From 8:00 AM the next morning after the container is unloaded"
+    rule_11: "From the day after the berthing date"
+    rule_12: "From the day after departure from a Japanese port"
+    rule_13: "From the berthing date"
+    rule_14: "From the cargo unloading completion date (including weekends and holidays)"
     rule_15: "Container unloading date"
-    rule_98: "Counting from the cargo pick-up date"
-    rule_99: "Counting from the day after the cargo pick-up date"
+    rule_97: "From the cargo removal date (including weekends and holidays)"
+    rule_98: "From the cargo removal date"
+    rule_99: "From the day after the cargo removal date"
   explain:
     dem: |
-      For the calculation of demurrage, the starting date for free time differs from one shipping company to another. Therefore, it is important to understand the calculation method used by each shipping company in order to accurately calculate the container's demurrage period.
+      1. vessel arrival date / port arrival date
+      The date on which a vessel loaded with containers arrives at the destination port (port of destination).
+      Depending on congestion at the port, there may be a wait offshore and it may take some time before the actual loading and unloading operations begin.
 
-      1.Vessel Arrival Date / Port Arrival Date
-      This is the date on which a vessel loaded with containers arrives at its destination port (port of destination). However, due to congestion at the port, it may take some time before the actual loading and unloading operations commence.
+      2. Berthing Date
+      The date on which the vessel berths at the terminal quay.
 
-      2.Berthing Date
-      The date on which a vessel berths at the terminal quay.
+      3. Mother Vessel Operation Start Date
+      Indicates when the loading and unloading of containers starts after the vessel has arrived at the berth.
 
-      3.Discharge Completion Date
-      This is the date on which the container is ‘unloaded’ from the vessel to the terminal (not immediately ready for discharge). 4.
+      4. Discharge Completion Date
+      This is the date when the container is discharged from the vessel to the terminal.
+      At this point, the container is not yet ready for discharge and may need to be sorted and arranged.
 
-      4.Gate-in Date / Full Container Delivery Date
-      This refers to the date on which import containers are delivered together at the terminal and can be ‘unloaded’.
+      5. Gate-in Date / Full Container Delivery Date
+      This refers to the date on which import containers are delivered together at the terminal and are ready to be taken out.

@@ -26,10 +26,10 @@
 
           <table class="breakdownTable amountItemBreakDownDetail_<%= num %>" style="display:none;">
             <tr>
-              <th width="20%"><%= t('common.cntr')%></th>
-              <th width="20%"><%= t('common.days')%></th>
-              <th width="20%"><%= t('common.volume')%></th>
-              <th width="20%"><%= t('common.tariff')%></th>
+              <th><%= t('common.cntr')%></th>
+              <th><%= t('common.days')%></th>
+              <th><%= t('common.volume')%></th>
+              <th><%= t('common.tariff')%></th>
               <th><%= t('common.small_total')%></th>
             </tr>
             <% 0.upto(2) do |small_num|%>
@@ -142,8 +142,8 @@
   </div>
   <div class="adArea">
     <div class="language">
-      <%= link_to('日本語', locale:'ja') %>
-      <%= link_to('English', locale: 'en') %>
+      <span><%= link_to('日本語', locale:'ja') %></span>
+      <span><%= link_to('English', locale: 'en') %></span>
     </div>
     <div class="adMain">
       <%= image_tag "adv_#{locale}.jpg", alt: 'Adv', height: '100%', width: '100%' %>

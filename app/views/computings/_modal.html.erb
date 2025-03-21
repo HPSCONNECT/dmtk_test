@@ -115,12 +115,8 @@
       <i class="fas fa-hashtag"></i>
       <%= t('common.volume') %>
     </div>
-
-    <button class="grid-header gridBtn" style="padding-bottom:10px;text-align:center;" data-action="click->home#addSearchItem" data-num="1">
-      <i class="fa fa-plus-circle"></i>
-      <%= t('common.add') %>
-    </button>
-
+    <div></div>
+    <div></div>
     <%= select_tag "",
       ([content_tag(:option, t('common.choose'), value: "", class: "defaultOption")] +
       FreeCalc.container_types.map do |k, v|
@@ -138,6 +134,10 @@
       id: "containerVolume"
     %>
 
+    <button class="gridBtn" data-action="click->home#addSearchItem" data-num="1">
+      <i class="fa fa-plus-circle"></i>
+      <%= t('common.add') %>
+    </button>
     <div></div>
   </div>
 

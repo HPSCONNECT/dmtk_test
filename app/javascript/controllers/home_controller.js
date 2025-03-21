@@ -26,6 +26,7 @@ export default class extends Controller {
     this.finish_date = labels.finish_date
     this.language = labels.language
     this.delete_btn = labels.delete_btn
+    this.add_btn = labels.add_btn
     let wanhai_port_1 = labels.wanhai_port_1
     let wanhai_port_2 = labels.wanhai_port_2
     let ts_port_1 = labels.ts_port_1
@@ -556,7 +557,16 @@ export default class extends Controller {
     function setCalendarStyleHtml(config, year, month, dayCount, holidays, calendarLabels, label_sets){
       let defaultStyle = isHoliday(year, month, dayCount, holidays) ? "calendar_td holiday" : "calendar_td"
       let theDataDate = `${year}-${('0' + month).slice(-2)}-${('0' + dayCount).slice(-2)}`;
-      let defaultHTML = `<td class="${defaultStyle}" data-date="${theDataDate}"><div class="dayNum">${dayCount}</div>`
+      let defaultHTML = `<td class="${defaultStyle}" data-date="${theDataDate}">
+      <div class="dayNum">
+      ${dayCount}
+      </div>
+      ${isHoliday(year, month, dayCount, holidays) ? `<i class="fa fa-flag holiday_flag"></i>` : ''}
+      `
+
+      if (isHoliday(year, month, dayCount, holidays)){
+
+      }
       if (config.build === "new" || config.events[theDataDate] == undefined) {
         return defaultHTML + "<p></p></td>";
       }
@@ -620,7 +630,7 @@ export default class extends Controller {
             #amountTariff_${i}_${index}, 
             #amountSmallTotal_${i}_${index}`).css('display', 'block');
 
-            $(`.amountItemBreakDownDetail_${i}`).css("display", "flex")
+            $(`.amountItemBreakDownDetail_${i}`).css("display", "block")
             $(`#amountItemField_${i}`).css("visibility", "visible");
           } else {
             $(`.amountItemBreakDownDetail_${i}`).css("display", "none")
@@ -742,7 +752,9 @@ export default class extends Controller {
   }
 
   addSearchItem(event){
-    const num = Number(event.currentTarget.dataset.num);
+    const num = Math.max(...$("*[data-num]").map(function() {
+      return Number($(this).data("num"));
+    }).get());
     const newNum = num + 1
     event.currentTarget.setAttribute('data-num', newNum);
     const numOptions = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
@@ -762,21 +774,26 @@ export default class extends Controller {
       </select>
     `;
     const minusBtn = `
-      <button class="searchAppendItem grid-item gridBtn" style="padding:10px;" data-action="click->home#removeSearchItem" data-num="${newNum}">
+      <button class="searchAppendItem grid-item gridBtn searchAppend_${newNum}" data-action="click->home#removeSearchItem" data-num="${newNum}">
         <i class="fa fa-minus-circle"></i>
         ${this.delete_btn}
       </button>
     `
-
+    const addBtn = `
+      <button class="searchAppendItem grid-item gridBtn searchAppend_${newNum}" data-action="click->home#addSearchItem" data-num="${newNum}">
+        <i class="fa fa-plus-circle"></i>
+        ${this.add_btn}
+      </button>
+    `
     $('#appendSearchField').append(cntrSize);
     $('#appendSearchField').append(volume);
+    $('#appendSearchField').append(addBtn);
     $('#appendSearchField').append(minusBtn);
   }
 
   removeSearchItem(event) {
     let num = event.currentTarget.dataset.num;
     $(`[class*="searchAppend_${num}"]`).remove();
-    $(event.currentTarget).remove();
     this.onChange()
   }
 

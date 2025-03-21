@@ -126,7 +126,7 @@ module ComputingSpecHelper
           "compute_total_by_the_day" => 81000
         }
       },
-      "start_count" => "着岸日の翌日",
+      "start_count" => "着岸日の翌日から / OSA OFF DOCK： 各コンテナの到着日の翌日から",
       "free_day" => 3,
       "service" => "ALL",
       "port" => "ALL",
