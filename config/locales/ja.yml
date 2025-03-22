@@ -5,7 +5,7 @@ ja:
     det_total: "ディテンション合計"
     weeks: ['日', '月', '火', '水', '木', '金', '土']
     pls_select: "選択してください"
-    free_time: "フリー<br>タイム"
+    free_time: "フリー<p>タイム</p>"
     excess_days: "超過期間"
     start_date: "起算日"
     finish_date: "PICK日"
