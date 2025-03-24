@@ -100,10 +100,10 @@ export default class extends Controller {
       { value: "3", text: "40FT HighCube DRY", class: "typeSelectOption", group: "dryGroup" },
       { value: "4", text: "20FT Reefer", class: "typeSelectOption", group: "rfGroup" },
       { value: "5", text: "40FT HighCube Reefer", class: "typeSelectOption", group: "rfGroup" },
-      { value: "6", text: "20FT OpenTop", class: "typeSelectOption", group: "spGroup" },
-      { value: "7", text: "40FT OpenTop", class: "typeSelectOption", group: "spGroup" },
-      { value: "8", text: "20FT FlatRack", class: "typeSelectOption", group: "spGroup" },
-      { value: "9", text: "40FT FlatRack", class: "typeSelectOption", group: "spGroup" }
+      { value: "6", text: "20FT OpenTop", class: "typeSelectOption", group: "otGroup" },
+      { value: "7", text: "40FT OpenTop", class: "typeSelectOption", group: "otGroup" },
+      { value: "8", text: "20FT FlatRack", class: "typeSelectOption", group: "frGroup" },
+      { value: "9", text: "40FT FlatRack", class: "typeSelectOption", group: "frGroup" }
     ];
     this.containerOptions = containerOptions
 
@@ -122,13 +122,13 @@ export default class extends Controller {
       <option id="port_optional" value="Except Tokyo&Osaka">${wanhai_port_2}</option>
     `;
     const optionJinJiang = `
-      <option id="port_optional" value="Naha">${jj_port_1}</option>
       <option id="port_optional" value="Except Naha">${jj_port_2}</option>
-    `;
+      <option id="port_optional" value="Naha">${jj_port_1}</option>
+      `;
     const optionHapag = `
-      <option id="port_optional" value="Nagoya">${hapag_port_1}</option>
       <option id="port_optional" value="Except Nagoya">${hapag_port_2}</option>
-    `;
+      <option id="port_optional" value="Nagoya">${hapag_port_1}</option>
+      `;
     const optionTS = `
       <option id="port_optional" value="Tokyo&Osaka">${ts_port_1}</option>
       <option id="port_optional" value="Except Tokyo&Osaka">${ts_port_2}</option>
@@ -688,6 +688,18 @@ export default class extends Controller {
       .toggleClass('amount_font_dem', isDemSelected)
       .toggleClass('amount_font_det', !isDemSelected);
     
+    $('.gridBtn')
+    .toggleClass('startBtn_dem', isDemSelected)
+    .toggleClass('startBtn_det', !isDemSelected);
+
+    $('.cancelBtn')
+    .toggleClass('startBtn_dem', isDemSelected)
+    .toggleClass('startBtn_det', !isDemSelected);
+
+    $('.startCalcBtn')
+    .toggleClass('startBtn_dem', isDemSelected)
+    .toggleClass('startBtn_det', !isDemSelected);
+
     $("#amountTotalNum").text(config.totalAmount)
     $("[id='amountVolumeNum']").text(config.volume)
   }
@@ -758,6 +770,7 @@ export default class extends Controller {
   }
 
   addSearchItem(event){
+    let selectedDet = $('input[name="dem_det"]:checked').val() == "det" ? true : false;
     const num = Math.max(...$("*[data-num]").map(function() {
       return Number($(this).data("num"));
     }).get());
@@ -780,13 +793,13 @@ export default class extends Controller {
       </select>
     `;
     const minusBtn = `
-      <button class="searchAppendItem grid-item gridBtn searchAppend_${newNum}" data-action="click->home#removeSearchItem" data-num="${newNum}">
+      <button class="startBtn_${selectedDet ? 'det' : 'dem'} searchAppendItem gridBtn searchAppend_${newNum}" data-action="click->home#removeSearchItem" data-num="${newNum}">
         <i class="fa fa-minus-circle"></i>
         ${this.delete_btn}
       </button>
     `
     const addBtn = `
-      <button class="searchAppendItem grid-item gridBtn searchAppend_${newNum}" data-action="click->home#addSearchItem" data-num="${newNum}">
+      <button class="startBtn_${selectedDet ? 'det' : 'dem'} searchAppendItem gridBtn searchAppend_${newNum}" data-action="click->home#addSearchItem" data-num="${newNum}">
         <i class="fa fa-plus-circle"></i>
         ${this.add_btn}
       </button>

@@ -27,6 +27,17 @@ $base-top: 20px;
   background: $white;
 }
 
+@mixin DemDetCancelBtn($background: $blue, $color: $black){
+  background: $background;
+  cursor: pointer;
+  width: 40%;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: $color;
+}
+
 .baseFont {
   font-family: 'Hiragino Kaku Gothic Pro';
   font-style: normal;
@@ -351,8 +362,7 @@ $base-top: 20px;
         @include SelectInputSize(10px);
       }
     }
-    .searchItemSelect
-    {
+    .searchItemSelect{
       width: 100%;
       .start_count_in_modal,
       .carrier_name,
@@ -377,16 +387,17 @@ $base-top: 20px;
   justify-content: center;
   align-items: center;
   gap: 10px;
+  input[type="radio"] {
+    display: none;
+  }
   .cancelBtn{
-    cursor: pointer;
-    border: solid 3px $blue;
-    background: $white;
-    width: 40%;
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: $blue;
+    @include DemDetCancelBtn($white, $black)
+  }
+  .demBtn {
+    @include DemDetCancelBtn($blue, $white)
+  }
+  .detBtn {
+    @include DemDetCancelBtn($green, $white)
   }
 }
 
@@ -593,7 +604,6 @@ section{
 .gridBtn{
   font-size: 12px;
   width: 100%;
-  background: $blue;
   color: $white;
   padding: 5px 8px;
   display: inline-block;

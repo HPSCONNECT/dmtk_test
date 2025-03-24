@@ -94,7 +94,7 @@ ja:
     rule_99: "搬出日の翌日から"
   explain:
     dem: |
-      1. 入港日（Vessel Arrival Date / Port Arrival Date）
+      1. 本船入港日（Vessel Arrival Date / Port Arrival Date）
       コンテナを積載した船舶が目的港（仕向港）に到着した日を指します。
       ＊港の混雑状況によっては沖待ちが発生し、実際の荷役作業が開始されるまで時間がかかることがあります。
 

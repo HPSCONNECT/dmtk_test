@@ -1,14 +1,10 @@
 <div class="searchSection" id="modal-container">
   <div class="searchItemField">
-    <p class="searchItemName">
-      <i class="fa-solid fa-hand-point-right"></i>
-      <%= t('common.dem') %> or <%= t('common.det')%>
-    </p>
-    <p class="searchItemSelect" style="text-align:center;">
-      <%= radio_button '', 'dem_det', 'dem', checked: true, data: { action: "change->home#clearInput change->home#update_carrierList change->home#showHint"} %>
-      <label for="dem_det_dem"><%= t('common.dem') %></label>
-      <%= radio_button '', 'dem_det', 'det', checked: false, data: { action: "change->home#clearInput change->home#update_carrierList change->home#hideHint"} %>
-      <label for="dem_det_det"><%= t('common.det') %></label>
+    <p class="searchBtnSection" style="text-align:center;">
+      <%= radio_button '', 'dem_det', 'dem', checked: true, id: 'dem_det_dem', data: { action: "change->home#clearInput change->home#update_carrierList change->home#showHint"} %>
+      <label for="dem_det_dem" class="demBtn"><%= t('common.dem') %></label>
+      <%= radio_button '', 'dem_det', 'det', checked: false, id: 'dem_det_det', data: { action: "change->home#clearInput change->home#update_carrierList change->home#hideHint"} %>
+      <label for="dem_det_det" class="detBtn"><%= t('common.det') %></label>
     </p>
   </div>
   <div class="searchItemField">
@@ -134,7 +130,7 @@
       id: "containerVolume"
     %>
 
-    <button class="gridBtn" data-action="click->home#addSearchItem" data-num="1">
+    <button class="gridBtn startBtn_dem" data-action="click->home#addSearchItem" data-num="1">
       <i class="fa fa-plus-circle"></i>
       <%= t('common.add') %>
     </button>
@@ -145,7 +141,7 @@
   </div>
 
   <div class="searchBtnSection">
-    <%= submit_tag t('common.clear'), class: "cancelBtn", id: "start_clear", data: {action: "click->home#clearInput"} %>
-    <%= submit_tag t('common.start_cal'), disabled: true, id: "start_cal", class: "startBtn startCalcBtn defaultBtnColor", data: {action: "click->home#computeDem"} %>
+    <%= submit_tag t('common.clear'), class: "cancelBtn startBtn_dem", id: "start_clear", data: {action: "click->home#clearInput"} %>
+    <%= submit_tag t('common.start_cal'), disabled: true, id: "start_cal", class: "startBtn startCalcBtn startBtn_dem", data: {action: "click->home#computeDem"} %>
   </div>
 </div>
