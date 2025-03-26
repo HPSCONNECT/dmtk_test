@@ -5,8 +5,10 @@ module ApplicationHelper
       "dryGroup"
     when 4, 5
       "rfGroup"
-    when 6, 7, 8, 9
-      "spGroup"
+    when 6, 7
+      "otGroup"
+    when 8, 9
+      "frGroup"
     else
       "emptyGroup"
     end

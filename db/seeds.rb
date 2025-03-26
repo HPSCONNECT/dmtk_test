@@ -10,10 +10,13 @@
 # ====[usage]====
 
 MAX = 999999
-CARRIERS = [
-  "CMACGM", "Cosco", "CKLine", "Heunga", "HMM", "Hapag", "IAL", "JinJiang",
-  "KMTC", "Maersk", "NumSung", "OOCL", "ONE", "Pancon", "Sinokor", "Sinotrans",
-  "SITC", "SPGS", "TSLine", "WanHai", "YangMing"
+CARRIERS = [ "CKLine", "CMACGM", "Cosco",
+  "Hapag", "Heunga", "HMM", "IAL",
+  "JinJiang", "KMTC", "Maersk",
+  "NumSung", "ONE", "OOCL",
+  "Pancon", "Sinokor", "Sinotrans",
+  "SITC", "SPGS", "TSLine",
+  "WanHai", "YangMing"
 ]
 
 args = {}

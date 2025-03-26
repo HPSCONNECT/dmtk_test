@@ -525,9 +525,7 @@ export default class extends Controller {
 
       for (let w = 0; w < 6; w++) {
         calendarHtml += '<tr>';
-
         for (let d = 0; d < 7; d++) {
-
           if (w == 0 && d < startDay) {            
             // 1行目で1日の曜日の前
             const num = lastMonthendDayCount - startDay + d + 1;
