@@ -44,7 +44,7 @@ def build_japan_china(free_calc)
   @twenty_f_price = [ 9000, 18000, 36000 ] # 20FT FlatRack
   @hq_f_price = [ 13500, 27000, 54000 ] # 40FT FlatRack
 
-  @options = { service: "Except Japan China Service", port: "ALL" }
+  @options = { service: "Japan China Service", port: "ALL" }
   set_attr_computing
 end
 
@@ -71,7 +71,7 @@ def build_other(free_calc)
   @hq_o_price = [ 18000, 27000, 54000 ] # 40FT OpenTop
   @twenty_f_price = [ 12000, 18000, 36000 ] # 20FT FlatRack
   @hq_f_price = [ 18000, 27000, 54000 ] # 40FT FlatRack
-  @options = { service: "Japan China Service", port: "ALL" }
+  @options = { service: "Except Japan China Service", port: "ALL" }
   set_attr_computing
 end
 
@@ -104,9 +104,9 @@ def set_attr_computing
 end
 
 other_free_calcs.each do |free_calc|
-  build_japan_china(free_calc)
+  build_other(free_calc)
 end
 
 jp_cn_free_calcs.each do |free_calc|
-  build_other(free_calc)
+  build_japan_china(free_calc)
 end

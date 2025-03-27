@@ -36,7 +36,7 @@ def build_naha(free_calc)
   @dem_to_sp = [ 4, 9, MAX ]
   @options = { port: "Naha", service: "ALL" }
 
-  @twenty_d_price = [ 6000, 13000, 20000 ] # 20FT DRY
+  @twenty_d_price = [ 6000, 13000, 30000 ] # 20FT DRY
   @fourty_d_price = [ 12000, 21000, 35000 ] # 40FT DRY
   @hq_d_price = [ 12000, 21000, 35000 ] # 40FT HighCube DRY
   @twenty_r_price = [ 15000, 25000, 45000 ] # 20FT Reefer
@@ -83,4 +83,3 @@ end
 naha_free_calcs.each do |free_calc|
   build_naha(free_calc)
 end
-

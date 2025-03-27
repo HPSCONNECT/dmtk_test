@@ -25,6 +25,8 @@ def build(free_calc)
   dem_to_dry = [ 3, 7, 14, MAX ]
   dem_from_ref = [ 1, 5, 8, 13 ]
   dem_to_ref = [ 4, 7, 12, MAX ]
+  dem_from_sp = [ 1, 4, 9 ]
+  dem_to_sp = [ 3, 8, MAX ]
 
   twenty_d_price =   [ 3000, 6000, 9000, 12000 ] # 20FT DRY
   fourty_d_price =[ 4500, 9000, 13500, 18000 ] # 40FT DRY
@@ -51,13 +53,13 @@ def build(free_calc)
   when "40FT HighCube Reefer"
     BuildComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, hq_r_price.length == 3 ? normal_range : long_range)
   when "20FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_o_price, twenty_o_price.length == 3 ? normal_range : long_range)
+    BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_o_price, twenty_o_price.length == 3 ? normal_range : long_range)
   when "40FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_o_price, hq_o_price.length == 3 ? normal_range : long_range)
+    BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_o_price, hq_o_price.length == 3 ? normal_range : long_range)
   when "20FT FlatRack"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_f_price, twenty_f_price.length == 3 ? normal_range : long_range)
+    BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_f_price, twenty_f_price.length == 3 ? normal_range : long_range)
   when "40FT FlatRack"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_f_price, hq_f_price.length == 3 ? normal_range : long_range)
+    BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_f_price, hq_f_price.length == 3 ? normal_range : long_range)
   end
 end
 

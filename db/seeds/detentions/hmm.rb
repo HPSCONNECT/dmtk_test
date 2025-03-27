@@ -60,7 +60,7 @@ def build_other_port(free_calc)
   when "40FT HighCube DRY"
     BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price), { port: "Except Naha", service: "ALL" })
   when "20FT Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price),{ port: "Except Naha", service: "ALL" })
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price), { port: "Except Naha", service: "ALL" })
   when "40FT HighCube Reefer"
     BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price), { port: "Except Naha", service: "ALL" })
   when "20FT OpenTop"
@@ -86,7 +86,7 @@ def build_naha(free_calc)
   fourty_d_price = [ 5000, 7000, 11000 ] # 40FT DRY
   hq_d_price = [ 5000, 7000, 11000 ] # 40FT HighCube DRY
   twenty_r_price = [ 7000, 11500, 17000 ] # 20FT Reefer
-  hq_r_price = [ 10000, 18500, 17000 ] # 40FT HighCube Reefer
+  hq_r_price = [ 10000, 18500, 26000 ] # 40FT HighCube Reefer
   twenty_o_price = [ 7000, 11500, 17000 ] # 20FT OpenTop
   hq_o_price = [ 10000, 18500, 26000 ] # 40FT OpenTop
   twenty_f_price = [ 7000, 11500, 17000 ] # 20FT FlatRack

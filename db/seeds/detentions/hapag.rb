@@ -40,9 +40,9 @@ def build(free_calc)
   dem_from_sp = [ 1, 6, 14 ]
   dem_to_sp = [ 5, 13, MAX ]
 
-  twenty_d_price = [ 1200, 2400, 3000 ]
-  fourty_d_price = [ 1950, 3900, 4875 ] # 40FT DRY
-  hq_d_price = [ 1950, 3900, 4875 ] # 40FT HighCube DRY
+  twenty_d_price = [ 2000, 3000, 5000 ]
+  fourty_d_price = [ 4000, 6000, 10000 ] # 40FT DRY
+  hq_d_price = [ 4000, 6000, 10000 ] # 40FT HighCube DRY
   twenty_r_price = [ 7500, 10500, 15000 ] # 20FT Reefer
   hq_r_price = [ 10500, 15000, 21000 ] # 40FT HighCube Reefer
   twenty_o_price = [ 7500, 10500, 15000 ] # 20FT OpenTop

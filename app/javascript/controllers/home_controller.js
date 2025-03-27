@@ -233,9 +233,6 @@ export default class extends Controller {
       trigger.click();
     }
 
-    // OOCLを非表示
-    this.update_carrierList()
-
     const date = new Date();
     let year = date.getFullYear();
     let month = date.getMonth() + 1;
@@ -296,11 +293,7 @@ export default class extends Controller {
         }
         break;
       case "TSLine":
-        if (selectedDem){
-          this.appendPortOptions(this.optionTS);
-        } else {
-          this.appendDefaultOptions();
-        }
+        this.appendPortOptions(this.optionTS);
         break;
       case "Cosco":
         this.appendServiceOptions(this.optionCosco);
@@ -352,7 +345,7 @@ export default class extends Controller {
   toggleVisibility(carrier, selectedDem) {
     const portCarriersInDem = ["HMM", "WanHai", "JinJiang", "Hapag", "TSLine"];
     const serviceCarriers = ["Cosco"];
-    const portCarriersInDet = ["HMM"];
+    const portCarriersInDet = ["HMM", "JinJiang", 'TSLine'];
     const isPortVisibleInDem = portCarriersInDem.includes(carrier);
     const isPortVisibleInDet = portCarriersInDet.includes(carrier);
     const isServiceVisible = serviceCarriers.includes(carrier);
@@ -470,20 +463,6 @@ export default class extends Controller {
       }
   
       return endTotalMonths - startTotalMonths + 1;
-    }
-  }
-  
-  update_carrierList(){
-    // 特定の船社を非表示にする処理
-    let selectedDem = $('input[name="dem_det"]:checked').val() == "dem" ? true : false;
-    if (selectedDem) {
-      $("#carrierName option").filter(function() {
-        return $(this).text().trim() === "OOCL";
-      }).addClass("option-hide");
-    } else {
-      $("#carrierName option").filter(function() {
-        return $(this).text().trim() === "OOCL";
-      }).removeClass("option-hide");
     }
   }
 
@@ -842,7 +821,7 @@ export default class extends Controller {
     let checkAppendItem = $(`[class*="searchAppendItem"]`).length > 0 ? false : true
     let isCMACGM = ($("#carrierName option:selected").text() == "CMACGM" )
     let selectedDet = $('input[name="dem_det"]:checked').val() == "det" ? true : false;
-    let FreeTimeSelected = $("#cntrSize").val().length > 0
+    let FreeTimeSelected = $("#free_time").val().length > 0
 
     // コンテナタイプの選択が、dry,rf,spごちゃ混ぜになっていないか確認
     let cntr_set = []

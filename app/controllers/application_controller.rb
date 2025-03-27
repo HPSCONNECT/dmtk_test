@@ -2,7 +2,7 @@ class ApplicationController < ActionController::Base
   around_action :switch_locale
   helper_method :locale_json_en
   helper_method :locale_json_ja
-  before_action :ensure_locale_in_url
+  before_action :set_locale
 
   def switch_locale(&action)
     locale = params[:locale] || I18n.default_locale
@@ -23,16 +23,14 @@ class ApplicationController < ActionController::Base
     }.to_json
   end
 
+  def default_url_options
+    { locale: I18n.locale.presence || :en }
+  end
+
   private
 
   # Localeのデフォルトを設定。
-  def ensure_locale_in_url
-    return if params[:action] == "search"
-    allowed_locales = %w[ja en]
-    locale = params[:locale]
-
-    unless allowed_locales.include?(locale)
-      redirect_to root_path(locale: "en"), status: :ok
-    end
+  def set_locale
+    I18n.locale = params[:locale].presence || :en
   end
 end

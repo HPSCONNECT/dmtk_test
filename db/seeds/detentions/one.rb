@@ -40,15 +40,15 @@ def build(free_calc)
   dem_from_sp = [ 1, 5, 10 ]
   dem_to_sp = [ 4, 9, MAX ]
 
-  twenty_d_price = [ 2100, 3100, 5200 ]
-  fourty_d_price = [ 4100, 6200, 10300 ] # 40FT DRY
-  hq_d_price = [ 4100, 6200, 10300 ] # 40FT HighCube DRY
-  twenty_r_price = [ 6200, 9300, 15500 ] # 20FT Reefer
-  hq_r_price = [ 9300, 18600, 31000 ] # 40FT HighCube Reefer
-  twenty_o_price = [ 6200, 9300, 15500 ] # 20FT OpenTop
-  hq_o_price = [ 9300.18600, 31000 ] # 40FT OpenTop
-  twenty_f_price = [ 6200, 9300, 15500 ] # 20FT FlatRack
-  hq_f_price = [ 9300.18600, 31000 ] # 40FT FlatRack
+  twenty_d_price = [ 2200, 3200, 5300 ]
+  fourty_d_price = [ 4200, 6300, 10500 ] # 40FT DRY
+  hq_d_price = [ 4200, 6300, 10500 ] # 40FT HighCube DRY
+  twenty_r_price = [ 6300, 9500, 15800 ] # 20FT Reefer
+  hq_r_price = [ 9500, 19000, 31600 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 6300, 9500, 15800 ] # 20FT OpenTop
+  hq_o_price = [ 9500, 19000, 31600 ] # 40FT OpenTop
+  twenty_f_price = [ 6300, 9500, 15800 ] # 20FT FlatRack
+  hq_f_price = [ 9500, 19000, 31600 ] # 40FT FlatRack
 
   case free_calc.container_type
   when "20FT DRY"

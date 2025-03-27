@@ -1,9 +1,9 @@
 <div class="searchSection" id="modal-container">
   <div class="searchItemField">
     <p class="searchBtnSection" style="text-align:center;">
-      <%= radio_button '', 'dem_det', 'dem', checked: true, id: 'dem_det_dem', data: { action: "change->home#clearInput change->home#update_carrierList change->home#showHint"} %>
+      <%= radio_button '', 'dem_det', 'dem', checked: true, id: 'dem_det_dem', data: { action: "change->home#clearInput change->home#showHint"} %>
       <label for="dem_det_dem" id="demBtn" class="demBtn isDemSelected"><%= t('common.dem') %></label>
-      <%= radio_button '', 'dem_det', 'det', checked: false, id: 'dem_det_det', data: { action: "change->home#clearInput change->home#update_carrierList change->home#hideHint"} %>
+      <%= radio_button '', 'dem_det', 'det', checked: false, id: 'dem_det_det', data: { action: "change->home#clearInput change->home#hideHint"} %>
       <label for="dem_det_det" id="detBtn" class="detBtn"><%= t('common.det') %></label>
     </p>
   </div>

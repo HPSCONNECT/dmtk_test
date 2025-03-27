@@ -43,10 +43,10 @@ def build(free_calc)
   twenty_d_price = [ 600, 1200 ]
   fourty_d_price = [ 1200, 2400 ] # 40FT DRY
   hq_d_price = [ 1200, 2400 ] # 40FT HighCube DRY
-  twenty_r_price = [ 600, 1200 ] # 20FT Reefer
-  hq_r_price = [ 1200, 2400 ] # 40FT HighCube Reefer
-  twenty_o_price = [ 600, 1200 ] # 20FT OpenTop
-  hq_o_price = [ 1200, 2400 ] # 40FT OpenTop
+  twenty_r_price = [ 3500, 10500 ] # 20FT Reefer
+  hq_r_price = [ 7000, 21000 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 3500, 10500 ] # 20FT OpenTop
+  hq_o_price = [ 7000, 21000 ] # 40FT OpenTop
   twenty_f_price = [ 3500, 10500 ] # 20FT FlatRack
   hq_f_price = [ 7000, 21000 ] # 40FT FlatRack
 
