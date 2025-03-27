@@ -18,7 +18,9 @@ require_relative './build_det_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "HMM").first
-free_calcs = @carrier.free_calcs.where(is_dem: false)
+other_free_calcs = @carrier.free_calcs.where(is_dem: false, port: "Except Naha")
+naha_free_calcs = @carrier.free_calcs.where(is_dem: false, port: "Naha")
+
 def set_range(tariff)
   case tariff.length
   when 2
@@ -32,44 +34,92 @@ def set_range(tariff)
   end
 end
 
-def build(free_calc)
-  dem_from_dry = [ 1, 6, 11 ]
-  dem_to_dry = [ 5, 10, MAX ]
-  dem_from_ref = [ 1, 6, 11 ]
-  dem_to_ref = [ 5, 10, MAX ]
-  dem_from_sp = [ 1, 6, 11 ]
-  dem_to_sp = [ 5, 10, MAX ]
+def build_other_port(free_calc)
+  dem_from_dry = [ 1, 5, 10 ]
+  dem_to_dry = [ 4, 9, MAX ]
+  dem_from_ref = [ 1, 5, 10 ]
+  dem_to_ref = [ 4, 9, MAX ]
+  dem_from_sp = [ 1, 5, 10 ]
+  dem_to_sp = [ 4, 9, MAX ]
 
-  twenty_d_price = [ 2100, 3300, 5500 ]
-  fourty_d_price = [ 4000, 6000, 10000 ] # 40FT DRY
-  hq_d_price = [ 4000, 6000, 10000 ] # 40FT HighCube DRY
-  twenty_r_price = [ 6000, 10500, 16000 ] # 20FT Reefer
-  hq_r_price = [ 9000, 17500, 25000 ] # 40FT HighCube Reefer
-  twenty_o_price = [ 6000, 10500, 16000 ] # 20FT OpenTop
-  hq_o_price = [ 9000, 17500, 25000 ] # 40FT OpenTop
-  twenty_f_price = [ 6000, 10500, 16000 ] # 20FT FlatRack
-  hq_f_price = [ 9000, 17500, 25000 ] # 40FT FlatRack
+  twenty_d_price = [ 5000, 12000, 20000 ]
+  fourty_d_price = [ 7900, 17500, 30000 ] # 40FT DRY
+  hq_d_price = [ 7900, 17500, 30000 ] # 40FT HighCube DRY
+  twenty_r_price = [ 13000, 23000, 40000 ] # 20FT Reefer
+  hq_r_price = [ 19000, 35000, 60000 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 13000, 23000, 40000 ] # 20FT OpenTop
+  hq_o_price = [ 19000, 35000, 60000 ] # 40FT OpenTop
+  twenty_f_price = [ 13000, 23000, 40000 ] # 20FT FlatRack
+  hq_f_price = [ 19000, 35000, 60000 ] # 40FT FlatRack
 
   case free_calc.container_type
   when "20FT DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price), { port: "Except Naha", service: "ALL" })
   when "40FT DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price), { port: "Except Naha", service: "ALL" })
   when "40FT HighCube DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price), { port: "Except Naha", service: "ALL" })
   when "20FT Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price))
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price),{ port: "Except Naha", service: "ALL" })
   when "40FT HighCube Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price))
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price), { port: "Except Naha", service: "ALL" })
   when "20FT OpenTop"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_o_price, set_range(twenty_o_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_o_price, set_range(twenty_o_price), { port: "Except Naha", service: "ALL" })
   when "40FT OpenTop"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_o_price, set_range(hq_o_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_o_price, set_range(hq_o_price), { port: "Except Naha", service: "ALL" })
   when "20FT FlatRack"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_f_price, set_range(twenty_f_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_f_price, set_range(twenty_f_price), { port: "Except Naha", service: "ALL" })
   when "40FT FlatRack"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_f_price, set_range(hq_f_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_f_price, set_range(hq_f_price), { port: "Except Naha", service: "ALL" })
   end
 end
 
-free_calcs.each { |free_calc| build(free_calc) }
+def build_naha(free_calc)
+  dem_from_dry = [ 1, 5, 10 ]
+  dem_to_dry = [ 4, 9, MAX ]
+  dem_from_ref = [ 1, 5, 10 ]
+  dem_to_ref = [ 4, 9, MAX ]
+  dem_from_sp = [ 1, 5, 10 ]
+  dem_to_sp = [ 4, 9, MAX ]
+
+  twenty_d_price = [ 2200, 4300, 6500 ]
+  fourty_d_price = [ 5000, 7000, 11000 ] # 40FT DRY
+  hq_d_price = [ 5000, 7000, 11000 ] # 40FT HighCube DRY
+  twenty_r_price = [ 7000, 11500, 17000 ] # 20FT Reefer
+  hq_r_price = [ 10000, 18500, 17000 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 7000, 11500, 17000 ] # 20FT OpenTop
+  hq_o_price = [ 10000, 18500, 26000 ] # 40FT OpenTop
+  twenty_f_price = [ 7000, 11500, 17000 ] # 20FT FlatRack
+  hq_f_price = [ 10000, 18500, 26000 ] # 40FT FlatRack
+  normal_range = [ "first", "second", "third" ]
+  long_range = [ "first", "second", "third", "fourth" ]
+
+  case free_calc.container_type
+  when "20FT DRY"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price), { port: "Naha", service: "ALL" })
+  when "40FT DRY"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price), { port: "Naha", service: "ALL" })
+  when "40FT HighCube DRY"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price), { port: "Naha", service: "ALL" })
+  when "20FT Reefer"
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price), { port: "Naha", service: "ALL" })
+  when "40FT HighCube Reefer"
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price), { port: "Naha", service: "ALL" })
+  when "20FT OpenTop"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_o_price, set_range(twenty_o_price), { port: "Naha", service: "ALL" })
+  when "40FT OpenTop"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_o_price, set_range(hq_o_price), { port: "Naha", service: "ALL" })
+  when "20FT FlatRack"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_f_price, set_range(twenty_f_price), { port: "Naha", service: "ALL" })
+  when "40FT FlatRack"
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_f_price, set_range(hq_f_price), { port: "Naha", service: "ALL" })
+  end
+end
+
+other_free_calcs.each do |free_calc|
+  build_other_port(free_calc)
+end
+
+naha_free_calcs.each do |free_calc|
+  build_naha(free_calc)
+end

@@ -33,6 +33,8 @@ export default class extends Controller {
     let ts_port_2 = labels.ts_port_2
     let jj_port_1 = labels.jj_port_1
     let jj_port_2 = labels.jj_port_2
+    let hmm_port_1 = labels.hmm_port_1
+    let hmm_port_2 = labels.hmm_port_2
     let hapag_port_1 = labels.hapag_port_1
     let hapag_port_2 = labels.hapag_port_2
     let cosco_service_1 = labels.cosco_service_1
@@ -125,10 +127,14 @@ export default class extends Controller {
       <option id="port_optional" value="Except Naha">${jj_port_2}</option>
       <option id="port_optional" value="Naha">${jj_port_1}</option>
       `;
+    const optionHMM = `
+      <option id="port_optional" value="Except Naha">${hmm_port_2}</option>
+      <option id="port_optional" value="Naha">${hmm_port_1}</option>
+    `;
     const optionHapag = `
       <option id="port_optional" value="Except Nagoya">${hapag_port_2}</option>
       <option id="port_optional" value="Nagoya">${hapag_port_1}</option>
-      `;
+    `;
     const optionTS = `
       <option id="port_optional" value="Tokyo&Osaka">${ts_port_1}</option>
       <option id="port_optional" value="Except Tokyo&Osaka">${ts_port_2}</option>
@@ -141,6 +147,7 @@ export default class extends Controller {
     this.defaultPortOption = defaultPortOption
     this.optionWanhai = optionWanhai
     this.optionJinJiang = optionJinJiang
+    this.optionHMM = optionHMM
     this.optionHapag = optionHapag
     this.optionCosco = optionCosco
     this.optionTS = optionTS
@@ -278,6 +285,9 @@ export default class extends Controller {
       case "JinJiang":
         this.appendPortOptions(this.optionJinJiang);
         break;
+      case "HMM":
+        this.appendPortOptions(this.optionHMM);
+        break;
       case "Hapag":
         if (selectedDem){
           this.appendPortOptions(this.optionHapag);
@@ -340,15 +350,21 @@ export default class extends Controller {
   }
   
   toggleVisibility(carrier, selectedDem) {
-    const portCarriers = ["WanHai", "JinJiang", "Hapag", "TSLine"];
-    const serviceCarriers = ["Cosco"]
-    const isPortVisible = portCarriers.includes(carrier);
+    const portCarriersInDem = ["HMM", "WanHai", "JinJiang", "Hapag", "TSLine"];
+    const serviceCarriers = ["Cosco"];
+    const portCarriersInDet = ["HMM"];
+    const isPortVisibleInDem = portCarriersInDem.includes(carrier);
+    const isPortVisibleInDet = portCarriersInDet.includes(carrier);
     const isServiceVisible = serviceCarriers.includes(carrier);
-  
-    $("#portSelect").css('display', isPortVisible && selectedDem? 'flex' : 'none');
     $("#serviceSelect").css('display', isServiceVisible ? 'flex' : 'none');
-    $('#outputItemFieldPort').css("display", isPortVisible && selectedDem ? 'flex' : 'none');
     $('#outputItemFieldService').css("display", isServiceVisible ? 'flex' : 'none');
+    if(selectedDem){
+      $("#portSelect").css('display', isPortVisibleInDem ? 'flex' : 'none');
+      $('#outputItemFieldPort').css("display", isPortVisibleInDem  ? 'flex' : 'none');
+    } else {
+      $("#portSelect").css('display', isPortVisibleInDet ? 'flex' : 'none');
+      $('#outputItemFieldPort').css("display", isPortVisibleInDet  ? 'flex' : 'none');
+    }
   }
 
   async computeDem() {

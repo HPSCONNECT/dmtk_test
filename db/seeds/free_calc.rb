@@ -32,11 +32,26 @@ CARRIERS.each_with_index do |carrier, index|
     end
     pp [ carrier_name, carrier_id ]
   when "HMM"
+    # Not Nahaサービス
     [ 1, 2, 3 ].each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 6, calc_method: 1, start_count: 0, container_type: container_type) # DEM dry
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 6, calc_method: 1, start_count: 0, container_type: container_type, port: "Except Naha") # DEM dry
     end
+
     (4..9).to_a.each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 4, calc_method: 1, start_count: 0, container_type: container_type) # DEM not dry
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 3, calc_method: 1, start_count: 0, container_type: container_type, port: "Except Naha") # DEM OT/FR
+    end
+
+    # Nahaサービス
+    [ 1, 2, 3 ].each do |container_type|
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 6, calc_method: 1, start_count: 0, container_type: container_type, port: "Naha") # DEM dry
+    end
+
+    [ 4, 5 ].each do |container_type|
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 3, calc_method: 1, start_count: 0, container_type: container_type, port: "Naha") # DEM RF
+    end
+
+    (6..9).to_a.each do |container_type|
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 1, calc_method: 0, start_count: 0, container_type: container_type, port: "Naha") # DEM OT/FR
     end
     pp [ carrier_name, carrier_id ]
   when "HAPAG"

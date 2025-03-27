@@ -18,8 +18,9 @@ require_relative './build_det_computing'
 # ["first", "second", "third"]
 
 @carrier = Carrier.where(name: "Cosco").first
-other_free_calcs = @carrier.free_calcs.where(is_dem: true, service: "Except Japan China Service")
-jp_cn_free_calcs = @carrier.free_calcs.where(is_dem: true, service: "Japan China Service")
+other_free_calcs = @carrier.free_calcs.where(is_dem: false, service: "Except Japan China Service")
+jp_cn_free_calcs = @carrier.free_calcs.where(is_dem: false, service: "Japan China Service")
+
 def set_range(tariff)
   case tariff.length
   when 2
@@ -53,23 +54,23 @@ def build_japan_china(free_calc)
 
   case free_calc.container_type
   when "20FT DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price), { port: "ALL", service: "Japan China Service" })
   when "40FT DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price), { port: "ALL", service: "Japan China Service" })
   when "40FT HighCube DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price), { port: "ALL", service: "Japan China Service" })
   when "20FT Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price))
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price), { port: "ALL", service: "Japan China Service" })
   when "40FT HighCube Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price))
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price), { port: "ALL", service: "Japan China Service" })
   when "20FT OpenTop"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_o_price, set_range(twenty_o_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_o_price, set_range(twenty_o_price), { port: "ALL", service: "Japan China Service" })
   when "40FT OpenTop"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_o_price, set_range(hq_o_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_o_price, set_range(hq_o_price), { port: "ALL", service: "Japan China Service" })
   when "20FT FlatRack"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_f_price, set_range(twenty_f_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_f_price, set_range(twenty_f_price), { port: "ALL", service: "Japan China Service" })
   when "40FT FlatRack"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_f_price, set_range(hq_f_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_f_price, set_range(hq_f_price), { port: "ALL", service: "Japan China Service" })
   end
 end
 
@@ -93,30 +94,30 @@ def build_other(free_calc)
 
   case free_calc.container_type
   when "20FT DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, twenty_d_price, set_range(twenty_d_price), { port: "ALL", service: "Except Japan China Service" })
   when "40FT DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, fourty_d_price, set_range(fourty_d_price), { port: "ALL", service: "Except Japan China Service" })
   when "40FT HighCube DRY"
-    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price))
+    BuildDetComputing.new(free_calc, dem_from_dry, dem_to_dry, hq_d_price, set_range(hq_d_price), { port: "ALL", service: "Except Japan China Service" })
   when "20FT Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price))
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, twenty_r_price, set_range(twenty_r_price), { port: "ALL", service: "Except Japan China Service" })
   when "40FT HighCube Reefer"
-    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price))
+    BuildDetComputing.new(free_calc, dem_from_ref, dem_to_ref, hq_r_price, set_range(hq_r_price), { port: "ALL", service: "Except Japan China Service" })
   when "20FT OpenTop"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_o_price, set_range(twenty_o_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_o_price, set_range(twenty_o_price), { port: "ALL", service: "Except Japan China Service" })
   when "40FT OpenTop"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_o_price, set_range(hq_o_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_o_price, set_range(hq_o_price), { port: "ALL", service: "Except Japan China Service" })
   when "20FT FlatRack"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_f_price, set_range(twenty_f_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, twenty_f_price, set_range(twenty_f_price), { port: "ALL", service: "Except Japan China Service" })
   when "40FT FlatRack"
-    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_f_price, set_range(hq_f_price))
+    BuildDetComputing.new(free_calc, dem_from_sp, dem_to_sp, hq_f_price, set_range(hq_f_price), { port: "ALL", service: "Except Japan China Service" })
   end
 end
 
 other_free_calcs.each do |free_calc|
-  build_japan_china(free_calc)
+  build_other(free_calc)
 end
 
 jp_cn_free_calcs.each do |free_calc|
-  build_other(free_calc)
+  build_japan_china(free_calc)
 end

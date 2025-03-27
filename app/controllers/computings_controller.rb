@@ -117,6 +117,8 @@ class ComputingsController < ApplicationController
         name == "Naha" ? t("javascripts.jj_port_1") : t("javascripts.jj_port_2")
       when "hapag"
         name == "Nagoya" ? t("javascripts.hapag_port_1") : t("javascripts.hapag_port_2")
+      when "hmm"
+        name == "Naha" ? t("javascripts.hmm_port_1") : t("javascripts.hmm_port_2")
       else
         "ALL"
       end

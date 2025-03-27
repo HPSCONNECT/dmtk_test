@@ -15,6 +15,8 @@ en:
     wanhai_port_2: "Except Tokyo&Osaka"
     jj_port_1: "Naha"
     jj_port_2: "Except Naha"
+    hmm_port_1: "Naha"
+    hmm_port_2: "Except Naha"
     hapag_port_1: "Nagoya"
     hapag_port_2: "Except Nagoya"
     ts_port_1: "Tokyo&Osaka"
