@@ -698,6 +698,9 @@ export default class extends Controller {
     .toggleClass('startBtn_dem', isDemSelected)
     .toggleClass('startBtn_det', !isDemSelected);
 
+    $(`#de${isDemSelected ? "m" : "t"}Btn`).addClass(`is${isDemSelected ? "Dem" : "Det"}Selected`)
+    $(`#de${isDemSelected ? "t" : "m"}Btn`).removeClass(`is${isDemSelected ? "Det" : "Dem"}Selected`)
+
     $("#amountTotalNum").text(config.totalAmount)
     $("[id='amountVolumeNum']").text(config.volume)
   }

@@ -8,6 +8,8 @@ $lightblue: #F1F6FF;
 $grey: #CCCCCC;
 $lightdarkgrey: #ddd;
 $darkgrey: darkgrey;
+$deepblue: #1d016d;
+$deepgreen: #006400;
 $orange: #F9AA35; // 超過期間１
 $orangeOpacity: rgba(249, 170, 53, 0.1);
 $purple: #A72FF2; // 超過期間３
@@ -163,6 +165,7 @@ $base-top: 20px;
   .amountSection{
     margin: 5px 0;
     padding-right: 10px;
+    font-size: 18px;
     .amountTotalField {
       width: 100%;
       border-bottom: solid 0.5px $grey;
@@ -181,7 +184,7 @@ $base-top: 20px;
       .amountTotalNum{
         font-style: normal;
         font-weight: 700;
-        font-size: 35px;
+        font-size: 40px;
         position: absolute;
         bottom: -9px;
         right: 30px;
@@ -227,7 +230,7 @@ $base-top: 20px;
           font-family: 'DIN Condensed';
           span{
             font-weight: 700;
-            font-size: 28px;
+            font-size: 35px;
             font-family: "DIN Condensed";
             margin-right: 5px;
           }
@@ -398,6 +401,12 @@ $base-top: 20px;
   }
   .detBtn {
     @include DemDetCancelBtn($green, $white)
+  }
+  .isDemSelected {
+    border: solid 3px $deepblue;
+  }
+  .isDetSelected {
+    border: solid 3px $deepgreen;
   }
 }
 
