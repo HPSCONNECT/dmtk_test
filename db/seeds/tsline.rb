@@ -74,7 +74,7 @@ def build_other_port(free_calc)
   when "20FT OpenTop"
     BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, [ 12000, 24000, 36000 ], [ "first", "second", "third" ], option)
   when "40FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, [24000, 36000, 48000 ], [ "first", "second", "third" ], option)
+    BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, [ 24000, 36000, 48000 ], [ "first", "second", "third" ], option)
   when "20FT FlatRack"
     BuildComputing.new(free_calc, dem_from_sp, dem_to_sp, [ 12000, 24000, 36000 ], [ "first", "second", "third" ], option)
   when "40FT FlatRack"

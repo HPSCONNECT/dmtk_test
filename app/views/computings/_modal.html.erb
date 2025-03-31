@@ -30,7 +30,7 @@
     </p>
     <% @free_calcs.each do |free_calcs| %>
       <div class="searchItemSelect start_countModal" style="display:none;" id="start_countModal_<%= free_calcs[:carrier_id] %>_<%= free_calcs[:is_dem] ? "dem" : "det"%>">
-        <div class="start_count_in_modal"><%= free_calcs[:sentence] %></div>
+        <div class="start_count_in_modal"><%= free_calcs[:sentence].html_safe %></div>
       </div>
     <% end %>
   </div>

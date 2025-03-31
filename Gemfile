@@ -73,7 +73,6 @@ group :production do
   gem "unicorn"
 end
 
-gem "momentjs-rails"
 gem "business_time"
 gem "font-awesome-sass"
 gem "holiday_jp"

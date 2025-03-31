@@ -30,21 +30,21 @@ def build(free_calc)
 
   case free_calc.container_type
   when "20FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 5300, 12600, 21100, 31700 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 5300, 12600, 21100, 31700 ], [ "first", "second", "third", "fourth" ])
   when "40FT DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7900, 19000, 31600, 47400 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7900, 19000, 31600, 47400 ], [ "first", "second", "third", "fourth" ])
   when "40FT HighCube DRY"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7900, 19000, 31600, 47400 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 7900, 19000, 31600, 47400 ], [ "first", "second", "third", "fourth" ])
   when "20FT Reefer"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11600, 25300, 42100, 63200 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11600, 25300, 42100, 63200 ], [ "first", "second", "third", "fourth" ])
   when "40FT HighCube Reefer"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17300, 37900, 63200, 94800], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17300, 37900, 63200, 94800 ], [ "first", "second", "third", "fourth" ])
   when "20FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11600, 25300, 42100, 63200 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11600, 25300, 42100, 63200 ], [ "first", "second", "third", "fourth" ])
   when "40FT OpenTop"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17300, 37900, 63200, 94800 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17300, 37900, 63200, 94800 ], [ "first", "second", "third", "fourth" ])
   when "20FT FlatRack"
-    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11600, 25300, 42100, 63200 ], [ "first", "second", "third", "fourth"])
+    BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 11600, 25300, 42100, 63200 ], [ "first", "second", "third", "fourth" ])
   when "40FT FlatRack"
     BuildComputing.new(free_calc, dem_from_dry, dem_to_dry, [ 17300, 37900, 63200, 94800 ], [ "first", "second", "third", "fourth" ])
   end

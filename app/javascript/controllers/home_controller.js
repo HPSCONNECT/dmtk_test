@@ -713,7 +713,7 @@ export default class extends Controller {
       $('#finishOutput').text(config.finish)
       $('#freeDaysOutput').text(config.freeDay)
       $('#freeDaysCalcMenthodOutput').text(config.calcMethod)
-      $('#startCountOutput').text(config.startCount)
+      $('#startCountOutput').html(config.startCount)
       // 1つ目のオブジェクトを取得
       const firstSummary = Object.values(config.summary)[0];
       const secondSummary = Object.values(config.summary)[1];

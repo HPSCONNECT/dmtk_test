@@ -138,24 +138,24 @@ CARRIERS.each_with_index do |carrier, index|
   when "COSCO"
     # Not日中サービス
     [ 1, 2, 3 ].each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 7, calc_method: 2, start_count: 9, container_type: container_type, service: "Except Japan China Service") # DEM dry
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 7, calc_method: 2, start_count: 19, container_type: container_type, service: "Except Japan China Service") # DEM dry
     end
     [ 4, 5 ].each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 4, calc_method: 2, start_count: 9, container_type: container_type, service: "Except Japan China Service") # DEM RF
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 4, calc_method: 2, start_count: 19, container_type: container_type, service: "Except Japan China Service") # DEM RF
     end
     (6..9).to_a.each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 4, calc_method: 2, start_count: 9, container_type: container_type, service: "Except Japan China Service") # DEM OT/FR
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 4, calc_method: 2, start_count: 19, container_type: container_type, service: "Except Japan China Service") # DEM OT/FR
     end
 
     # 日中サービス
     [ 1, 2, 3 ].each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 8, calc_method: 2, start_count: 17, container_type: container_type, service: "Japan China Service") # DEM dry
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 8, calc_method: 2, start_count: 19, container_type: container_type, service: "Japan China Service") # DEM dry
     end
     [ 4, 5 ].each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 0, calc_method: 2, start_count: 17, container_type: container_type, service: "Japan China Service") # DEM RF
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 0, calc_method: 2, start_count: 19, container_type: container_type, service: "Japan China Service") # DEM RF
     end
     (6..9).to_a.each do |container_type|
-      FreeCalc.create!(carrier_id: carrier_id, free_day: 5, calc_method: 2, start_count: 17, container_type: container_type, service: "Japan China Service") # DEM OT/FR
+      FreeCalc.create!(carrier_id: carrier_id, free_day: 5, calc_method: 2, start_count: 19, container_type: container_type, service: "Japan China Service") # DEM OT/FR
     end
     pp [ carrier_name, carrier_id ]
   when "JINJIANG"

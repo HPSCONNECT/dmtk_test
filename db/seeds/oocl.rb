@@ -30,9 +30,9 @@ def build(free_calc)
   twenty_r_price = [ 9000, 18000, 36000 ] # 20FT Reefer
   hq_r_price = [ 13500, 27000, 54000 ] # 40FT HighCube Reefer
   twenty_o_price = [ 12000, 18000, 36000 ] # 20FT OpenTop
-  hq_o_price = [ 18000, 32750, 59750 ] # 40FT OpenTop
+  hq_o_price = [ 18000, 27000, 54000 ] # 40FT OpenTop
   twenty_f_price = [ 12000, 18000, 36000 ] # 20FT FlatRack
-  hq_f_price = [ 18000, 32750, 59750 ] # 40FT FlatRack
+  hq_f_price = [ 18000, 27000, 54000 ] # 40FT FlatRack
 
   normal_range = [ "first", "second", "third" ]
   long_range = [ "first", "second", "third", "fourth" ]
