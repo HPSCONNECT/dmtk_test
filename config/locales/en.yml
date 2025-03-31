@@ -99,6 +99,8 @@ en:
     rule_97: "From the cargo removal date (including weekends and holidays)"
     rule_98: "From the cargo removal date"
     rule_99: "From the day after the cargo removal date"
+  link:
+    banner: "https://www.youtube.com/channel/UC21WNrDxJfler1sXKr3nbIA"
   explain:
     dem: |
       1. vessel arrival date / port arrival date

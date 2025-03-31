@@ -146,7 +146,9 @@
       <span><%= link_to('English', locale: 'en') %></span>
     </div>
     <div class="adMain">
+    <%= link_to t('link.banner') do %>
       <%= image_tag "adv_#{locale}.jpg", alt: 'Adv', height: '100%', width: '100%' %>
+    <% end %>
     </div>
   </div>
 </div>

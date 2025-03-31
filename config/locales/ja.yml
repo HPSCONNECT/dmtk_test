@@ -99,6 +99,8 @@ ja:
     rule_97: "搬出日から（土日祝日含む）"
     rule_98: "搬出日から"
     rule_99: "搬出日の翌日から"
+  link:
+    banner: "https://www.youtube.com/channel/UC_VOjkERbeLwXQIHN3EIzDw"
   explain:
     dem: |
       1. 本船入港日（Vessel Arrival Date / Port Arrival Date）
