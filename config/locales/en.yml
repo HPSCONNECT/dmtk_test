@@ -119,3 +119,22 @@ en:
 
       5. Gate-in Date / Full Container Delivery Date
       This refers to the date on which import containers are delivered together at the terminal and are ready to be taken out.
+  infos:
+    policy:
+      head_title: "Terms of Use and Disclaimer"
+      head_text: "DemaTaku (the ‘Service’) is an application for calculating demurrage and detentions provided by HPS CONNECT Corporation (the ‘Company’). Please read these Terms of Use carefully and agree to them before using the Service. By using the Service, you are deemed to have agreed to these Terms and Conditions."
+      term_1_title: "1.accuracy and applicability of calculation results"
+      term_1_text: "While the Service endeavours to provide as accurate calculation results as possible, no guarantee is given as to their accuracy, completeness or applicability. When using the calculation results of the Service for business decisions or transactions, users must always verify them thoroughly in advance and use them at their own risk."
+      term_2_title: "2.limitation of liability"
+      term_2_text: "The Company shall not be liable for any damages (including direct or indirect, special, incidental or consequential damages) arising from the use of the Service. Even if we have been informed in advance of the possibility of damage, we shall not be liable to you or to any third party."
+      term_3_title: "3.response in the event of bugs and faults"
+      term_3_text: "The Company shall not be liable for any damages caused by bugs, malfunctions or system failures of the Service. The Service is provided on an ‘as is’ basis and no guarantee of operation is given."
+      term_4_title: "4.notes on commercial and business use"
+      term_4_text: "The Service may not be used to provide services to third parties or to use the calculation results for commercial purposes. Commercial use shall be at the user's own risk and the Company accepts no liability whatsoever. However, this does not apply if there is a separate agreement with the Company. In the event of commercial use, a written agreement must be concluded with us in advance."
+      term_5_title: "5.support and updates"
+      term_5_text: "Changes to specifications, updates and the continuation or termination of the provision of the Service shall be determined at the discretion of the Company. The user acknowledges that the provision of the service may be terminated without prior notice."
+      term_6_title: "6.Governing law and jurisdiction"
+      term_6_text: "The interpretation and application of these Terms and Conditions and the use of the Services shall be governed by the laws of Japan. In the event of any dispute relating to the Service, the Tokyo District Court shall be the court of exclusive jurisdiction of the first instance."
+      date: "1st, April / 2025"
+  company:
+    name: "HPS CONNECT CO.,LTD."

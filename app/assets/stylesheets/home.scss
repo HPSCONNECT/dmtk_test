@@ -122,12 +122,15 @@ $base-top: 20px;
 .footer {
   padding: 2rem;
   font-size: 15px;
-  color: $grey;
   background: $white;
+  color: $grey;
   border-top: 1px solid $lightdarkgrey;
+  a {
+    color: $grey;
+  }
 }
 
-.footer a:hover {
+.footer li a:hover {
   color: $black;
 }
 

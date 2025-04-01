@@ -155,9 +155,9 @@
 
 <footer class="footer">
   <ul class="md-flex">
-    <li><a href="#">About</a></li>
-    <li><a href="#">Contact</a></li>
-    <li><a href="#">Privacy</a></li>
+    <li><%= link_to "About", "https://hps-connect.com/company/"%></li>
+    <li><%= link_to "Contact", "https://hps-connect.com/contact/"%></li>
+    <li><%= link_to "Policy", infos_privacy_path %></li>
   </ul>
-  <p class="copyright">©2025 株式会社HPS CONNECT All Rights Reserved.</p>
+  <p class="copyright">©2025<%= link_to t("company.name"), "https://hps-connect.com"%> All Rights Reserved.</p>
 </footer>

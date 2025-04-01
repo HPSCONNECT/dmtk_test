@@ -35,12 +35,12 @@ def set_range(tariff)
 end
 
 def build_other_port(free_calc)
-  dem_from_dry = [ 1, 5, 10 ]
-  dem_to_dry = [ 4, 9, MAX ]
-  dem_from_ref = [ 1, 5, 10 ]
-  dem_to_ref = [ 4, 9, MAX ]
-  dem_from_sp = [ 1, 5, 10 ]
-  dem_to_sp = [ 4, 9, MAX ]
+  dem_from_dry = [ 1, 6, 10 ]
+  dem_to_dry = [ 5, 9, MAX ]
+  dem_from_ref = [ 1, 6, 10 ]
+  dem_to_ref = [ 5, 9, MAX ]
+  dem_from_sp = [ 1, 6, 10 ]
+  dem_to_sp = [ 5, 9, MAX ]
 
   twenty_d_price = [ 5000, 12000, 20000 ]
   fourty_d_price = [ 7900, 17500, 30000 ] # 40FT DRY
@@ -75,12 +75,12 @@ def build_other_port(free_calc)
 end
 
 def build_naha(free_calc)
-  dem_from_dry = [ 1, 5, 10 ]
-  dem_to_dry = [ 4, 9, MAX ]
-  dem_from_ref = [ 1, 5, 10 ]
-  dem_to_ref = [ 4, 9, MAX ]
-  dem_from_sp = [ 1, 5, 10 ]
-  dem_to_sp = [ 4, 9, MAX ]
+  dem_from_dry = [ 1, 6, 10 ]
+  dem_to_dry = [ 5, 9, MAX ]
+  dem_from_ref = [ 1, 6, 10 ]
+  dem_to_ref = [ 5, 9, MAX ]
+  dem_from_sp = [ 1, 6, 10 ]
+  dem_to_sp = [ 5, 9, MAX ]
 
   twenty_d_price = [ 2200, 4300, 6500 ]
   fourty_d_price = [ 5000, 7000, 11000 ] # 40FT DRY
