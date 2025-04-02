@@ -35,22 +35,22 @@ def set_range(tariff)
 end
 
 def build_other_port(free_calc)
-  dem_from_dry = [ 1, 6, 10 ]
-  dem_to_dry = [ 5, 9, MAX ]
-  dem_from_ref = [ 1, 6, 10 ]
-  dem_to_ref = [ 5, 9, MAX ]
-  dem_from_sp = [ 1, 6, 10 ]
-  dem_to_sp = [ 5, 9, MAX ]
+  dem_from_dry = [ 1, 6, 11 ]
+  dem_to_dry = [ 5, 10, MAX ]
+  dem_from_ref = [ 1, 6, 11 ]
+  dem_to_ref = [ 5, 10, MAX ]
+  dem_from_sp = [ 1, 6, 11 ]
+  dem_to_sp = [ 5, 10, MAX ]
 
-  twenty_d_price = [ 5000, 12000, 20000 ]
-  fourty_d_price = [ 7900, 17500, 30000 ] # 40FT DRY
-  hq_d_price = [ 7900, 17500, 30000 ] # 40FT HighCube DRY
-  twenty_r_price = [ 13000, 23000, 40000 ] # 20FT Reefer
-  hq_r_price = [ 19000, 35000, 60000 ] # 40FT HighCube Reefer
-  twenty_o_price = [ 13000, 23000, 40000 ] # 20FT OpenTop
-  hq_o_price = [ 19000, 35000, 60000 ] # 40FT OpenTop
-  twenty_f_price = [ 13000, 23000, 40000 ] # 20FT FlatRack
-  hq_f_price = [ 19000, 35000, 60000 ] # 40FT FlatRack
+  twenty_d_price = [ 2100, 3300, 5500 ]
+  fourty_d_price = [ 4000, 6000, 10000 ] # 40FT DRY
+  hq_d_price = [ 4000, 6000, 10000 ] # 40FT HighCube DRY
+  twenty_r_price = [ 6000, 10500, 16000 ] # 20FT Reefer
+  hq_r_price = [ 9000, 17500, 25000 ] # 40FT HighCube Reefer
+  twenty_o_price = [ 6000, 10500, 16000 ] # 20FT OpenTop
+  hq_o_price = [ 9000, 17500, 25000 ] # 40FT OpenTop
+  twenty_f_price = [ 6000, 10500, 16000 ] # 20FT FlatRack
+  hq_f_price = [ 9000, 17500, 25000 ] # 40FT FlatRack
 
   case free_calc.container_type
   when "20FT DRY"
@@ -75,12 +75,12 @@ def build_other_port(free_calc)
 end
 
 def build_naha(free_calc)
-  dem_from_dry = [ 1, 6, 10 ]
-  dem_to_dry = [ 5, 9, MAX ]
-  dem_from_ref = [ 1, 6, 10 ]
-  dem_to_ref = [ 5, 9, MAX ]
-  dem_from_sp = [ 1, 6, 10 ]
-  dem_to_sp = [ 5, 9, MAX ]
+  dem_from_dry = [ 1, 6, 11 ]
+  dem_to_dry = [ 5, 10, MAX ]
+  dem_from_ref = [ 1, 6, 11 ]
+  dem_to_ref = [ 5, 10, MAX ]
+  dem_from_sp = [ 1, 6, 11 ]
+  dem_to_sp = [ 5, 10, MAX ]
 
   twenty_d_price = [ 2200, 4300, 6500 ]
   fourty_d_price = [ 5000, 7000, 11000 ] # 40FT DRY
