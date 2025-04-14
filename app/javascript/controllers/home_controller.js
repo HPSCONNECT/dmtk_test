@@ -35,6 +35,8 @@ export default class extends Controller {
     let jj_port_2 = labels.jj_port_2
     let hmm_port_1 = labels.hmm_port_1
     let hmm_port_2 = labels.hmm_port_2
+    let heunga_port_1 = labels.heunga_port_1
+    let heunga_port_2 = labels.heunga_port_2
     let hapag_port_1 = labels.hapag_port_1
     let hapag_port_2 = labels.hapag_port_2
     let cosco_service_1 = labels.cosco_service_1
@@ -131,6 +133,10 @@ export default class extends Controller {
       <option id="port_optional" value="Except Naha">${hmm_port_2}</option>
       <option id="port_optional" value="Naha">${hmm_port_1}</option>
     `;
+    const optionHeunga = `
+      <option id="port_optional" value="Except Naha">${heunga_port_2}</option>
+      <option id="port_optional" value="Naha">${heunga_port_1}</option>
+    `;
     const optionHapag = `
       <option id="port_optional" value="Except Nagoya">${hapag_port_2}</option>
       <option id="port_optional" value="Nagoya">${hapag_port_1}</option>
@@ -148,6 +154,7 @@ export default class extends Controller {
     this.optionWanhai = optionWanhai
     this.optionJinJiang = optionJinJiang
     this.optionHMM = optionHMM
+    this.optionHeunga = optionHeunga
     this.optionHapag = optionHapag
     this.optionCosco = optionCosco
     this.optionTS = optionTS
@@ -270,7 +277,6 @@ export default class extends Controller {
     $('p #service_optional').remove();
   
     // Append new options based on carrier
-
     switch (carrier) {
       case "WanHai":
         if (selectedDem){
@@ -283,7 +289,14 @@ export default class extends Controller {
         this.appendPortOptions(this.optionJinJiang);
         break;
       case "HMM":
-        this.appendPortOptions(this.optionHMM);
+        this.appendPortOptions(this.optionHmm);
+        break;
+      case "Heunga":
+        if (selectedDem){
+          this.appendPortOptions(this.optionHeunga);
+        } else {
+          this.appendDefaultOptions();
+        }
         break;
       case "Hapag":
         if (selectedDem){
@@ -343,7 +356,7 @@ export default class extends Controller {
   }
   
   toggleVisibility(carrier, selectedDem) {
-    const portCarriersInDem = ["HMM", "WanHai", "JinJiang", "Hapag", "TSLine"];
+    const portCarriersInDem = ["HMM", "WanHai", "JinJiang", "Hapag", "TSLine", "Heunga"];
     const serviceCarriers = ["Cosco"];
     const portCarriersInDet = ["HMM", "JinJiang", 'TSLine'];
     const isPortVisibleInDem = portCarriersInDem.includes(carrier);

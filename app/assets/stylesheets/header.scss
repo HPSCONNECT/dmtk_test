@@ -8,38 +8,51 @@ header {
   -webkit-box-shadow: 0 3px 6px 0 rgba(50, 50, 50, .3);
   box-shadow: 0 3px 6px 0 rgba(50, 50, 50, .3);
   padding: 0 24px;
+  font-size: 15px;
 }
 
 nav {
   display: flex;
-  font-size: 12px;
   height: 60px;
   align-items: center;
-}
+  ul {
+    height: 100%;
+    display: -ms-flexbox;
+    display: flex;
+    margin: 0;
+    li {
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-items: center;
+      a {
+        color: #CCCCCC;
+      }
+    }
+    li a:hover {
+      color: black;
+    }
+  }
 
-a:not(.btn) {
-  color: #161616;
-  text-decoration: none;
-}
+  .brand {
+    order: 1;
+    display: block;
+  }
 
-.brand {
-  order: 1;
-  display: block;
-}
+  .menu {
+    font-size: 12px;
+    margin: 0 24px;
+    align-items: center;
+    height: 100%;
+    display: flex;
+    order: 2;
+  }
 
-.menu {
-  font-size: 12px;
-  margin: 0 24px;
-  align-items: center;
-  height: 100%;
-  display: flex;
-  order: 2;
-}
-
-.actions {
-  align-items: center;
-  height: 100%;
-  display: flex;
-  order: 3;
-  margin: 0 -24px 0 auto;
+  .actions {
+    align-items: center;
+    height: 100%;
+    display: flex;
+    order: 3;
+    margin: 0 -24px 0 auto;
+  }
 }
