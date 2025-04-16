@@ -289,7 +289,7 @@ export default class extends Controller {
         this.appendPortOptions(this.optionJinJiang);
         break;
       case "HMM":
-        this.appendPortOptions(this.optionHmm);
+        this.appendPortOptions(this.optionHMM);
         break;
       case "Heunga":
         if (selectedDem){

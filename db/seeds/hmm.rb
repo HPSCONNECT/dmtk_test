@@ -1,4 +1,4 @@
-require_relative './build_computing'
+require_relative './set_attr_computing'
 
 @carrier = Carrier.where(name: "HMM").first
 other_free_calcs = @carrier.free_calcs.where(is_dem: true, port: "Except Naha")
