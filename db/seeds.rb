@@ -13,7 +13,7 @@ MAX = 999999
 CARRIERS = [ "CKLine", "CMACGM", "Cosco",
   "Hapag", "Heunga", "HMM", "IAL",
   "JinJiang", "KMTC", "Maersk",
-  "NumSung", "ONE", "OOCL",
+  "NamSung", "ONE", "OOCL",
   "Pancon", "Sinokor", "Sinotrans",
   "SITC", "SPGS", "TSLine",
   "WanHai", "YangMing"

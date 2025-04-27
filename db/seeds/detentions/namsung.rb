@@ -17,7 +17,7 @@ require_relative './build_det_computing'
 # 第１から第４まで。
 # ["first", "second", "third"]
 
-@carrier = Carrier.where(name: "NumSung").first
+@carrier = Carrier.where(name: "NamSung").first
 free_calcs = @carrier.free_calcs.where(is_dem: false)
 def set_range(tariff)
   case tariff.length

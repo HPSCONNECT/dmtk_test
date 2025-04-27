@@ -225,7 +225,7 @@ CARRIERS.each_with_index do |carrier, index|
       FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 2, calc_method: 0, start_count: 98, container_type: container_type) # DEM RF
     end
     pp [ "DET", carrier_name, carrier_id ]
-  when "NUMSUNG"
+  when "NAMSUNG"
     [ 1, 2, 3 ].each do |container_type|
       FreeCalc.create!(is_dem: false, carrier_id: carrier_id, free_day: 6, calc_method: 0, start_count: 98, container_type: container_type) # DEM dry
     end
