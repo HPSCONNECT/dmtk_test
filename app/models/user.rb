@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   belongs_to :company
-  # Include default devise modules. Others available are:
-  # lockable, :timeoutable, :trackable and :omniauthable
+  has_many :purchased_user
+  validates :full_name, presence: true
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable
+         :recoverable, :validatable, :confirmable
 end

@@ -14,16 +14,16 @@ module AuthHelper
   def logged_in_links
     # ユーザーがログインしている場合のリンク
     links = []
-    links << link_to("チケット購入", new_purchased_ticket_path) if current_user.company.basic?
-    links << link_to("ログアウト", destroy_user_session_path, data: { turbo_method: :delete })
+    links << link_to(t("header.ticket_purchase", locale: params[:locale]), new_purchased_ticket_path) if @is_basic || @is_discussing
+    links << link_to(t('devise.sessions.new.sign_out', locale: params[:locale]), destroy_user_session_path, data: { turbo_method: :delete })
     links.map { |link| content_tag(:li, link) }.join.html_safe
   end
 
   def guest_links
     # ユーザーがゲストの場合のリンク
     links = []
-    links << link_to("会員登録", new_company_path)
-    links << link_to("ログイン", "#", class: "btn btn-primary", data: { bs_toggle: "modal", bs_target: "#authModal" })
+    links << link_to(t('devise.registrations.new.sign_up', locale: params[:locale]), new_company_path)
+    links << link_to(t('devise.sessions.new.sign_in', locale: params[:locale]), "#", class: "btn btn-primary", data: { bs_toggle: "modal", bs_target: "#authModal" })
     links.map { |link| content_tag(:li, link) }.join.html_safe
   end
 end

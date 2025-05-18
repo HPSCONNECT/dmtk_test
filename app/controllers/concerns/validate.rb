@@ -40,7 +40,19 @@ module Validate
 
   def allow_access?(ip)
     GuestIp.where(ip_address: ip)
-           .where('accessed_at >= ?', 24.hours.ago)
-           .count < 2
+           .where("accessed_at >= ?", 24.hours.ago)
+           .count < 3
+  end
+
+  def access_denied_messages
+    allow_access = allow_access?(@guest_ip)
+    return [ "会員登録してください" ] if current_user.blank? && !allow_access
+    return [ "チケットが足りません" ] if @left_over < 1 && (@is_basic || @is_discussing)
+    if @is_enterprise
+      return [ "契約切れです。HPS社までご連絡ください。" ] if !@valid_contract_present
+      return [ "このIPは契約外です。契約IPからアクセスしてください。" ] if @valid_ips&.exclude?(@guest_ip)
+    end
+
+    validate_params(search_params)
   end
 end

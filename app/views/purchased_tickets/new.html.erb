@@ -1,27 +1,29 @@
 <div class="container my-5" data-controller="purchased_ticket">
   <%= render partial: "modal"%>
   <div class="row row-cols-1 row-cols-md-3 g-4">
-    <% TICKET_PLANS.each do |plan| %>
+    <% TICKET_PLANS.each_with_index do |plan, i| %>
+      <%# 無制限をEnterpriseとdiscussingには非表示%>
+      <% break if i == 2 && (@is_enterprise || @is_discussing) %>
       <div class="col">
         <div class="card h-100 text-center shadow">
           <div class="card-body">
-            <h5 class="card-title"><%= plan[:name] %></h5>
+            <h5 class="card-title"><%= t("activerecord.attributes.purchased_ticket.plan.#{plan[:name]}", locale: params[:locale]) %></h5>
             <p class="card-text">
-              チケット数：
-              <%= plan[:tickets] == Float::INFINITY ? "無制限" : "#{plan[:tickets]} 枚" %>
+              <%= t('activerecord.attributes.purchased_ticket.number_of_tiket', locale: params[:locale]) %>：
+              <%= plan[:tickets] == Float::INFINITY ? t('activerecord.attributes.purchased_ticket.ticket_num.infinity', locale: params[:locale]) : "#{plan[:tickets]} #{t('activerecord.attributes.purchased_ticket.piece', locale: params[:locale])}" %>
             </p>
             <p class="card-text">
-              金額：
-              <%= plan[:tickets] == Float::INFINITY ? "応相談" : "#{plan[:price]} 円" %>
+              <%= t('activerecord.attributes.purchased_ticket.amount', locale: params[:locale]) %>：
+              <%= plan[:tickets] == Float::INFINITY ? t('activerecord.attributes.purchased_ticket.price.ask', locale: params[:locale]) : "#{plan[:price]} #{t('common.yen', locale: params[:locale])}" %>
             </p>
             <button type="button"
                     class="btn btn-primary"
                     data-bs-toggle="modal"
                     data-bs-target="#confirmModal"
-                    data-action="click->purchase#openModal"
-                    data-plan="<%= plan[:name] %>"
+                    data-action="click->purchased_ticket#openModal"
+                    data-plan="<%= t("activerecord.attributes.purchased_ticket.plan.#{plan[:name]}", locale: params[:locale]) %>"
                     data-tickets="<%= plan[:tickets] %>">
-              購入する
+              <%= plan[:tickets] == Float::INFINITY ? t('activerecord.attributes.purchased_ticket.price.ask', locale: params[:locale]) : t('activerecord.attributes.purchased_ticket.purchase', locale: params[:locale]) %>
             </button>
           </div>
         </div>

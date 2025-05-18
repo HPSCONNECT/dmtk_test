@@ -47,10 +47,11 @@
   <body>
     <%= render partial: "layouts/login"%>
     <%= render partial: "layouts/header"%>
+    <%= render "layouts/flash" %>
     <%= yield %>
   </body>
 
-<script>
+<%# <script>
 document.addEventListener('turbo:load', () => {
   const modal = document.getElementById('authModal')
   if (modal) {
@@ -62,5 +63,5 @@ document.addEventListener('turbo:load', () => {
     })
   }
 })
-</script>
+</script> %>
 </html>

@@ -1,58 +1,114 @@
 <%= form_with(model: @company, local: true) do |f| %>
-  <div class="container mt-5">
-    <h2 class="text-center mb-4">Company Registration</h2>
-    
-    <div class="card p-4">
-      <div class="form-group">
-        <%= f.label :name, "Company Name", class: "form-label" %>
-        <%= f.text_field :name, class: "form-control" %>
-      </div>
+  <%= f.hidden_field :contract_plan, value: :basic %>
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0 text-center"><%= t('devise.registrations.new.sign_up', locale: params[:locale]) %></h4>
+          </div>
 
-      <div class="form-group">
-        <%= f.label :phone_number, "Phone Number", class: "form-label" %>
-        <%= f.text_field :phone_number, class: "form-control" %>
-      </div>
+          <div class="card-body">
+            <!-- 会社名 -->
+            <div class="mb-3">
+              <%= f.label :name, t('activerecord.attributes.company.company_name', locale: params[:locale]), class: "form-label" %>
+              <%= f.text_field :name, class: "form-control #{'is-invalid' if @errors_data['name']}" %>
+              <% if @errors_data['name'] %>
+                <div class="invalid-feedback">
+                  <%= @errors_data['name'].join('<br>').html_safe %>
+                </div>
+              <% end %>
+            </div>
 
-      <div class="form-group">
-        <%= f.label :address, "Address", class: "form-label" %>
-        <%= f.text_field :address, class: "form-control" %>
-      </div>
+            <!-- 電話番号 -->
+            <div class="mb-3">
+              <%= f.label :phone_number, t('activerecord.attributes.company.phone_number', locale: params[:locale]), class: "form-label" %>
+              <%= f.text_field :phone_number, class: "form-control #{'is-invalid' if @errors_data['phone_number']}" %>
+              <% if @errors_data['phone_number'] %>
+                <div class="invalid-feedback">
+                  <%= @errors_data['phone_number'].join('<br>').html_safe %>
+                </div>
+              <% end %>
+            </div>
 
-      <div class="form-group">
-        <%= f.label :contract_plan, "Contract Plan", class: "form-label" %>
-        <%= f.select :contract_plan, Company.contract_plans.keys.map { |key| [key.humanize, key] }, {}, class: "form-select" %>
-      </div>
+            <!-- 都道府県・住所 -->
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <%= f.label :prefecture, t('activerecord.attributes.company.prefecture', locale: params[:locale]), class: "form-label" %>
+                <%= f.select :prefecture, PREFECTURES, {}, class: "form-select #{'is-invalid' if @errors_data['prefecture']}" %>
+                <% if @errors_data['prefecture'] %>
+                  <div class="invalid-feedback">
+                    <%= @errors_data['prefecture'].join('<br>').html_safe %>
+                  </div>
+                <% end %>
+              </div>
 
-      <div class="form-group">
-        <%= f.label :prefecture, "Prefecture", class: "form-label" %>
-        <%= f.select :prefecture, PREFECTURES, {}, class: "form-select" %>
-      </div>
+              <div class="col-md-8">
+                <%= f.label :address, t('activerecord.attributes.company.address', locale: params[:locale]), class: "form-label" %>
+                <%= f.text_field :address, class: "form-control #{'is-invalid' if @errors_data['address']}" %>
+                <% if @errors_data['address'] %>
+                  <div class="invalid-feedback">
+                    <%= @errors_data['address'].join('<br>').html_safe %>
+                  </div>
+                <% end %>
+              </div>
+            </div>
 
-      <h3 class="mt-4">User Registration</h3>
-      <%= f.fields_for :users do |user_fields| %>
-        <div class="form-group">
-          <%= user_fields.label :full_name, "Full Name", class: "form-label" %>
-          <%= user_fields.text_field :full_name, class: "form-control" %>
+            <hr class="my-4">
+
+            <!-- ユーザー情報 -->
+            <%= f.fields_for :users do |user_fields| %>
+              <!-- 氏名 -->
+              <div class="mb-3">
+                <%= user_fields.label :full_name, t('activerecord.attributes.user.full_name', locale: params[:locale]), class: "form-label" %>
+                <%= user_fields.text_field :full_name, class: "form-control #{'is-invalid' if @errors_data['users.full_name']}" %>
+                <% if @errors_data['users.full_name'] %>
+                  <div class="invalid-feedback">
+                    <%= @errors_data['users.full_name'].join('<br>').html_safe %>
+                  </div>
+                <% end %>
+              </div>
+
+              <!-- メールアドレス -->
+              <div class="mb-3">
+                <%= user_fields.label :email, t('activerecord.attributes.user.mail_address', locale: params[:locale]), class: "form-label" %>
+                <%= user_fields.email_field :email, class: "form-control #{'is-invalid' if @errors_data['users.email']}" %>
+                <% if @errors_data['users.email'] %>
+                  <div class="invalid-feedback">
+                    <%= @errors_data['users.email'].join('<br>').html_safe %>
+                  </div>
+                <% end %>
+              </div>
+
+              <!-- パスワード -->
+              <div class="mb-3">
+                <%= user_fields.label :password, t('activerecord.attributes.user.password', locale: params[:locale]), class: "form-label" %>
+                <%= user_fields.password_field :password, class: "form-control #{'is-invalid' if @errors_data['users.password']}" %>
+                <% if @errors_data['users.password'] %>
+                  <div class="invalid-feedback">
+                    <%= @errors_data['users.password'].join('<br>').html_safe %>
+                  </div>
+                <% end %>
+              </div>
+
+              <!-- パスワード（確認） -->
+              <div class="mb-3">
+                <%= user_fields.label :password_confirmation, t('activerecord.attributes.user.password_confirmation', locale: params[:locale]), class: "form-label" %>
+                <%= user_fields.password_field :password_confirmation, class: "form-control #{'is-invalid' if @errors_data['users.password_confirmation'] || @errors_data['users.password'] }" %>
+                <% if @errors_data['users.password_confirmation'] %>
+                  <div class="invalid-feedback">
+                    <%= @errors_data['users.password_confirmation'].join('<br>').html_safe %>
+                  </div>
+                <% end %>
+              </div>
+            <% end %>
+
+            <!-- 送信ボタン -->
+            <div class="d-grid mt-4">
+              <%= f.submit t('devise.registrations.new.do', locale: params[:locale]), class: "btn btn-primary w-100" %>
+            </div>
+          </div>
         </div>
-
-        <div class="form-group">
-          <%= user_fields.label :email, "Email", class: "form-label" %>
-          <%= user_fields.email_field :email, class: "form-control" %>
-        </div>
-
-        <div class="form-group">
-          <%= user_fields.label :password, "Password", class: "form-label" %>
-          <%= user_fields.password_field :password, class: "form-control" %>
-        </div>
-
-        <div class="form-group">
-          <%= user_fields.label :password_confirmation, "Password Confirmation", class: "form-label" %>
-          <%= user_fields.password_field :password_confirmation, class: "form-control" %>
-        </div>
-      <% end %>
-
-      <div class="form-group">
-        <%= f.submit 'Sign up', class: "btn btn-primary btn-block" %>
       </div>
     </div>
   </div>

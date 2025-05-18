@@ -13,7 +13,7 @@ PREFECTURES = [
 ]
 
 TICKET_PLANS = [
-  { name: "Basic（100枚）", tickets: 100, plan_type: "basic_100", price: "20,000" },
-  { name: "Basic（200枚）", tickets: 200, plan_type: "basic_200", price: "30,000" },
-  { name: "Enterprise（無制限）", tickets: Float::INFINITY, plan_type: "enterprise", price: "応相談" }
+  { name: "basic_100", tickets: 100, plan_type: "basic_100", price: "20,000" },
+  { name: "basic_200", tickets: 200, plan_type: "basic_200", price: "30,000" },
+  { name: "enterprise", tickets: Float::INFINITY, plan_type: "enterprise", price: "" }
 ]

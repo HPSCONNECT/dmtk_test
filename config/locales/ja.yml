@@ -29,6 +29,7 @@ ja:
     add_btn: "追加"
     language: "Japanese"
     day: "日"
+    do_you_buy: プランを購入しますか
     month_array:
       - "年1月"
       - "年2月"
@@ -77,6 +78,8 @@ ja:
     det: "ディテンション"
     carrier_default: "船社デフォルト"
     all: "全て"
+    ticket: "チケット"
+    cancel: "キャンセル"
   start_count:
     rule_0: "一括搬入日から"
     rule_1: "着岸日の翌日から / OSA OFF DOCK： 各コンテナの到着日の翌日から"
@@ -140,9 +143,76 @@ ja:
       date: "2025年4月1日"
   company:
     name: "株式会社HPS CONNECT"
+  header:
+    ticket_leftover_num: "残りチケット枚数"
+    ticket_purchase: "チケット購入"
   activerecord:
+    models:
+      user: ユーザー
     attributes:
       company:
+        company_name: 会社名
+        phone_number: 電話番号
+        prefecture: 都道府県
+        address: ご住所
         contract_plan:
           basic: ベーシック
           enterprise: エンタープライズ
+      purchased_ticket:
+        amount: 金額
+        piece: 枚
+        number_of_tiket: チケット枚数
+        confirmation: 購入の確認
+        agree: 利用規約に同意します
+        ticket_num:
+          infinity: 無制限
+        price:
+          ask: 応相談
+        purchase: 購入する
+        ask: 相談する
+        plan:
+          basic_100: Basic（100枚）
+          basic_200: Basic（200枚）
+          enterprise: Enterprise（無制限）
+        mailer:
+          cc: info@hps-connect.com
+          ticket_purchased_subject: チケット購入完了のお知らせ
+          enterprise_apply_subject: エンタープライズ申込みを受け付けました
+          messages:
+            greeting: "%{name} 様"
+            body: "チケットを %{count} 枚購入いただきありがとうございます。"
+            closing: "今後ともよろしくお願いいたします。"
+      user:
+        confirmation_sent_at: パスワード確認送信時刻
+        confirmation_token: パスワード確認用トークン
+        confirmed_at: パスワード確認時刻
+        created_at: 作成日
+        current_password: 現在のパスワード
+        current_sign_in_at: 現在のログイン時刻
+        current_sign_in_ip: 現在のログインIPアドレス
+        email: メールアドレス
+        encrypted_password: 暗号化パスワード
+        failed_attempts: 失敗したログイン試行回数
+        last_sign_in_at: 最終ログイン時刻
+        last_sign_in_ip: 最終ログインIPアドレス
+        locked_at: ロック時刻
+        password: パスワード
+        password_confirmation: パスワード（確認用）
+        remember_created_at: ログイン記憶時刻
+        remember_me: ログインを記憶する
+        reset_password_sent_at: パスワードリセット送信時刻
+        reset_password_token: パスワードリセット用トークン
+        sign_in_count: ログイン回数
+        unconfirmed_email: 未確認Eメール
+        unlock_token: ロック解除用トークン
+        updated_at: 更新日
+        mail_address: メールアドレス
+        full_name: お名前
+    errors:
+      messages:
+        taken: "すでに存在しています"
+        blank: "入力してください"
+        invalid: "不正な値です"
+        too_short: "%{count}文字以上で入力してください"
+        too_long: "%{count}文字以内で入力してください"
+        confirmation: "パスワードと一致しません"

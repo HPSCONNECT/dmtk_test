@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_05_14_134402) do
+ActiveRecord::Schema[7.2].define(version: 2025_05_18_114758) do
   create_table "black_lists", charset: "utf8", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -58,6 +58,21 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_14_134402) do
     t.index ["free_calc_id"], name: "index_computings_on_free_calc_id"
   end
 
+  create_table "enterprise_contracts", charset: "utf8", force: :cascade do |t|
+    t.bigint "company_id", null: false
+    t.integer "valid_months", default: 0
+    t.datetime "applied_at", precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "effective_from", precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "effective_to", precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.boolean "valid_flag", default: false
+    t.integer "ip_num", default: 0
+    t.integer "charge_by", default: 0
+    t.integer "price", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_enterprise_contracts_on_company_id"
+  end
+
   create_table "free_calcs", charset: "utf8", force: :cascade do |t|
     t.integer "free_day", null: false
     t.integer "calc_method", null: false
@@ -81,9 +96,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_14_134402) do
     t.index ["ip_address"], name: "index_guest_ips_on_ip_address"
   end
 
+  create_table "opened_ips", charset: "utf8", force: :cascade do |t|
+    t.bigint "enterprise_contract_id", null: false
+    t.string "ip_address", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["enterprise_contract_id"], name: "index_opened_ips_on_enterprise_contract_id"
+  end
+
   create_table "purchased_tickets", charset: "utf8", force: :cascade do |t|
     t.bigint "company_id", null: false
-    t.bigint "user_id", null: false
     t.integer "ticket_count", null: false
     t.datetime "purchased_date", precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.boolean "status"
@@ -91,17 +113,32 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_14_134402) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_purchased_tickets_on_company_id"
-    t.index ["user_id"], name: "index_purchased_tickets_on_user_id"
+  end
+
+  create_table "purchased_users", charset: "utf8", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "purchased_ticket_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["purchased_ticket_id"], name: "index_purchased_users_on_purchased_ticket_id"
+    t.index ["user_id"], name: "index_purchased_users_on_user_id"
   end
 
   create_table "used_tickets", charset: "utf8", force: :cascade do |t|
-    t.bigint "user_id", null: false
     t.bigint "company_id", null: false
-    t.integer "ticket_count"
+    t.datetime "used_date", precision: nil, default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_used_tickets_on_company_id"
-    t.index ["user_id"], name: "index_used_tickets_on_user_id"
+  end
+
+  create_table "used_users", charset: "utf8", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "used_ticket_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["used_ticket_id"], name: "index_used_users_on_used_ticket_id"
+    t.index ["user_id"], name: "index_used_users_on_user_id"
   end
 
   create_table "users", charset: "utf8", force: :cascade do |t|
@@ -109,25 +146,30 @@ ActiveRecord::Schema[7.2].define(version: 2025_05_14_134402) do
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
     t.string "confirmation_token"
     t.datetime "confirmed_at"
     t.datetime "confirmation_sent_at"
+    t.string "unconfirmed_email"
     t.string "full_name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "company_id", null: false
     t.index ["company_id"], name: "index_users_on_company_id"
+    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "company_ips", "companies"
   add_foreign_key "computings", "free_calcs"
+  add_foreign_key "enterprise_contracts", "companies"
   add_foreign_key "free_calcs", "carriers"
+  add_foreign_key "opened_ips", "enterprise_contracts"
   add_foreign_key "purchased_tickets", "companies"
-  add_foreign_key "purchased_tickets", "users"
+  add_foreign_key "purchased_users", "purchased_tickets"
+  add_foreign_key "purchased_users", "users"
   add_foreign_key "used_tickets", "companies"
-  add_foreign_key "used_tickets", "users"
+  add_foreign_key "used_users", "used_tickets"
+  add_foreign_key "used_users", "users"
   add_foreign_key "users", "companies"
 end

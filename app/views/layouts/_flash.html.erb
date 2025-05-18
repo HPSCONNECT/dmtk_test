@@ -1,0 +1,9 @@
+<% flash.each do |type, message| %>
+  <% next unless ["notice", "alert", "error"].include? type %>
+  <% type = "success" if type == "notice" %>
+  <% type = "danger" if type == "alert" || type == "error" %>
+  <div class="alert alert-<%= type %> alert-dismissible" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>

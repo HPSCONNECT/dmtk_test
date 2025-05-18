@@ -411,14 +411,16 @@ export default class extends Controller {
       const date = new Date($('.start').val());
       let year = date.getFullYear();
       let month = date.getMonth() + 1;
-  
+
       if (data.status !== "ok") {
         $('#calendar').empty();
         // エラーが発生した場合の処理
         $("#errorMsg").show().text(data.message);
-        // 強制ログインの場合の処理（Bootstrapモーダルを表示）
-        var modal = new bootstrap.Modal($('#authModal'));
-        modal.show();
+        if (data.modal == "true"){
+          // 強制ログインの場合の処理（Bootstrapモーダルを表示）
+          var modal = new bootstrap.Modal($('#authModal'));
+          modal.show();
+        }
         this.update(year, month, { show: 1, build: "new" }, this.holidays);
         $('#modal-container').removeClass('active');
         this.clearInput();
@@ -602,6 +604,13 @@ export default class extends Controller {
       this.updateUpperBreakDown(config);
       this.updateLowerBreakDown(config)
       $('#modal-container').removeClass('active');
+      let $ticketLeftOver = $('#TicketLeftOver');
+      if ($ticketLeftOver.length > 0) {
+        let beforeSearch = parseInt($ticketLeftOver.text(), 10);
+        if (!isNaN(beforeSearch)) {
+          $ticketLeftOver.text(beforeSearch - 1);
+        }
+      }
     }
   }
 

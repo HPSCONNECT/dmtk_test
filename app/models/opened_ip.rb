@@ -1,0 +1,2 @@
+class OpenedIp < ApplicationRecord
+end

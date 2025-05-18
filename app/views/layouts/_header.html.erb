@@ -7,10 +7,10 @@
         </a>
       </li>
       <li><%= link_to "How To Use", "https://hps-connect.com/demataku/" %></li>
+    </ul>
+    <ul class="headerRight">
+      <% if @is_basic || @is_discussing %><span class="headerTxt"><%= t("header.ticket_leftover_num", locale: params[:locale])%>：<span id="TicketLeftOver"><%= @left_over %></span><% end %>
       <%= auth_links %>
     </ul>
-    <div class="actions">
-    </div>
   </nav>
 </header>
-<%= render partial: "layouts/login"%>

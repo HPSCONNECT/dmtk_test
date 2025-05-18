@@ -13,12 +13,7 @@ class ComputingsController < ApplicationController
   end
 
   def search
-    unless allow_access?(@guest_ip)
-      messages = ["ログインしてください。"]
-    else
-      messages = validate_params(search_params) # エラーハンドリングメソッドに委譲
-    end
-
+    messages = access_denied_messages
     return render_error_response(messages) if messages.present?
 
     type_volume_hash = init_type_volume(search_params[:cntr_volume_set])
@@ -44,7 +39,14 @@ class ComputingsController < ApplicationController
     amount = Utils::Amount.new(@incurred_days, @range, @tariff, type_volume_hash).generate
 
     respond_to_success(calendar, amount)
-    GuestIp.create(ip_address: @guest_ip, accessed_at: Time.current)
+
+    if current_user && @is_basic
+      used_ticket = UsedTicket.new(company: current_user.company)
+      used_ticket.build_used_user(user_id: current_user.id)
+      used_ticket.save
+    else
+      GuestIp.create(ip_address: @guest_ip, accessed_at: Time.current) unless @valid_contract_present && @is_enterprise
+    end
   end
 
   private
@@ -52,7 +54,7 @@ class ComputingsController < ApplicationController
   def render_error_response(messages)
     respond_to do |format|
       format.html { redirect_to :root }
-      format.json { render json: { status: :unprocessable_entity, message: messages.join("。") } }
+      format.json { render json: { modal: user_signed_in?, status: :unprocessable_entity, message: messages.join("。") } }
     end
   end
 
@@ -132,6 +134,6 @@ class ComputingsController < ApplicationController
   end
   # cntr_volume_set = {"1"=>["1", "3"], "2"=>["2"]}
   def search_params
-    params.permit(:free, :dem_det, :language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
+    params.permit(:user_id, :company_id, :free, :dem_det, :language, :format, :port, :service, :start, :finish, :carrier, cntr_volume_set: {})
   end
 end

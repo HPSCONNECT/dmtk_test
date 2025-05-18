@@ -29,6 +29,7 @@ en:
     add_btn: "Add"
     language: "English"
     day: "Day"
+    do_you_buy: "Would you like to purchase"
     month_array:
       - ", Jan"
       - ", Feb"
@@ -77,6 +78,8 @@ en:
     det: "Detention"
     carrier_default: "Carrier Default"
     all: "ALL"
+    ticket: "Ticket"
+    cancel: "Cancel"
   start_count:
     rule_0: "From the cargo ready date"
     rule_1: "From the day after the berthing date / OSA OFF DOCK: From the day after the arrival date of each container"
@@ -140,9 +143,38 @@ en:
       date: "1st, April / 2025"
   company:
     name: "HPS CONNECT CO.,LTD."
+  header:
+    ticket_leftover_num: "Ticket Left Over Number"
+    ticket_purchase: "Buy Ticket"
   activerecord:
     attributes:
       company:
+        company_name: "Company Name"
+        phone_number: "Phone Number"
         contract_plan:
           basic: "Basic"
           enterprise: "Enterprise"
+      purchased_ticket:
+        amount: Amount
+        piece: times
+        number_of_tiket: "Number of Ticker"
+        confirmation: Confirmation
+        agree: I agree to the Terms of Service.
+        ticket_num:
+          infinity: Unlimited
+        price:
+          ask: Ask
+        purchase: Purchase
+        ask: Ask
+        plan:
+          basic_100: Basic（100 times）
+          basic_200: Basic（200 times）
+          enterprise: Enterprise（unlimited）
+        mailer:
+          cc: info@hps-connect.com
+          ticket_purchased_subject: Ticket Purchase Confirmation
+          enterprise_apply_subject: Thank you for Enterprise Application
+          messages:
+            greeting: "Dear %{name},"
+            body: "Thank you for purchasing %{count} ticket(s)."
+            closing: "We appreciate your support."

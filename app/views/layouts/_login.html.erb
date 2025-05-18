@@ -7,35 +7,34 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="authModalLabel">ログイン</h5>
+        <h5 class="modal-title" id="authModalLabel"><%= t('devise.sessions.new.sign_in', locale: params[:locale]) %></h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
       </div>
       <div class="modal-body">
         <div class="row">
           <!-- 左カラム：ログイン -->
           <div class="col-md-6 border-end pe-4">
-            <h5 class="mb-3">ログイン</h5>
-            <%= form_with url: user_session_path, local: true do |f| %>
+            <h5 class="mb-3"><%= t('devise.sessions.new.sign_in', locale: params[:locale]) %></h5>
+            <%= form_for(User.new, as: :user, url: session_path(:user)) do |f|%>
               <div class="mb-3">
-                <%= f.label :email, "メールアドレス" %>
+                <%= f.label :email, t('activerecord.attributes.user.mail_address', locale: params[:locale]) %>
                 <%= f.email_field :email, class: "form-control" %>
               </div>
               <div class="mb-3">
-                <%= f.label :password, "パスワード" %>
+                <%= f.label :password, t('activerecord.attributes.user.password', locale: params[:locale]) %>
                 <%= f.password_field :password, class: "form-control" %>
               </div>
-              <div class="form-check mb-3">
-                <%= f.check_box :remember_me, class: "form-check-input" %>
-                <%= f.label :remember_me, "ログイン状態を保持", class: "form-check-label" %>
+              <%= f.submit t('devise.sessions.new.sign_in', locale: params[:locale]), class: "btn btn-primary w-100" %>
+              <div class="text-end">
+                <%= link_to t('devise.shared.links.forgot_your_password', locale: params[:locale]), new_user_password_path, class: "btn btn-link px-0" %>
               </div>
-              <%= f.submit "ログイン", class: "btn btn-primary w-100" %>
             <% end %>
           </div>
 
           <!-- 右カラム：新規登録ボタン -->
           <div class="col-md-6 ps-4 d-flex flex-column justify-content-center align-items-center text-center">
-            <h5 class="mb-4">アカウントをお持ちでない方</h5>
-            <%= link_to "新規登録はこちら", new_company_path, class: "btn btn-outline-success px-4 py-2" %>
+            <h5 class="mb-4"><%= t('devise.shared.links.sign_up', locale: params[:locale]) %></h5>
+            <%= link_to t('devise.shared.links.sign_up_button', locale: params[:locale]), new_company_path, class: "btn btn-outline-success px-4 py-2" %>
           </div>
         </div>
       </div>

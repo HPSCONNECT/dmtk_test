@@ -8,6 +8,6 @@ class CreateGuestIps < ActiveRecord::Migration[7.2]
     end
 
     add_index :guest_ips, :ip_address
-    add_index :guest_ips, [:ip_address, :accessed_at]
+    add_index :guest_ips, [ :ip_address, :accessed_at ]
   end
 end

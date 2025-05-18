@@ -1,0 +1,9 @@
+<p><%= t('activerecord.attributes.purchased_ticket.mailer.messages.greeting', name: @user.full_name, locale: params[:locale]) %></p>
+
+<p>
+  <%= t('activerecord.attributes.purchased_ticket.mailer.messages.body', count: @ticket_count, locale: params[:locale]) %>
+</p>
+
+<p>
+  <%= t('activerecord.attributes.purchased_ticket.mailer.messages.closing', locale: params[:locale]) %>
+</p>
