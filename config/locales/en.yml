@@ -140,3 +140,9 @@ en:
       date: "1st, April / 2025"
   company:
     name: "HPS CONNECT CO.,LTD."
+  activerecord:
+    attributes:
+      company:
+        contract_plan:
+          basic: "Basic"
+          enterprise: "Enterprise"

@@ -1,0 +1,31 @@
+<div class="container my-5" data-controller="purchased_ticket">
+  <%= render partial: "modal"%>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% TICKET_PLANS.each do |plan| %>
+      <div class="col">
+        <div class="card h-100 text-center shadow">
+          <div class="card-body">
+            <h5 class="card-title"><%= plan[:name] %></h5>
+            <p class="card-text">
+              チケット数：
+              <%= plan[:tickets] == Float::INFINITY ? "無制限" : "#{plan[:tickets]} 枚" %>
+            </p>
+            <p class="card-text">
+              金額：
+              <%= plan[:tickets] == Float::INFINITY ? "応相談" : "#{plan[:price]} 円" %>
+            </p>
+            <button type="button"
+                    class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#confirmModal"
+                    data-action="click->purchase#openModal"
+                    data-plan="<%= plan[:name] %>"
+                    data-tickets="<%= plan[:tickets] %>">
+              購入する
+            </button>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

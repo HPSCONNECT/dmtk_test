@@ -1,0 +1,2 @@
+class UsedTicket < ApplicationRecord
+end

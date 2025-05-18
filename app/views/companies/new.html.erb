@@ -1,0 +1,59 @@
+<%= form_with(model: @company, local: true) do |f| %>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Company Registration</h2>
+    
+    <div class="card p-4">
+      <div class="form-group">
+        <%= f.label :name, "Company Name", class: "form-label" %>
+        <%= f.text_field :name, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :phone_number, "Phone Number", class: "form-label" %>
+        <%= f.text_field :phone_number, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address, "Address", class: "form-label" %>
+        <%= f.text_field :address, class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :contract_plan, "Contract Plan", class: "form-label" %>
+        <%= f.select :contract_plan, Company.contract_plans.keys.map { |key| [key.humanize, key] }, {}, class: "form-select" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :prefecture, "Prefecture", class: "form-label" %>
+        <%= f.select :prefecture, PREFECTURES, {}, class: "form-select" %>
+      </div>
+
+      <h3 class="mt-4">User Registration</h3>
+      <%= f.fields_for :users do |user_fields| %>
+        <div class="form-group">
+          <%= user_fields.label :full_name, "Full Name", class: "form-label" %>
+          <%= user_fields.text_field :full_name, class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= user_fields.label :email, "Email", class: "form-label" %>
+          <%= user_fields.email_field :email, class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= user_fields.label :password, "Password", class: "form-label" %>
+          <%= user_fields.password_field :password, class: "form-control" %>
+        </div>
+
+        <div class="form-group">
+          <%= user_fields.label :password_confirmation, "Password Confirmation", class: "form-label" %>
+          <%= user_fields.password_field :password_confirmation, class: "form-control" %>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= f.submit 'Sign up', class: "btn btn-primary btn-block" %>
+      </div>
+    </div>
+  </div>
+<% end %>

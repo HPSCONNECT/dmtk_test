@@ -1,23 +1,23 @@
 default: &default
   adapter: mysql2
-  encoding: utf8mb4
+  encoding: utf8
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   username: <%= ENV["USER_NAME"] %>
   password: <%= ENV["DATABASE_PASSWORD"] %>
 
 development:
   <<: *default
-  database: logi_plaza_development
+  database: dmtk_development
   socket: /tmp/mysql.sock
 
 test:
   <<: *default
-  database: logi_plaza_test
+  database: dmtk_test
   host: 127.0.0.1
 
 production:
   <<: *default
-  database: logi_plaza_production
+  database: dmtk_production
   username: <%= ENV["USER_NAME"] %>
   password: <%= ENV["DATABASE_PASSWORD"] %>
   socket: /var/lib/mysql/mysql.sock

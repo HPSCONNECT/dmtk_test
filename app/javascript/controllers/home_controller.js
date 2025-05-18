@@ -413,10 +413,13 @@ export default class extends Controller {
       let month = date.getMonth() + 1;
   
       if (data.status !== "ok") {
-        // エラーが発生した場合の処理
         $('#calendar').empty();
-        this.update(year, month, { show: 1, build: "new" }, this.holidays);
+        // エラーが発生した場合の処理
         $("#errorMsg").show().text(data.message);
+        // 強制ログインの場合の処理（Bootstrapモーダルを表示）
+        var modal = new bootstrap.Modal($('#authModal'));
+        modal.show();
+        this.update(year, month, { show: 1, build: "new" }, this.holidays);
         $('#modal-container').removeClass('active');
         this.clearInput();
         return;

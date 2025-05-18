@@ -13,7 +13,12 @@ class ComputingsController < ApplicationController
   end
 
   def search
-    messages = validate_params(search_params) # エラーハンドリングメソッドに委譲
+    unless allow_access?(@guest_ip)
+      messages = ["ログインしてください。"]
+    else
+      messages = validate_params(search_params) # エラーハンドリングメソッドに委譲
+    end
+
     return render_error_response(messages) if messages.present?
 
     type_volume_hash = init_type_volume(search_params[:cntr_volume_set])
@@ -39,6 +44,7 @@ class ComputingsController < ApplicationController
     amount = Utils::Amount.new(@incurred_days, @range, @tariff, type_volume_hash).generate
 
     respond_to_success(calendar, amount)
+    GuestIp.create(ip_address: @guest_ip, accessed_at: Time.current)
   end
 
   private

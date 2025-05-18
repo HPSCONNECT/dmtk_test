@@ -140,3 +140,9 @@ ja:
       date: "2025年4月1日"
   company:
     name: "株式会社HPS CONNECT"
+  activerecord:
+    attributes:
+      company:
+        contract_plan:
+          basic: ベーシック
+          enterprise: エンタープライズ

@@ -37,4 +37,10 @@ module Validate
 
     errors
   end
+
+  def allow_access?(ip)
+    GuestIp.where(ip_address: ip)
+           .where('accessed_at >= ?', 24.hours.ago)
+           .count < 2
+  end
 end

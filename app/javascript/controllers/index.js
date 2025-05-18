@@ -1,13 +1,17 @@
 const ENV = document.querySelector('meta[name="rails-env"]').getAttribute("content");
 
-let ApplicationPath, HomeControllerPath;
+let ApplicationPath, PurchasedTicketControllerPath, HomeControllerPath;
 
 if (ENV === "production") {
   ApplicationPath = "controllers/application";
   HomeControllerPath = "controllers/home_controller";
+  PurchasedTicketControllerPath = "controllers/purchased_ticket_controller";
+  LoginControllerPath = "controllers/login_controller";
 } else {
   ApplicationPath = "./application";
   HomeControllerPath = "./home_controller";
+  PurchasedTicketControllerPath = "./purchased_ticket_controller";
+  LoginControllerPath = "./login_controller";
 }
 
 // 動的 import は別々に解決

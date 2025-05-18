@@ -1,0 +1,3 @@
+class GuestIp < ApplicationRecord
+
+end

@@ -2,7 +2,15 @@ class ApplicationController < ActionController::Base
   around_action :switch_locale
   helper_method :locale_json_en
   helper_method :locale_json_ja
-  before_action :set_locale
+  before_action :set_ip, :set_locale, :is_production
+
+  def is_production
+    @is_production = ENV["RAILS_ENV"] == "production"
+  end
+
+  def set_ip
+    @guest_ip = request.remote_ip
+  end
 
   def switch_locale(&action)
     locale = params[:locale] || I18n.default_locale
